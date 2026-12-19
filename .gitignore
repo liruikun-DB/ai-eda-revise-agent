@@ -1,0 +1,7 @@
+# 编辑器临时与导出产物
+*.bak
+*.tmp
+export/
+gerber/
+__pycache__/
+node_modules/
