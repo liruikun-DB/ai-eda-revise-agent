@@ -1,0 +1,44 @@
+{
+  "fixture": "tests/fixtures/ReviseFixture_LDO/ReviseFixture_LDO.eprj3",
+  "target": "U1",
+  "candidates": ["C5205141", "C6186", "C725791", "C9999999"],
+  "cases": [
+    {
+      "id": "case1-compatible",
+      "title": "缺货换品牌：同规格替代料直接落地",
+      "request": "客户反馈原厂 AMS1117-3.3（C2891839）缺货，要求在不改板、不改连线的前提下换成同规格替代料。",
+      "lcsc": "C5205141",
+      "expect": {
+        "precheck": "compatible",
+        "writeAccepted": true,
+        "netsIntact": true,
+        "bomChange": "C2891839 → C5205141"
+      }
+    },
+    {
+      "id": "case2-review",
+      "title": "降本换料：脚位兼容但符号几何与容差冲突，被拒绝且工程不动",
+      "request": "客户要降本，希望把 U1 换成嘉立创基础库（Basic Part）料号 C6186，同样 SOT-223 封装。",
+      "lcsc": "C6186",
+      "expect": {
+        "precheck": "review",
+        "writeAccepted": false,
+        "rejectCode": "REPLACE_REJECTED",
+        "netsIntact": true,
+        "projectUnchanged": true
+      }
+    },
+    {
+      "id": "case3-incompatible",
+      "title": "选型错误：脚位不兼容，预检直接拦下",
+      "request": "客户在 BOM 里指定 U1 用 TP4057（C725791），要求直接照单改。",
+      "lcsc": "C725791",
+      "expect": {
+        "precheck": "incompatible",
+        "writeAccepted": false,
+        "rejectCode": "PRECHECK_INCOMPATIBLE",
+        "projectUnchanged": true
+      }
+    }
+  ]
+}
