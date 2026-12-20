@@ -1,0 +1,36 @@
+# 技术笔记：嘉立创EDA专业版 CLI 的实测行为边界
+
+> 以下每条都是本机实测撞出来的，不是文档抄的。版本：JLCEDA Pro 4.1.128.eafc08c8，半离线模式（HALF_OFFLINE），CLI 为客户端自带 `lceda-pro.exe`。
+
+## 1 命令行层
+
+1. **`--version` 不是合法参数**。想看版本用 `--help`，头部会打印 `JLCEDA Pro 4.1.128.eafc08c8`。
+2. **`doctor` 的 `connected:false` 不等于不可用**，只表示当前没有已打开的编辑器窗口；用 `open` 起会话即可。
+3. **`--code` 有约 32KB 命令行上限**。稍长的脚本必须写文件后用 `--code-file`，参数通过 `--args` 传 JSON，脚本里用 `CLI_ARGS.xxx` 读。
+4. **抛错会留下 alive 会话**。累计多个残留会话后，`open` 打开新工程会读不到当前工程（`getCurrentProjectInfo()` 返回空、`proj.data` 为 `undefined`）。可靠做法：每次运行前清空 alive 会话，收尾 `session close --destroy`。
+5. **`doc api` 查询偶发 `DOC_QUERY_FAILED`**，报错里夹一条 `crashpad ... TransactNamedPipe: 有更多数据可用 (0xEA)`，重试即可；可以把签名缓存到本地（本项目缓存在 `.doc-cache/`，已加入 `.gitignore`）。
+
+## 2 会话与工程装载
+
+6. **`open` 之后要等装载**。`dmt_Project.waitForReady()` 可能反复返回 false，正确做法是轮询 `getCurrentProjectInfo()` 直到拿到工程 uuid（本项目封成 `waitProjectLoaded`）。
+7. **裸会话里 `createProject` 之后 `getCurrentProjectInfo()` 返回 null**，新工程不会自动成为「当前工程」。所以「建工程 → 建板」必须拆成两次会话，中间按路径重开。
+8. **`sch_PrimitiveComponent.getAll` 前必须先激活图页**，否则报 `DOCUMENT_NOT_ACTIVE`：先 `openDocument(pageUuid)`，再 `waitForDocumentReady(tabId)`。
+
+## 3 数据接口
+
+9. **连接关系以网表为准，不要看图形**。`sch_Netlist.getNetlist('JLCEDA')` 返回 JSON 字符串，`components[uid].pinInfoMap[pinNumber]` 直接给出 `{name, number, net}`；只读 `sch_PrimitiveWire` 会漏掉靠网络标签、端口、同名网络隐式相连的连接。
+10. **判断引脚兼容要用符号几何**。`lib_Symbol.getGeometry(symbolUuid, libraryUuid)` 返回 `{bodyBBox, fullBBox, pins:[{pinNumber, pinName, x, y, side, ...}]}`，脚名和脚号都从这里取，比读符号图形稳。
+11. **器件库检索有冷启动**。刚打开工程立刻 `lib_Device.search()` 会报「库列表尚未初始化完成，请稍后重试」，需要重试若干次（本项目重试 20 次 × 1.5s）。按 C 号取件 `lib_Device.getByLcscIds()` 不受这个影响。
+12. **器件库不给价格和库存**。`otherProperty` 里能拿到型号、品牌、封装、`JLCPCB Part Class`（Basic/Extended）、Datasheet、电气参数（输出电压/电流/PSRR/压差/温度/特性），但没有实时价格与库存。所以本项目报告里不带价格，只带可比参数，价格一律要求人工核对。
+
+## 4 替换写入
+
+13. **替换接口是 `SCH_SourcePrimitiveComponent.replace`（JS 里 `eda.sch_SourcePrimitiveComponent.replace`）**，不是 `lib_SourcePrimitiveComponent`。入参必须齐：`projectId / schematicName / pageName / primitiveId / libraryUuid / name`，`name` 是库内唯一名（如 `AMS1117-3.3_C5205141`，不是 `C5205141`）。
+14. **它自带几何容差门禁，比「脚位一致」更严**。实测两例被拒：C6186 符号外框宽 70 vs 当前 90、C5120765 宽 80 vs 90，报 `REPLACE_REJECTED: 符号外框宽度偏差超过 5%`。脚位全对也可能被拒 —— 这是本项目报告要如实写出拒绝原因的原因，不能靠 force 硬改。
+15. **写入是异步的**。返回 `ok` 只代表写进了 Source 数据，网表/DRC 要等约 1 秒才刷新；写后立刻读到的旧快照不代表失败。本项目固定 `sleep(1500)` 再重读，并且额外做一次「关会话 → 重开工程 → 再读」的落盘复核。
+16. **落盘数据在 `sch/` 子目录，不在 `.eprj3` 里**。`.eprj3` 只有 2~3KB，真正的内容是 `sch/Schematic1/P1.esch2`（本项目夹具 ~280KB）。所以「还原工程」必须连子目录一起还原，只拷 `.eprj3` 不动数据 —— 这个坑真踩过。
+17. **`format validate` 校验的是文件结构**，不是电气正确性。夹具改前改后都是 `error:0 / warning:1 (COMPANION_MISSING) / info:1`，那个 warning 是 CLI 生成工程缺 CANVAS 段的既有状态，与本次改动无关。
+
+## 5 一句话总结
+
+CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。

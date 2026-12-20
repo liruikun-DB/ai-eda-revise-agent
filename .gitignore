@@ -5,3 +5,16 @@ export/
 gerber/
 __pycache__/
 node_modules/
+.doc-cache/
+
+# 案例工程副本（每次由 run-cases.ps1 从 fixtures 重建，不入库）
+tests/cases/*/
+!tests/cases/README.md
+
+# 运行中间产物：保留 JSON 结论，丢掉大体积原始工程
+out/*.zip
+out/*.rar
+
+# 系统文件
+Thumbs.db
+.DS_Store
