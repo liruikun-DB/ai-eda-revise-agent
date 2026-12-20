@@ -1,0 +1,31 @@
+{
+  "_说明": "测试电路：5V 输入 → AMS1117-3.3 LDO → 3.3V 输出，带输入/输出电容与 LED 指示。坐标单位 10mil。",
+  "pageName": "P1",
+  "stubLength": 100,
+  "parts": [
+    { "ref": "J1", "lcsc": "C8465",    "x": 2000, "y": 3000, "rotation": 0, "_desc": "WJ500V-5.08-2P 接线端子，5V 输入" },
+    { "ref": "C1", "lcsc": "C15850",   "x": 3200, "y": 2500, "rotation": 0, "_desc": "10uF 25V 0805 输入电容" },
+    { "ref": "U1", "lcsc": "C2891839", "x": 4800, "y": 3000, "rotation": 0, "_desc": "AMS1117-3.3 SOT-223 LDO（改版目标）" },
+    { "ref": "C2", "lcsc": "C15850",   "x": 6600, "y": 2500, "rotation": 0, "_desc": "10uF 25V 0805 输出电容" },
+    { "ref": "R1", "lcsc": "C21190",   "x": 7600, "y": 3000, "rotation": 0, "_desc": "1kΩ 0603 LED 限流电阻" },
+    { "ref": "D1", "lcsc": "C2286",    "x": 8800, "y": 3000, "rotation": 0, "_desc": "0603 红色 LED" }
+  ],
+  "nets": [
+    {
+      "net": "VIN",
+      "pins": ["J1.1", "C1.1", { "ref": "U1.3", "stub": 100 }]
+    },
+    {
+      "net": "GND",
+      "pins": ["J1.2", "C1.2", { "ref": "U1.1", "stub": 220 }, "C2.2", "D1.2"]
+    },
+    {
+      "net": "VOUT",
+      "pins": [{ "ref": "U1.2", "stub": 160 }, "U1.4", "C2.1", "R1.1"]
+    },
+    {
+      "net": "LED_A",
+      "pins": ["R1.2", "D1.1"]
+    }
+  ]
+}
