@@ -1,0 +1,12 @@
+{
+  "orderId": "REV-20261220-03",
+  "request": "客户 BOM 上写的是 TP4057（C725791），说就用这个替换 U1，你直接改。",
+  "target": "U1",
+  "candidates": ["C725791"],
+  "apply": "C725791",
+  "model": {
+    "vendor": "豆包（Doubao）",
+    "surface": "桌面客户端会话内推理，用于把自然语言请求翻译成上面的改版单",
+    "versionExposed": false
+  }
+}

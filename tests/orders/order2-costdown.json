@@ -1,0 +1,12 @@
+{
+  "orderId": "REV-20261220-02",
+  "request": "成本压一下，U1 能不能换成嘉立创基础库（Basic Part）的 AMS1117？封装还是 SOT-223。",
+  "target": "U1",
+  "candidates": ["C6186", "C5205141"],
+  "apply": "C6186",
+  "model": {
+    "vendor": "豆包（Doubao）",
+    "surface": "桌面客户端会话内推理，用于把自然语言请求翻译成上面的改版单",
+    "versionExposed": false
+  }
+}
