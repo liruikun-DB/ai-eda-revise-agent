@@ -1,0 +1,126 @@
+{
+  "ok": false,
+  "stage": "precheck",
+  "plan": {
+    "target": "U1",
+    "from": {
+      "lcsc": "C2891839",
+      "deviceName": "AMS1117-3.3",
+      "manufacturerPart": "AMS1117-3.3",
+      "footprint": "SOT-223"
+    },
+    "to": {
+      "lcsc": "C725791",
+      "deviceName": "TP4057",
+      "manufacturerPart": "TP4057",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprint": "SOT-23-6"
+    },
+    "locate": {
+      "projectId": "d5bafea4c85866891512ec1a0b853555cebf81ab540e210d40d391353d5ae774",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "primitiveId": "572333760bf5ce05"
+    },
+    "precheck": {
+      "verdict": "incompatible",
+      "pinCount": {
+        "old": 4,
+        "new": 6
+      },
+      "sameNameCount": 0,
+      "mapping": [
+        {
+          "pin": "1",
+          "from": "ADJ(GND)",
+          "net": "GND",
+          "to": "1",
+          "toName": "CHRG#",
+          "status": "name-differs"
+        },
+        {
+          "pin": "2",
+          "from": "VOUT",
+          "net": "VOUT",
+          "to": "2",
+          "toName": "GND",
+          "status": "name-differs"
+        },
+        {
+          "pin": "3",
+          "from": "VIN",
+          "net": "VIN",
+          "to": "3",
+          "toName": "BAT",
+          "status": "name-differs"
+        },
+        {
+          "pin": "4",
+          "from": "VOUT",
+          "net": "VOUT",
+          "to": "4",
+          "toName": "VCC",
+          "status": "name-differs"
+        },
+        {
+          "pin": "5",
+          "from": null,
+          "net": null,
+          "to": "5",
+          "toName": "STDBY#",
+          "status": "extra-on-new"
+        },
+        {
+          "pin": "6",
+          "from": null,
+          "net": null,
+          "to": "6",
+          "toName": "PROG",
+          "status": "extra-on-new"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "review",
+          "pin": "1",
+          "code": "PIN_NAME_DIFFERS",
+          "message": "同号脚功能名不同：ADJ(GND) → CHRG#，网络 GND 会被接到新的 1 脚，需人工确认定义是否一致"
+        },
+        {
+          "severity": "review",
+          "pin": "2",
+          "code": "PIN_NAME_DIFFERS",
+          "message": "同号脚功能名不同：VOUT → GND，网络 VOUT 会被接到新的 2 脚，需人工确认定义是否一致"
+        },
+        {
+          "severity": "review",
+          "pin": "3",
+          "code": "PIN_NAME_DIFFERS",
+          "message": "同号脚功能名不同：VIN → BAT，网络 VIN 会被接到新的 3 脚，需人工确认定义是否一致"
+        },
+        {
+          "severity": "review",
+          "pin": "4",
+          "code": "PIN_NAME_DIFFERS",
+          "message": "同号脚功能名不同：VOUT → VCC，网络 VOUT 会被接到新的 4 脚，需人工确认定义是否一致"
+        },
+        {
+          "severity": "review",
+          "pin": "5",
+          "code": "PIN_EXTRA",
+          "message": "新器件多出 5 脚（STDBY#），原设计未使用"
+        },
+        {
+          "severity": "review",
+          "pin": "6",
+          "code": "PIN_EXTRA",
+          "message": "新器件多出 6 脚（PROG），原设计未使用"
+        }
+      ]
+    }
+  },
+  "error": {
+    "code": "PRECHECK_INCOMPATIBLE",
+    "message": "引脚映射判定为不兼容，已中止写入（如确需强制写入请加 force）"
+  }
+}

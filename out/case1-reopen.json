@@ -1,0 +1,344 @@
+{
+  "readAt": "2026-12-20T03:07:19.727Z",
+  "project": {
+    "uuid": "e6d61d1a506138152f43df1cc357d187adec0614f88b74e6cb12300f72350c6d",
+    "friendlyName": "ReviseFixture_LDO",
+    "description": "AI 辅助工程改版助手 · 测试电路"
+  },
+  "pages": [
+    {
+      "pageUuid": "74345614ed65d650",
+      "pageName": "P1",
+      "schematicUuid": "a1f83dc815f8050c",
+      "partCount": 6
+    }
+  ],
+  "componentCount": 6,
+  "netCount": 4,
+  "components": [
+    {
+      "uid": "gge2",
+      "designator": "C1",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "lcsc": "C15850",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "supplierFootprint": "0805",
+      "footprintName": "C0805",
+      "footprintUuid": "8047bd0f58ebe173",
+      "symbolUuid": "97215e9ce30e0ebb",
+      "deviceUuid": "bba0a8b7e857bbad",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "7ed9171298eebb4e",
+      "pageUuid": "74345614ed65d650",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 3200,
+      "y": 2500,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VIN"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge4",
+      "designator": "C2",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "lcsc": "C15850",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "supplierFootprint": "0805",
+      "footprintName": "C0805",
+      "footprintUuid": "8047bd0f58ebe173",
+      "symbolUuid": "97215e9ce30e0ebb",
+      "deviceUuid": "bba0a8b7e857bbad",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "a7055548ad7afe62",
+      "pageUuid": "74345614ed65d650",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 6600,
+      "y": 2500,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VOUT"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge6",
+      "designator": "D1",
+      "deviceName": "KT-0603R",
+      "lcsc": "C2286",
+      "manufacturer": "KENTO",
+      "manufacturerPart": "KT-0603R",
+      "supplierFootprint": "0603",
+      "footprintName": "LED-SMD_L1.6-W0.8-R-RD",
+      "footprintUuid": "de6eaa1b381cda28",
+      "symbolUuid": "a7de938f9b7f16f4",
+      "deviceUuid": "608401d0e0b8c2cf",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "f11f90a401715039",
+      "pageUuid": "74345614ed65d650",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 8800,
+      "y": 3000,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "A",
+          "net": "LED_A"
+        },
+        {
+          "number": "2",
+          "name": "K",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge1",
+      "designator": "J1",
+      "deviceName": "WJ500V-5.08-2P",
+      "lcsc": "C8465",
+      "manufacturer": "KANGNEX(康奈克斯电气)",
+      "manufacturerPart": "WJ500V-5.08-2P",
+      "supplierFootprint": "插件,P=5.08mm",
+      "footprintName": "CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "footprintUuid": "827fd419c438da50",
+      "symbolUuid": "faf28fb80d1479a6",
+      "deviceUuid": "6747112003cbfe71",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "835b1e61df31d4b3",
+      "pageUuid": "74345614ed65d650",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 2000,
+      "y": 3000,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VIN"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge5",
+      "designator": "R1",
+      "deviceName": "0603WAF1001T5E",
+      "lcsc": "C21190",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1001T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "a1e776f6559ba712",
+      "symbolUuid": "c3463fdc3e641fb5",
+      "deviceUuid": "b6937671cfaf6e71",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "7b76bb39145cac28",
+      "pageUuid": "74345614ed65d650",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 7600,
+      "y": 3000,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VOUT"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "LED_A"
+        }
+      ]
+    },
+    {
+      "uid": "gge3",
+      "designator": "U1",
+      "deviceName": "AMS1117-3.3V_C5205141",
+      "lcsc": "C5205141",
+      "manufacturer": "JSMSEMI(杰盛微)",
+      "manufacturerPart": "AMS1117-3.3V",
+      "supplierFootprint": "SOT-223",
+      "footprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "footprintUuid": "43bf6df31456f686",
+      "symbolUuid": "e34980f204bfb6ff",
+      "deviceUuid": "33fd97062218fe45",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "572333760bf5ce05",
+      "pageUuid": "74345614ed65d650",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 4800,
+      "y": 3000,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "ADJ/VSS",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "name": "Vout",
+          "net": "VOUT"
+        },
+        {
+          "number": "3",
+          "name": "Vin",
+          "net": "VIN"
+        },
+        {
+          "number": "4",
+          "name": "Vout",
+          "net": "VOUT"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "GND",
+      "pinCount": 5,
+      "pins": [
+        "C1.2",
+        "C2.2",
+        "D1.2",
+        "J1.2",
+        "U1.1"
+      ]
+    },
+    {
+      "name": "LED_A",
+      "pinCount": 2,
+      "pins": [
+        "D1.1",
+        "R1.2"
+      ]
+    },
+    {
+      "name": "VIN",
+      "pinCount": 3,
+      "pins": [
+        "C1.1",
+        "J1.1",
+        "U1.3"
+      ]
+    },
+    {
+      "name": "VOUT",
+      "pinCount": 4,
+      "pins": [
+        "C2.1",
+        "R1.1",
+        "U1.2",
+        "U1.4"
+      ]
+    }
+  ],
+  "bom": [
+    {
+      "lcsc": "C15850",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "supplierFootprint": "0805",
+      "partClass": "Basic Part",
+      "designators": [
+        "C1",
+        "C2"
+      ],
+      "qty": 2
+    },
+    {
+      "lcsc": "C21190",
+      "manufacturerPart": "0603WAF1001T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0603WAF1001T5E",
+      "supplierFootprint": "0603",
+      "partClass": "Basic Part",
+      "designators": [
+        "R1"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C2286",
+      "manufacturerPart": "KT-0603R",
+      "manufacturer": "KENTO",
+      "deviceName": "KT-0603R",
+      "supplierFootprint": "0603",
+      "partClass": "Basic Part",
+      "designators": [
+        "D1"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C5205141",
+      "manufacturerPart": "AMS1117-3.3V",
+      "manufacturer": "JSMSEMI(杰盛微)",
+      "deviceName": "AMS1117-3.3V_C5205141",
+      "supplierFootprint": "SOT-223",
+      "partClass": "Extended Part",
+      "designators": [
+        "U1"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C8465",
+      "manufacturerPart": "WJ500V-5.08-2P",
+      "manufacturer": "KANGNEX(康奈克斯电气)",
+      "deviceName": "WJ500V-5.08-2P",
+      "supplierFootprint": "插件,P=5.08mm",
+      "partClass": "Extended Part",
+      "designators": [
+        "J1"
+      ],
+      "qty": 1
+    }
+  ],
+  "netlistVersion": "2.0.0"
+}

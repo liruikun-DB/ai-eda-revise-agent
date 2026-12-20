@@ -1,0 +1,38 @@
+[
+  {
+    "Case": "case1-compatible",
+    "Target": "U1 → C5205141",
+    "Precheck": "compatible",
+    "Written": true,
+    "Landed": true,
+    "NetsIntact": true,
+    "ReopenOk": true,
+    "Code": "",
+    "Report": "case1-compatible.md",
+    "ExpectMatched": true
+  },
+  {
+    "Case": "case2-review",
+    "Target": "U1 → C6186",
+    "Precheck": "review",
+    "Written": false,
+    "Landed": false,
+    "NetsIntact": "工程未改动",
+    "ReopenOk": "—",
+    "Code": "REPLACE_REJECTED",
+    "Report": "case2-review.md",
+    "ExpectMatched": true
+  },
+  {
+    "Case": "case3-incompatible",
+    "Target": "U1 → C725791",
+    "Precheck": "incompatible",
+    "Written": false,
+    "Landed": false,
+    "NetsIntact": "工程未改动",
+    "ReopenOk": "—",
+    "Code": "PRECHECK_INCOMPATIBLE",
+    "Report": "case3-incompatible.md",
+    "ExpectMatched": true
+  }
+]
