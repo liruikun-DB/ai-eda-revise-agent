@@ -1,6 +1,6 @@
 # 改版报告 · ReviseFixture_LDO · 位号 U1
 
-> 生成时间：2026-12-20 11:12:50　　工具：ai-eda-revise-agent（豆包 + 嘉立创EDA专业版 CLI）
+> 生成时间：2026-12-20 11:19:20　　工具：ai-eda-revise-agent（豆包 + 嘉立创EDA专业版 CLI）
 
 ## 1 改版请求
 
@@ -64,6 +64,11 @@
 
 | 位号 | 字段 | 改前 | 改后 |
 | --- | --- | --- | --- |
+| U1 | lcsc | C2891839 | C5205141 |
+| U1 | deviceName | AMS1117-3.3 | AMS1117-3.3V_C5205141 |
+| U1 | manufacturerPart | AMS1117-3.3 | AMS1117-3.3V |
+| U1 | manufacturer | YONGYUTAI(永裕泰) | JSMSEMI(杰盛微) |
+| U1 | symbolUuid | a1ad5024036eb077 | 42a2c20ee30354dc |
 
 **网络变化**
 
@@ -71,6 +76,10 @@
 
 **BOM 变化**
 
+| 变化 | C 号 | 数量 | 位号 |
+| --- | --- | --- | --- |
+| added | C5205141 | 1 | U1 |
+| removed | C2891839 | 1 | U1 |
 
 ## 7 未受影响部分确认
 

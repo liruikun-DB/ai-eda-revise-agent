@@ -1,6 +1,6 @@
 # 改版报告 · ReviseFixture_LDO · 位号 U1
 
-> 生成时间：2026-12-20 11:13:15　　工具：ai-eda-revise-agent（豆包 + 嘉立创EDA专业版 CLI）
+> 生成时间：2026-12-20 11:19:45　　工具：ai-eda-revise-agent（豆包 + 嘉立创EDA专业版 CLI）
 
 ## 1 改版请求
 

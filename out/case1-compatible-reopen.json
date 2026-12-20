@@ -1,5 +1,5 @@
 {
-  "readAt": "2026-12-20T03:12:48.638Z",
+  "readAt": "2026-12-20T03:19:19.204Z",
   "project": {
     "uuid": "e6d61d1a506138152f43df1cc357d187adec0614f88b74e6cb12300f72350c6d",
     "friendlyName": "ReviseFixture_LDO",
@@ -201,8 +201,8 @@
       "supplierFootprint": "SOT-223",
       "footprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
       "footprintUuid": "43bf6df31456f686",
-      "symbolUuid": "d9df0bb60764eb2a",
-      "deviceUuid": "bed98e5854b3ad54",
+      "symbolUuid": "42a2c20ee30354dc",
+      "deviceUuid": "2ed7ef874e446ec1",
       "partClass": "Extended Part",
       "addIntoBom": true,
       "addIntoPcb": true,
