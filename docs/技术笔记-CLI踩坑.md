@@ -30,6 +30,8 @@
 15. **写入是异步的**。返回 `ok` 只代表写进了 Source 数据，网表/DRC 要等约 1 秒才刷新；写后立刻读到的旧快照不代表失败。本项目固定 `sleep(1500)` 再重读，并且额外做一次「关会话 → 重开工程 → 再读」的落盘复核。
 16. **落盘数据在 `sch/` 子目录，不在 `.eprj3` 里**。`.eprj3` 只有 2~3KB，真正的内容是 `sch/Schematic1/P1.esch2`（本项目夹具 ~280KB）。所以「还原工程」必须连子目录一起还原，只拷 `.eprj3` 不动数据 —— 这个坑真踩过。
 17. **`format validate` 校验的是文件结构**，不是电气正确性。夹具改前改后都是 `error:0 / warning:1 (COMPANION_MISSING) / info:1`，那个 warning 是 CLI 生成工程缺 CANVAS 段的既有状态，与本次改动无关。
+18. **建桩导线不要带 net，否则短桩上会重复挂网名标签**。夹具里器件引脚到末端 NetLabel 的短桩，若 `Wire.add(..., net)` 带组级网络名，导线会与末端 NetLabel 各挂一份网名，短桩上渲染两个标签叠压；正确做法是桩导线不带 net，网络名由末端唯一 NetLabel 赋予该 WIRE 组（见 `scripts/js/build-fixture.js`）。
+19. **`ATTRMATCHCODE` 匹配码告警先查实例 Name 属性，不要先怀疑库归属**。取一颗同类型正常件与告警件逐项对比实例属性：标准件 `Name="={Value}"`（公式自动显示阻值）、`valueVisible=true`、`keyVisible=false`、有 x/y 坐标；告警件常被写成硬编码型号字符串（如 `0603WAF1003T5E`）、`valueVisible=false`（值被隐藏）、无坐标。修复两步：Source `update` 把 Name 改回 `={Value}`，再 `updateAttribute` 打开 `valueVisible`、补 x/y；改完重跑 DRC 确认 `match:[]`，再截图目视阻值已显示。已验证死路：`replace` / `remove+add` 会复用工程库私有副本、不刷新标准归属；磁盘补 DEVICE/SYMBOL 副本 `user/client`、META `3D Model` 后缀重载后告警依旧（校验不读这些字段）；`LIB_Device.get/modify/delete` 作用不了工程库私有副本（仅个人库可改）；本 build 无器件标准化/刷新归属 API。属性可见性/坐标在 `.esch2` 的 ATTR 记录上，组件 `getState_*` 不直接暴露，需读磁盘对照正常件。
 
 ## 5 一句话总结
 

@@ -72,7 +72,9 @@ for (const n of spec.nets) {
     const [dx, dy] = dirOf(pin.rotation);
     const ex = pin.x + dx * stub;
     const ey = pin.y + dy * stub;
-    await eda.sch_PrimitiveWire.create([pin.x, pin.y, ex, ey], n.net);
+    // 导线不再带 net（避免与 NetLabel 各挂一份组级网络名，导致短桩上重复出现两个网名）；
+    // 网络名由末端唯一的 NetLabel 赋予该 WIRE 组。
+    await eda.sch_PrimitiveWire.create([pin.x, pin.y, ex, ey]);
     await eda.sch_PrimitiveAttribute.createNetLabel(ex, ey, n.net);
     rec.pins.push({ ref: ref, pinX: pin.x, pinY: pin.y, stubEndX: ex, stubEndY: ey, stub: stub });
   }

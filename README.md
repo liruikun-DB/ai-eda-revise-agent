@@ -66,7 +66,7 @@ README.md                    本文件
 目标验收表.md                  A1–A9 逐条验收项 + 立项目标对照
 docs/复现说明.md              环境准备、命令、预期输出、常见坑
 docs/模型接入记录.md           模型侧实测记录与接入方式
-docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（17 条）
+docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（19 条）
 docs/reports/                3 个案例 + 3 张改版单的改版报告
 scripts/
   eda.ps1                    CLI 封装（会话管理、脚本拼接、doc 缓存）
