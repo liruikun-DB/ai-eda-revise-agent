@@ -33,6 +33,14 @@
 18. **建桩导线不要带 net，否则短桩上会重复挂网名标签**。夹具里器件引脚到末端 NetLabel 的短桩，若 `Wire.add(..., net)` 带组级网络名，导线会与末端 NetLabel 各挂一份网名，短桩上渲染两个标签叠压；正确做法是桩导线不带 net，网络名由末端唯一 NetLabel 赋予该 WIRE 组（见 `scripts/js/build-fixture.js`）。
 19. **`ATTRMATCHCODE` 匹配码告警先查实例 Name 属性，不要先怀疑库归属**。取一颗同类型正常件与告警件逐项对比实例属性：标准件 `Name="={Value}"`（公式自动显示阻值）、`valueVisible=true`、`keyVisible=false`、有 x/y 坐标；告警件常被写成硬编码型号字符串（如 `0603WAF1003T5E`）、`valueVisible=false`（值被隐藏）、无坐标。修复两步：Source `update` 把 Name 改回 `={Value}`，再 `updateAttribute` 打开 `valueVisible`、补 x/y；改完重跑 DRC 确认 `match:[]`，再截图目视阻值已显示。已验证死路：`replace` / `remove+add` 会复用工程库私有副本、不刷新标准归属；磁盘补 DEVICE/SYMBOL 副本 `user/client`、META `3D Model` 后缀重载后告警依旧（校验不读这些字段）；`LIB_Device.get/modify/delete` 作用不了工程库私有副本（仅个人库可改）；本 build 无器件标准化/刷新归属 API。属性可见性/坐标在 `.esch2` 的 ATTR 记录上，组件 `getState_*` 不直接暴露，需读磁盘对照正常件。
 
-## 5 一句话总结
+## 5 PCB 布局布线与 DRC
+
+20. **焊盘读取方法名是 `getAllPinsByPrimitiveId(compId)`，没有 `getAllPins`**（调后者报 is not a function）。pad 原始字段 `padNumber / net / x / y / rotation / pad / hole / ...`，`pad` 数组形如 `[RECT|OVAL, 宽, 高, 0]`，宽高单位 mil；getter `getState_X / Y / ParentComponentPrimitiveId`。
+21. **贴焊判定按轴对齐包围盒，不要只看中心距**。gx = max(0, |dx| - w1/2 - w2/2)，gy 同理；`gx=0 且 gy<间距阈值` 才告警，两轴都分离的角对角不算贴。阈值从 `getCurrentRuleConfiguration()` 的 `Spacing.Safe Spacing` 矩阵取实测值（本板 SMD×SMD / TH 均 0.152mm ≈ 6mil），不要凭记忆写。
+22. **改布局前先 `clearRouting('all')` 清旧线/过孔**，否则旧走线与新布局打架。横向 0603 件翻转：`modify` 无 mirror/flip 字段，`rotation:180` 左右焊盘互换（等效水平镜像），转后回读焊盘 net 确认朝向。布线/铺铜几何变更后必须 `rebuildAllCopperRegions()` 再跑 DRC，否则旧填充围绕旧走线，会误报大片铺铜到走线/过孔 0mil 间距。
+23. **极速引擎 ULTRA_FAST（optimization:2）有 cluster 缺陷**：局部重排（DISCH 类网络）阶段报 `minComps undefined` 崩溃，0 走线提交、画布未污染；与板况/网表/规则无关。退回普通引擎 COMPLETION（optimization:1），不传 engineConfig，走工程默认规则。`save()` 返回 true 不代表磁盘已写，要查 `.epcb2` 的 LastWriteTime/Length 是否刷新、尺寸是否变化，必要时重开工程回读走线/过孔/铺铜数量核对内存态=磁盘态。
+24. **飞线 `getRatlines()` 返回 `{items:[...]}`**，每条 `net/startId/endId/start/end`，条数读 `items.length`，别把返回对象当数组。普通引擎二次布线 `existingPrimitiveMode:'keep'` 只保留既有铜；剩余飞线多为布局拥挤/朝向反置，反复纯布线无效，先回布局拉开间距或翻转器件。
+
+## 6 一句话总结
 
 CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。
