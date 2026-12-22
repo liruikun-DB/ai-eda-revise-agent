@@ -40,6 +40,7 @@
 22. **改布局前先 `clearRouting('all')` 清旧线/过孔**，否则旧走线与新布局打架。横向 0603 件翻转：`modify` 无 mirror/flip 字段，`rotation:180` 左右焊盘互换（等效水平镜像），转后回读焊盘 net 确认朝向。布线/铺铜几何变更后必须 `rebuildAllCopperRegions()` 再跑 DRC，否则旧填充围绕旧走线，会误报大片铺铜到走线/过孔 0mil 间距。
 23. **极速引擎 ULTRA_FAST（optimization:2）有 cluster 缺陷**：局部重排（DISCH 类网络）阶段报 `minComps undefined` 崩溃，0 走线提交、画布未污染；与板况/网表/规则无关。退回普通引擎 COMPLETION（optimization:1），不传 engineConfig，走工程默认规则。`save()` 返回 true 不代表磁盘已写，要查 `.epcb2` 的 LastWriteTime/Length 是否刷新、尺寸是否变化，必要时重开工程回读走线/过孔/铺铜数量核对内存态=磁盘态。
 24. **飞线 `getRatlines()` 返回 `{items:[...]}`**，每条 `net/startId/endId/start/end`，条数读 `items.length`，别把返回对象当数组。普通引擎二次布线 `existingPrimitiveMode:'keep'` 只保留既有铜；剩余飞线多为布局拥挤/朝向反置，反复纯布线无效，先回布局拉开间距或翻转器件。
+25. **PCB↔原理图逐脚网表比对踩坑（V4.1.128 实测）**：① 未激活原理图图页时 `getNetlist()` 返回**空字符串**（len=0），不是 JSON，`JSON.parse` 报 "Unexpected end of JSON input"；先 `activateDoc(board.schematic.page[0].uuid)` 再读。② JLCEDA JSON 的 `components` 是**对象**（uid→器件），不是数组，按数组遍历报 "object is not iterable"；位号在 `props.Designator`，引脚在 `pinInfoMap[pinNumber].net`。③ 临时网络 `$1Nxxx` 两侧编号可能不同，跳过字面编号比对，按「`位号.引脚号` 排序后 join 成集合」比对连通关系，集合相等即连通正确。PCB 侧焊盘用 `getAllPinsByPrimitiveId(compId)` 取 `padNumber/net`。定稿基线：19 器件 = 19、59 引脚 = 59，0 缺/多/不一致，临时网络连通性全对；脚本 `scripts/compare-netlist.js`。
 
 ## 6 一句话总结
 
