@@ -47,6 +47,15 @@
     - **CLI 截图帧可能不刷新**：`getCurrentRenderedAreaImage` 新旧字节数不变、`zoomToRegion/zoomTo` 局部缩放可能不生效；局部放大复核不可靠时，以整板截图 + 磁盘 ATTR 属性为准，不要凭未刷新的局部帧下结论。
     - **落盘核验细化**：`save()` 返回 true 且内容与磁盘无新差异时，mtime/Length 可能不刷新；不能只查 mtime，须直接读磁盘 `.epcb2` NDJSON，比对关键器件 `x/y/angle` 与 ATTR 的 `angle/reverse/mirror` 确认内存态=磁盘态。位号朝向看 ATTR 的 `angle/reverse/mirror`（全 0/false 即正向），截图里旁侧网络标签的反向字形易被误读成位号倒置。
 
+27. **PCB 走线读取、线宽分档与加宽间距违例（2026-12-23 实测）**：
+    - **读走线前必须激活 PCB 画布**：`pcb_PrimitiveLine.getAll()` 前要先 `activateDoc(board.pcb.uuid)`，否则内部取当前文档 null，抛 `Cannot read properties of null (reading 'map')`（与原理图未激活读空串同类）。getter 全名 `getState_PrimitiveId/Net/Layer/LineWidth/StartX/StartY/EndX/EndY`；线宽单位 mil。
+    - **磁盘 NDJSON 走线是 LINE 记录**：头 `||` 属性段，**分隔符是双竖线 `||`，不是 `|||`**（按 `|||` 拆会取空）。属性字段 `netName/layerId/startX/startY/endX/endY/width(mil)/locked/zIndex`；线宽在 `width`，不是 `lineWidth`。
+    - **普通自动布线不接受线宽参数**：`autoRouting/startAutoRouting` props 无网级线宽字段；网络类 `Track` 规则存的是规则名（`default`/规则名），规则配置 `Physics.Track` 只有一组 min/default/max，无法给单个网络单独定宽。线宽只能走线级 `modify(id,{lineWidth})` 落地，改后须重新 `get()` 读回。
+    - **10mil 密网格里直接加粗电源线会侵入相邻走线/焊盘**：本板规则 Track-Track 0.102mm、Track-SMDPad 0.152mm；VIN 从 10→39mil(1mm) 后出 41 项 Clearance（Track-Track 18、Pad-Track 23），0 连接错误（网没断）。合规做法：板内长距离主干保留宽线，连接器/芯片扇出贴焊盘段收窄到 10mil；收窄后必须 `rebuildAllCopperRegions()` 再跑 DRC，违例清零。
+    - **DRC 违例对象定位**：primitiveId 在 `errData.obj1/obj2`（兜底 `objs` 数组）；`obj1.suffix` 形如 `(VIN): e303` = 网络+序号；`errData.position` 是违例位置坐标；`errData.minDistance/clearance` 是实测间距/应达间距。
+    - **载流参考（1oz 外层，IPC-2221 经验，非工具强制）**：10mil≈1A、20mil≈1.4A、1mm≈2.5A；1A 充电主回路保守取 1mm，进芯片/连接器扇出段收窄。具体线宽以实际电流与官方载流曲线为准，不要照抄本板数值。
+    - **包装脚本必须用 pwsh 7**：`run-alive.ps1` 用 `ConvertFrom-Json -AsHashtable`，Windows PowerShell 5.1 报「找不到参数 AsHashtable」；本机 pwsh 7.6.4 可跑。命令行内联 `$var` 会被外层 shell 吞掉，复杂解析写 `.ps1` 用 `pwsh -File` 执行。
+
 ## 6 一句话总结
 
 CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。
