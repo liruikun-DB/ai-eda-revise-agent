@@ -42,6 +42,11 @@
 24. **飞线 `getRatlines()` 返回 `{items:[...]}`**，每条 `net/startId/endId/start/end`，条数读 `items.length`，别把返回对象当数组。普通引擎二次布线 `existingPrimitiveMode:'keep'` 只保留既有铜；剩余飞线多为布局拥挤/朝向反置，反复纯布线无效，先回布局拉开间距或翻转器件。
 25. **PCB↔原理图逐脚网表比对踩坑（V4.1.128 实测）**：① 未激活原理图图页时 `getNetlist()` 返回**空字符串**（len=0），不是 JSON，`JSON.parse` 报 "Unexpected end of JSON input"；先 `activateDoc(board.schematic.page[0].uuid)` 再读。② JLCEDA JSON 的 `components` 是**对象**（uid→器件），不是数组，按数组遍历报 "object is not iterable"；位号在 `props.Designator`，引脚在 `pinInfoMap[pinNumber].net`。③ 临时网络 `$1Nxxx` 两侧编号可能不同，跳过字面编号比对，按「`位号.引脚号` 排序后 join 成集合」比对连通关系，集合相等即连通正确。PCB 侧焊盘用 `getAllPinsByPrimitiveId(compId)` 取 `padNumber/net`。定稿基线：19 器件 = 19、59 引脚 = 59，0 缺/多/不一致，临时网络连通性全对；脚本 `scripts/js/compare-netlist.js`。
 
+26. **PCB 舒展性（丝印嵌套/占位贴压/越框）不在 DRC 覆盖内，须用封装真实几何单独判**。DRC 只校验电气间距/贴焊，丝印黄框互相嵌套、焊盘落他人丝印、器件探出板框这类目视问题 DRC 不会报。口径：`lib_Footprint.getGeometry(fp.uuid,'project')` 取 `bodyBBox`（丝印视觉框）/`fullBBox`（布局占位框）/`pads`，**第二参必须传字符串 `'project'`**，传库 uuid 返回 undefined；全局 bbox 对局部 bbox 四角点做旋转（rot90/270 宽高互换）再平移到锚点，非对称锚点器件（接口/IC）不能用「中心±半宽」估算；两两重叠按轴对齐投影 `ox>0 且 oy>0` 判，body、full 各跑一遍；越界按 fullBBox 对板框 ±1mil 判。板框按内件 full bbox + 25–30mil 余量外扩，不足先加大板框，不要硬塞器件。
+    - **官方 `startAutoLayout()` 本类小板不可用**：作业可跑到 `completed/progress100`，但实测器件被打散到很大范围、J1/IC/LED 旋转错乱、模块顺序打乱、飞线交叉、丝印倒置；结果只在内存、不落盘，不可直接采用，分区坐标须人工/脚本按分组给定。
+    - **CLI 截图帧可能不刷新**：`getCurrentRenderedAreaImage` 新旧字节数不变、`zoomToRegion/zoomTo` 局部缩放可能不生效；局部放大复核不可靠时，以整板截图 + 磁盘 ATTR 属性为准，不要凭未刷新的局部帧下结论。
+    - **落盘核验细化**：`save()` 返回 true 且内容与磁盘无新差异时，mtime/Length 可能不刷新；不能只查 mtime，须直接读磁盘 `.epcb2` NDJSON，比对关键器件 `x/y/angle` 与 ATTR 的 `angle/reverse/mirror` 确认内存态=磁盘态。位号朝向看 ATTR 的 `angle/reverse/mirror`（全 0/false 即正向），截图里旁侧网络标签的反向字形易被误读成位号倒置。
+
 ## 6 一句话总结
 
 CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。
