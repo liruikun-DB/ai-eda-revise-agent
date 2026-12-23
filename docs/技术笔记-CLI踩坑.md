@@ -63,6 +63,15 @@
     - **`Cannot read properties of undefined (reading 'isAsync')` 多为文档上下文瞬时丢失**：同环境 audit/route/place 脚本正常、仅某条脚本偶发该错时，先原样重跑一次恢复；`isAsync` 是 CLI 包装层判断函数异步性时读的字段，底层对象随文档上下文瞬时为 undefined。不要据此判 modify/getAll 接口不可用；重跑仍报错再排查文档激活与入参。
     - **电源线宽分档闭环**：先探针取新布局目标焊盘坐标（摆位改动后不能沿用上一轮）；按「主干按载流留宽、距焊盘 8mil 内扇出段收窄、小电流网络一档、其余默认」分档走线级 `modify`。加宽必出 Clearance（0 连接错误、网未断），流程：加宽 → `rebuildAllCopperRegions()` → DRC 取违例走线 id → 违例的电源段收窄默认线宽 → 重建铺铜 → DRC 清零；收窄后直接读磁盘 NDJSON 分组核对内存态=磁盘态。本板落地：VIN 主干 39mil(≈1mm)、近焊盘 20mil、BAT 16mil(≈0.4mm)、其余 10mil。
 
+29. **旋转器件焊盘几何、DRC 凭据与铺铜填充解析（2026-12-23 实测）**：
+    - **旋转 ±90/270 器件的焊盘宽高必须交换**：pad `[RECT,宽,高,0]` 是封装本地尺寸；器件 rotation 为 90/270 时，板坐标 x 半宽=本地高/2、y 半高=本地宽/2。不交换会把竖排焊盘算成横排，几何间距整体偏乐观，出现「DRC 报干涉、脚本核算不贴」的矛盾。核算前先读 `getState_Rotation()`，±90 交换 w/h。
+    - **DRC `errData.position` 是局部标记点，与全局板坐标对不上，不可用于反推距离**；可靠凭据只有 `obj1/obj2` primitiveId + `getAll` 实测走线/焊盘全局坐标。
+    - **铜边距 ≠ 中心线距**：脚本核算是中心线到焊盘边缘距离，判定干涉要再减线宽半宽（铜边距 = 中心线距 − w/2）；只比中心线距会漏掉 20mil 线压邻焊盘。
+    - **铺铜填充区域 source 是命令式路径**：`getState_PourFills()[].path.getSource()` 返回 `[[x,y,"L",x2,y2,...],[...,"ARC",r,...]]` 段序列（L 直线 / ARC 圆弧），不是 `[[x,y],...]` 顶点数组；跑射线法判点在铜箔内前先按段解析。
+    - **排除缓存快照**：`session close --session <id> --destroy` → `open --path <eprj3>` 重载拿新 sessionId 再跑 DRC；重载后告警消失即异步/缓存快照，仍在才是真几何干涉。
+    - **过孔**：`pcb_PrimitiveVia.create(net,x,y,holeDiameter,diameter,viaType?)`；通孔 viaType 省略或 `VIA(0)`，`diameter>holeDiameter>0`，非法抛 INVALID_PARAM 不留半成品。底层无器件焊盘群，顶层拥挤压邻焊盘时，可顶层扇出短线 + 过孔 + 底层主干绕行。
+    - **GND 地脚未连铜箔规律**：未连的多为芯片 EP / 内侧地脚、电容地脚，被器件本体或相邻脚围在中间，顶层铜箔到达受限；preserveSilos=false 时底层被走线切成的孤岛可能被丢弃。这类在 CLI 下手动重构两层铜箔拓扑风险高，优先编辑器 GUI 目视打过孔贯通底层整片。
+
 ## 6 一句话总结
 
 CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。
