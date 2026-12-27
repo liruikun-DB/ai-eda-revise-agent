@@ -293,3 +293,103 @@ function comparePins(oldPins, newPins) {
     issues: issues
   };
 }
+
+// DFM 可制造性检查：先探测当前构建是否支持，不可用则如实落原因，不编造结果。
+// 仅私有化构建可执行 checkDfm；其它构建 getDfmAvailability 返回 available=false 且不抛错。
+// 结果不完整（failedItems>0 或抛 INCOMPLETE_RESULT）同样不视为检查通过。
+async function runDfm() {
+  const out = { available: false, buildType: null, reason: null, issues: [], failedItems: null, warnings: [], error: null };
+  try {
+    const avail = await eda.pcb_Dfm.getDfmAvailability();
+    out.available = !!(avail && avail.available);
+    out.buildType = (avail && avail.buildType) || null;
+    out.reason = (avail && avail.reason) || null;
+    if (!out.available) { return out; }
+    const res = await eda.pcb_Dfm.checkDfm();
+    out.failedItems = (res && res.failedItems === undefined) ? null : res.failedItems;
+    out.warnings = (res && res.warnings) || [];
+    out.issues = ((res && res.issues) || []).map(v => ({
+      ruleName: v.ruleName || '', errorType: v.errorType || '', subtype: v.subtype || '',
+      obj1: v.obj1 || '', obj1Type: v.obj1Type || '', obj2: v.obj2 || '', obj2Type: v.obj2Type || '',
+      position: v.position || null
+    }));
+  } catch (e) {
+    out.error = String((e && e.message) || e);
+  }
+  return out;
+}
+
+// 制造资料导出：单文件接口（Gerber/BOM/坐标/IPC-D-356A/PDF）经 saveFileToFileSystem 落盘。
+// 一键打包 getManufactureData 仅私有化部署有效，本机普通构建会 throw，不在此调用。
+// 返回每个文件的落盘状态与元信息；写盘失败逐条记录，不中断其余文件。
+async function exportManufactureFiles(outDir, prefix) {
+  const out = { outDir: outDir, files: [], bundled: { available: false, reason: 'getManufactureData 一键打包仅私有化部署版本有效，本机普通构建不支持' } };
+  const safePrefix = (prefix || 'board').replace(/[^\w\-]+/g, '_');
+  try { await eda.sys_FileSystem.createDirectoryInFileSystem(outDir); }
+  catch (e) { out.dirError = String((e && e.message) || e); }
+
+  const tasks = [
+    { kind: 'gerber', ext: '.zip', make: () => eda.pcb_ManufactureData.getGerberFile(safePrefix + '_gerber') },
+    { kind: 'bom', ext: '.xlsx', make: () => eda.pcb_ManufactureData.getBomFile(safePrefix + '_bom', 'xlsx') },
+    { kind: 'pnp', ext: '.xlsx', make: () => eda.pcb_ManufactureData.getPickAndPlaceFile(safePrefix + '_pnp', 'xlsx') },
+    { kind: 'd356a', ext: '.356a', make: () => eda.pcb_ManufactureData.getIpcD356AFile(safePrefix + '_d356a') },
+    { kind: 'pdf', ext: '.pdf', make: () => eda.pcb_ManufactureData.getPdfFile(safePrefix + '_pdf') }
+  ];
+  for (const t of tasks) {
+    const rec = { kind: t.kind, saved: false, fileName: null, size: null, type: null, error: null };
+    try {
+      const f = await t.make();
+      if (!f) { rec.error = 'no-file-returned'; out.files.push(rec); continue; }
+      let name = f.name || (t.kind + t.ext);
+      if (!/\.[A-Za-z0-9]+$/.test(name)) { name = name + t.ext; }
+      rec.fileName = name;
+      rec.size = f.size || null;
+      rec.type = f.type || null;
+      const ok = await eda.sys_FileSystem.saveFileToFileSystem(outDir + '/', f, name);
+      rec.saved = !!ok;
+      if (!ok) { rec.error = 'saveFileToFileSystem returned false'; }
+    } catch (e) { rec.error = String((e && e.message) || e); }
+    out.files.push(rec);
+  }
+  return out;
+}
+
+// PCB DRC：在当前工程 PCB 上跑结构化 DRC 复核，如实采集结果。
+// 只采集、不自动判“通过”：state=failed 表示存在违规；state=incomplete 或 failedItems>0
+// 表示规则未跑完、结果不完整，同样不能视为 DRC 通过。
+async function runPcbDrc() {
+  const out = {
+    available: false, state: null, totalCount: null, failedItems: null,
+    violationCount: 0, groups: [], violations: [], checkedAt: null, error: null
+  };
+  try {
+    const proj = await getProjectInfo();
+    const info = await getProjectInfo(proj.uuid);
+    const tree = (info && info.data) ? info.data : (proj && proj.data) || [];
+    const board = tree.find(b => b && b.itemType === 'Board');
+    if (!board || !board.pcb || !board.pcb.uuid) {
+      out.error = { code: 'NO_PCB', message: '工程树里找不到 PCB 文档' };
+      return out;
+    }
+    await activateDoc(board.pcb.uuid, 20000);
+    await sleep(300);
+    const res = await eda.pcb_Drc.checkDetailed({ includeGroups: true });
+    const violations = (res && res.violations) || [];
+    out.available = true;
+    out.state = res.state || null;
+    out.totalCount = (res.totalCount === undefined) ? null : res.totalCount;
+    out.failedItems = (res.failedItems === undefined) ? null : res.failedItems;
+    out.violationCount = violations.length;
+    out.groups = (res.groups || []).map(g => ({ name: g.name, count: g.count }));
+    out.violations = violations.slice(0, 50).map(v => ({
+      ruleName: v.ruleName || '', errorType: v.errorType || '', explanation: v.explanation || '',
+      obj1: v.obj1 || '', obj1Type: v.obj1Type || '', obj2: v.obj2 || '', obj2Type: v.obj2Type || '',
+      position: v.position || null
+    }));
+    out.checkedAt = res.checkedAt || new Date().toISOString();
+    return out;
+  } catch (e) {
+    out.error = { code: 'DRC_COLLECT_FAILED', message: String((e && e.message) || e) };
+    return out;
+  }
+}

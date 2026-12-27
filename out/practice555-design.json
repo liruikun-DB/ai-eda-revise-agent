@@ -1,0 +1,1095 @@
+{
+  "readAt": "2026-12-26T05:26:56.21Z",
+  "project": {
+    "uuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+    "friendlyName": "Board555",
+    "description": "555 呼吸灯板复刻（TP4056+NE555）"
+  },
+  "pages": [
+    {
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicUuid": "b0852f0897062fdf",
+      "partCount": 19
+    }
+  ],
+  "componentCount": 19,
+  "netCount": 15,
+  "components": [
+    {
+      "uid": "gge1",
+      "designator": "C1",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "lcsc": "C15850",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "supplierFootprint": "0805",
+      "footprintName": "C0805",
+      "footprintUuid": "3fb8a55ae688f799",
+      "symbolUuid": "62c9fd043cf2aaaf",
+      "deviceUuid": "43a7bfa232a81a85",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "25b161707248e951",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 285,
+      "y": 550,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VIN"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge2",
+      "designator": "C2",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "lcsc": "C15850",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "supplierFootprint": "0805",
+      "footprintName": "C0805",
+      "footprintUuid": "3fb8a55ae688f799",
+      "symbolUuid": "62c9fd043cf2aaaf",
+      "deviceUuid": "43a7bfa232a81a85",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "4a953ffad48cd350",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 210,
+      "y": 320,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "BAT"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge3",
+      "designator": "C3",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "lcsc": "C15850",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "supplierFootprint": "0805",
+      "footprintName": "C0805",
+      "footprintUuid": "3fb8a55ae688f799",
+      "symbolUuid": "62c9fd043cf2aaaf",
+      "deviceUuid": "43a7bfa232a81a85",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "80428ad59604a3b3",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 700,
+      "y": 250,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "TIMER"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge4",
+      "designator": "C4",
+      "deviceName": "TCC0603X7R104K500CTS",
+      "lcsc": "C282520",
+      "manufacturer": "CCTC(三环)",
+      "manufacturerPart": "TCC0603X7R104K500CTS",
+      "supplierFootprint": "0603",
+      "footprintName": "C0603",
+      "footprintUuid": "6957698037264712",
+      "symbolUuid": "973c1c04762cffea",
+      "deviceUuid": "06e809510b74b24b",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "d75e11c3aac609d2",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 770,
+      "y": 320,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "CTRL"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge5",
+      "designator": "J1",
+      "deviceName": "HC-TYPE-C-6P-012A",
+      "lcsc": "C19274013",
+      "manufacturer": "HC(虹成电子)",
+      "manufacturerPart": "HC-TYPE-C-6P-012A",
+      "supplierFootprint": "SMD",
+      "footprintName": "USB-C-SMD_HC-TYPE-C-6P-012A",
+      "footprintUuid": "70b64286e61e601b",
+      "symbolUuid": "f6b25cb899904510",
+      "deviceUuid": "4888e4c8ee34e27f",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "78fcb954c068e87f",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 145,
+      "y": 560,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "EP",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "name": "EP",
+          "net": "GND"
+        },
+        {
+          "number": "3",
+          "name": "EP",
+          "net": "GND"
+        },
+        {
+          "number": "4",
+          "name": "EP",
+          "net": "GND"
+        },
+        {
+          "number": "A5",
+          "name": "CC1",
+          "net": "$1N53"
+        },
+        {
+          "number": "A9",
+          "name": "VBUS",
+          "net": "VIN"
+        },
+        {
+          "number": "A12",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "number": "B5",
+          "name": "CC2",
+          "net": "$1N54"
+        },
+        {
+          "number": "B9",
+          "name": "VBUS",
+          "net": "VIN"
+        },
+        {
+          "number": "B12",
+          "name": "GND",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge6",
+      "designator": "J2",
+      "deviceName": "BX-PH2.0-2PWZ",
+      "lcsc": "C18077753",
+      "manufacturer": "Bossie(博锡)",
+      "manufacturerPart": "BX-PH2.0-2PWZ",
+      "supplierFootprint": "弯插,P=2mm",
+      "footprintName": "CONN-TH_2P-P2.00_BX-PH2.0-2PWZ",
+      "footprintUuid": "bc43f0e62ac033ce",
+      "symbolUuid": "e65ff027d6b7ada4",
+      "deviceUuid": "a6a78a7c0d6cfc8e",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "e1d20a98944f7bb2",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 120,
+      "y": 320,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "BAT"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge7",
+      "designator": "LED1",
+      "deviceName": "KT-0603R",
+      "lcsc": "C2286",
+      "manufacturer": "KENTO",
+      "manufacturerPart": "KT-0603R",
+      "supplierFootprint": "0603",
+      "footprintName": "LED-SMD_L1.6-W0.8-R-RD",
+      "footprintUuid": "667995cdcb08bc77",
+      "symbolUuid": "b94ef0682813a932",
+      "deviceUuid": "a08872066961864a",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "a3401d4ebfeb0311",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 730,
+      "y": 630,
+      "rotation": 180,
+      "pins": [
+        {
+          "number": "1",
+          "name": "A",
+          "net": "$1N50"
+        },
+        {
+          "number": "2",
+          "name": "K",
+          "net": "CHRG_K"
+        }
+      ]
+    },
+    {
+      "uid": "gge8",
+      "designator": "LED2",
+      "deviceName": "KT-0603R",
+      "lcsc": "C2286",
+      "manufacturer": "KENTO",
+      "manufacturerPart": "KT-0603R",
+      "supplierFootprint": "0603",
+      "footprintName": "LED-SMD_L1.6-W0.8-R-RD",
+      "footprintUuid": "667995cdcb08bc77",
+      "symbolUuid": "b94ef0682813a932",
+      "deviceUuid": "a08872066961864a",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "ed8e746a2e225e22",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 730,
+      "y": 538,
+      "rotation": 180,
+      "pins": [
+        {
+          "number": "1",
+          "name": "A",
+          "net": "$1N51"
+        },
+        {
+          "number": "2",
+          "name": "K",
+          "net": "STDBY_K"
+        }
+      ]
+    },
+    {
+      "uid": "gge9",
+      "designator": "LED3",
+      "deviceName": "KT-0603R",
+      "lcsc": "C2286",
+      "manufacturer": "KENTO",
+      "manufacturerPart": "KT-0603R",
+      "supplierFootprint": "0603",
+      "footprintName": "LED-SMD_L1.6-W0.8-R-RD",
+      "footprintUuid": "667995cdcb08bc77",
+      "symbolUuid": "b94ef0682813a932",
+      "deviceUuid": "a08872066961864a",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "a14b2611d9443231",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 1020,
+      "y": 338,
+      "rotation": 180,
+      "pins": [
+        {
+          "number": "1",
+          "name": "A",
+          "net": "$1N52"
+        },
+        {
+          "number": "2",
+          "name": "K",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge10",
+      "designator": "R1",
+      "deviceName": "0603WAF1201T5E",
+      "lcsc": "C22765",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1201T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "d4cc9950607ad051",
+      "deviceUuid": "3e239009fcf4cda5",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "89cc30bc6e39fc46",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 325,
+      "y": 570,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "PROG"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge11",
+      "designator": "R2",
+      "deviceName": "0603WAF1001T5E",
+      "lcsc": "C21190",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1001T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "9ad1db49b85165f1",
+      "deviceUuid": "99f724a738f0a317",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "aff80b76791bf241",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 620,
+      "y": 630,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VIN"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "$1N50"
+        }
+      ]
+    },
+    {
+      "uid": "gge12",
+      "designator": "R3",
+      "deviceName": "0603WAF1001T5E",
+      "lcsc": "C21190",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1001T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "9ad1db49b85165f1",
+      "deviceUuid": "99f724a738f0a317",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "0d9d1f7a07ef90be",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 620,
+      "y": 538,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VIN"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "$1N51"
+        }
+      ]
+    },
+    {
+      "uid": "gge13",
+      "designator": "R4",
+      "deviceName": "CR0603F220RP05Z",
+      "lcsc": "C881327",
+      "manufacturer": "EVER OHMS(天二科技)",
+      "manufacturerPart": "CR0603F220RP05Z",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "e31304789098dac9",
+      "deviceUuid": "6cc5f519d67227fe",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "559b9c6e6dbcbc6c",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 900,
+      "y": 338,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "OUT"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "$1N52"
+        }
+      ]
+    },
+    {
+      "uid": "gge14",
+      "designator": "R5",
+      "deviceName": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1003T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "dd3d74285f86e257",
+      "deviceUuid": "25d6eb9a5dfd466c",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "b0d1eea509ff6c92",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 500,
+      "y": 250,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "BAT"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "DISCH"
+        }
+      ]
+    },
+    {
+      "uid": "gge15",
+      "designator": "R6",
+      "deviceName": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1003T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "dd3d74285f86e257",
+      "deviceUuid": "25d6eb9a5dfd466c",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "d9229f6ee56808a3",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 600,
+      "y": 250,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "DISCH"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "TIMER"
+        }
+      ]
+    },
+    {
+      "uid": "gge16",
+      "designator": "R7",
+      "deviceName": "0603WAF5101T5E",
+      "lcsc": "C23186",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF5101T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "803dd095eef2cdd6",
+      "deviceUuid": "1a163835c9200962",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "7f2633652fb26ca2",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 50,
+      "y": 590,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "$1N53"
+        }
+      ]
+    },
+    {
+      "uid": "gge17",
+      "designator": "R8",
+      "deviceName": "0603WAF5101T5E",
+      "lcsc": "C23186",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF5101T5E",
+      "supplierFootprint": "0603",
+      "footprintName": "R0603",
+      "footprintUuid": "cb65c6a87b1b19b8",
+      "symbolUuid": "803dd095eef2cdd6",
+      "deviceUuid": "1a163835c9200962",
+      "partClass": "Basic Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "a79532d2b43d97f2",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 50,
+      "y": 540,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "$1N54"
+        }
+      ]
+    },
+    {
+      "uid": "gge18",
+      "designator": "U1",
+      "deviceName": "TP4056_C382139",
+      "lcsc": "C382139",
+      "manufacturer": "TPOWER(天源)",
+      "manufacturerPart": "TP4056",
+      "supplierFootprint": "ESOP-8",
+      "footprintName": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+      "footprintUuid": "a42d81e3fa4f06c7",
+      "symbolUuid": "2fb821eca047fcbf",
+      "deviceUuid": "f28a24cd20a43834",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "d6dc3daad1a35b0e",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 430,
+      "y": 570,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "TEMP",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "name": "PROG",
+          "net": "PROG"
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "number": "4",
+          "name": "VCC",
+          "net": "VIN"
+        },
+        {
+          "number": "5",
+          "name": "BAT",
+          "net": "BAT"
+        },
+        {
+          "number": "6",
+          "name": "STDBY#",
+          "net": "STDBY_K"
+        },
+        {
+          "number": "7",
+          "name": "CHRG#",
+          "net": "CHRG_K"
+        },
+        {
+          "number": "8",
+          "name": "CE",
+          "net": "VIN"
+        },
+        {
+          "number": "9",
+          "name": "EP",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "uid": "gge19",
+      "designator": "U2",
+      "deviceName": "NE555",
+      "lcsc": "C504549",
+      "manufacturer": "",
+      "manufacturerPart": "NE555",
+      "supplierFootprint": "SOP-8-4.0mm",
+      "footprintName": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "footprintUuid": "c89b154a39f5a49c",
+      "symbolUuid": "1ae32cdc0b600890",
+      "deviceUuid": "1f49fbcefe646aef",
+      "partClass": "Extended Part",
+      "addIntoBom": true,
+      "addIntoPcb": true,
+      "primitiveId": "f3eaf720b23a4764",
+      "pageUuid": "63e2ae9de356b3e3",
+      "pageName": "P1",
+      "schematicName": null,
+      "x": 600,
+      "y": 330,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "name": "TRIG",
+          "net": "TIMER"
+        },
+        {
+          "number": "3",
+          "name": "OUT",
+          "net": "OUT"
+        },
+        {
+          "number": "4",
+          "name": "RESET",
+          "net": "BAT"
+        },
+        {
+          "number": "5",
+          "name": "CONT",
+          "net": "CTRL"
+        },
+        {
+          "number": "6",
+          "name": "THRES",
+          "net": "TIMER"
+        },
+        {
+          "number": "7",
+          "name": "DISCH",
+          "net": "DISCH"
+        },
+        {
+          "number": "8",
+          "name": "VCC",
+          "net": "BAT"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "$1N50",
+      "pinCount": 2,
+      "pins": [
+        "LED1.1",
+        "R2.2"
+      ]
+    },
+    {
+      "name": "$1N51",
+      "pinCount": 2,
+      "pins": [
+        "LED2.1",
+        "R3.2"
+      ]
+    },
+    {
+      "name": "$1N52",
+      "pinCount": 2,
+      "pins": [
+        "LED3.1",
+        "R4.2"
+      ]
+    },
+    {
+      "name": "$1N53",
+      "pinCount": 2,
+      "pins": [
+        "J1.A5",
+        "R7.2"
+      ]
+    },
+    {
+      "name": "$1N54",
+      "pinCount": 2,
+      "pins": [
+        "J1.B5",
+        "R8.2"
+      ]
+    },
+    {
+      "name": "BAT",
+      "pinCount": 6,
+      "pins": [
+        "C2.1",
+        "J2.1",
+        "R5.1",
+        "U1.5",
+        "U2.4",
+        "U2.8"
+      ]
+    },
+    {
+      "name": "CHRG_K",
+      "pinCount": 2,
+      "pins": [
+        "LED1.2",
+        "U1.7"
+      ]
+    },
+    {
+      "name": "CTRL",
+      "pinCount": 2,
+      "pins": [
+        "C4.1",
+        "U2.5"
+      ]
+    },
+    {
+      "name": "DISCH",
+      "pinCount": 3,
+      "pins": [
+        "R5.2",
+        "R6.1",
+        "U2.7"
+      ]
+    },
+    {
+      "name": "GND",
+      "pinCount": 19,
+      "pins": [
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "C4.2",
+        "J1.1",
+        "J1.2",
+        "J1.3",
+        "J1.4",
+        "J1.A12",
+        "J1.B12",
+        "J2.2",
+        "LED3.2",
+        "R1.2",
+        "R7.1",
+        "R8.1",
+        "U1.1",
+        "U1.3",
+        "U1.9",
+        "U2.1"
+      ]
+    },
+    {
+      "name": "OUT",
+      "pinCount": 2,
+      "pins": [
+        "R4.1",
+        "U2.3"
+      ]
+    },
+    {
+      "name": "PROG",
+      "pinCount": 2,
+      "pins": [
+        "R1.1",
+        "U1.2"
+      ]
+    },
+    {
+      "name": "STDBY_K",
+      "pinCount": 2,
+      "pins": [
+        "LED2.2",
+        "U1.6"
+      ]
+    },
+    {
+      "name": "TIMER",
+      "pinCount": 4,
+      "pins": [
+        "C3.1",
+        "R6.2",
+        "U2.2",
+        "U2.6"
+      ]
+    },
+    {
+      "name": "VIN",
+      "pinCount": 7,
+      "pins": [
+        "C1.1",
+        "J1.A9",
+        "J1.B9",
+        "R2.1",
+        "R3.1",
+        "U1.4",
+        "U1.8"
+      ]
+    }
+  ],
+  "bom": [
+    {
+      "lcsc": "C15850",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "supplierFootprint": "0805",
+      "partClass": "Basic Part",
+      "designators": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "qty": 3
+    },
+    {
+      "lcsc": "C18077753",
+      "manufacturerPart": "BX-PH2.0-2PWZ",
+      "manufacturer": "Bossie(博锡)",
+      "deviceName": "BX-PH2.0-2PWZ",
+      "supplierFootprint": "弯插,P=2mm",
+      "partClass": "Extended Part",
+      "designators": [
+        "J2"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C19274013",
+      "manufacturerPart": "HC-TYPE-C-6P-012A",
+      "manufacturer": "HC(虹成电子)",
+      "deviceName": "HC-TYPE-C-6P-012A",
+      "supplierFootprint": "SMD",
+      "partClass": "Extended Part",
+      "designators": [
+        "J1"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C21190",
+      "manufacturerPart": "0603WAF1001T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0603WAF1001T5E",
+      "supplierFootprint": "0603",
+      "partClass": "Basic Part",
+      "designators": [
+        "R2",
+        "R3"
+      ],
+      "qty": 2
+    },
+    {
+      "lcsc": "C22765",
+      "manufacturerPart": "0603WAF1201T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0603WAF1201T5E",
+      "supplierFootprint": "0603",
+      "partClass": "Basic Part",
+      "designators": [
+        "R1"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C2286",
+      "manufacturerPart": "KT-0603R",
+      "manufacturer": "KENTO",
+      "deviceName": "KT-0603R",
+      "supplierFootprint": "0603",
+      "partClass": "Basic Part",
+      "designators": [
+        "LED1",
+        "LED2",
+        "LED3"
+      ],
+      "qty": 3
+    },
+    {
+      "lcsc": "C23186",
+      "manufacturerPart": "0603WAF5101T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0603WAF5101T5E",
+      "supplierFootprint": "0603",
+      "partClass": "Basic Part",
+      "designators": [
+        "R7",
+        "R8"
+      ],
+      "qty": 2
+    },
+    {
+      "lcsc": "C25803",
+      "manufacturerPart": "0603WAF1003T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "deviceName": "0603WAF1003T5E",
+      "supplierFootprint": "0603",
+      "partClass": "Basic Part",
+      "designators": [
+        "R5",
+        "R6"
+      ],
+      "qty": 2
+    },
+    {
+      "lcsc": "C282520",
+      "manufacturerPart": "TCC0603X7R104K500CTS",
+      "manufacturer": "CCTC(三环)",
+      "deviceName": "TCC0603X7R104K500CTS",
+      "supplierFootprint": "0603",
+      "partClass": "Extended Part",
+      "designators": [
+        "C4"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C382139",
+      "manufacturerPart": "TP4056",
+      "manufacturer": "TPOWER(天源)",
+      "deviceName": "TP4056_C382139",
+      "supplierFootprint": "ESOP-8",
+      "partClass": "Extended Part",
+      "designators": [
+        "U1"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C504549",
+      "manufacturerPart": "NE555",
+      "manufacturer": "",
+      "deviceName": "NE555",
+      "supplierFootprint": "SOP-8-4.0mm",
+      "partClass": "Extended Part",
+      "designators": [
+        "U2"
+      ],
+      "qty": 1
+    },
+    {
+      "lcsc": "C881327",
+      "manufacturerPart": "CR0603F220RP05Z",
+      "manufacturer": "EVER OHMS(天二科技)",
+      "deviceName": "CR0603F220RP05Z",
+      "supplierFootprint": "0603",
+      "partClass": "Extended Part",
+      "designators": [
+        "R4"
+      ],
+      "qty": 1
+    }
+  ],
+  "netlistVersion": "2.0.0"
+}

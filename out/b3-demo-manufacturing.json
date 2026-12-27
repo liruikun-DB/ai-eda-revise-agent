@@ -1,0 +1,65 @@
+{
+  "exportedAt": "2026-12-25T19:09:11.228Z",
+  "project": {
+    "uuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+    "friendlyName": "ReviseFixture_LDO"
+  },
+  "dfm": {
+    "available": false,
+    "buildType": "unknown",
+    "reason": "NOT_PRIVATE",
+    "issues": [],
+    "failedItems": null,
+    "warnings": [],
+    "error": null
+  },
+  "manufacturing": {
+    "outDir": "D:/LCEDA/ai-eda-revise-agent/tests/b3-demo/B3Demo_LDO/manufacturing",
+    "files": [
+      {
+        "kind": "gerber",
+        "saved": true,
+        "fileName": "b3_gerber.zip",
+        "size": 21067,
+        "type": "application/zip",
+        "error": null
+      },
+      {
+        "kind": "bom",
+        "saved": true,
+        "fileName": "b3_bom.xlsx",
+        "size": 7160,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "pnp",
+        "saved": true,
+        "fileName": "b3_pnp.xlsx",
+        "size": 7470,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "d356a",
+        "saved": true,
+        "fileName": "b3_d356a.356a",
+        "size": 2414,
+        "type": null,
+        "error": null
+      },
+      {
+        "kind": "pdf",
+        "saved": true,
+        "fileName": "b3_pdf.pdf",
+        "size": 323961,
+        "type": "pdf",
+        "error": null
+      }
+    ],
+    "bundled": {
+      "available": false,
+      "reason": "getManufactureData 一键打包仅私有化部署版本有效，本机普通构建不支持"
+    }
+  }
+}

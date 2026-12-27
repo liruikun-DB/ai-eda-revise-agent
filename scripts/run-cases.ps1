@@ -72,8 +72,17 @@ foreach ($c in $spec.cases) {
     $reportFile = Join-Path $reportDir ($c.id + '.md')
     pwsh -NoProfile -File (Join-Path $PSScriptRoot 'make-report.ps1') -PlanJson 'out/plan-u1.json' -ApplyJson ('out/' + $c.id + '-apply.json') -Request $c.request -Out ('docs/reports/' + $c.id + '.md') | Out-Null
 
+    # 导出制造资料（只读工程；DFM 不可用如实记录，不阻断案例判定）
+    $mfgOut = Join-Path $outDir ($c.id + '-manufacturing.json')
+    $mfgDir = Join-Path $casesRoot ($c.id + '\manufacturing')
+    $mfg = $null
+    pwsh -NoProfile -File (Join-Path $PSScriptRoot 'export-manufacturing.ps1') -Project $projFile -OutDir $mfgDir -Prefix $c.id -Out $mfgOut | Out-Null
+    if (Test-Path -LiteralPath $mfgOut) { $mfg = Get-Content -LiteralPath $mfgOut -Raw -Encoding utf8 | ConvertFrom-Json }
+
     $checks = Field $apply 'checks'
     $err = Field $apply 'error'
+    $drc = Field $apply 'pcbDrc'
+    $mfgFiles = if ($mfg) { @($mfg.manufacturing.files | Where-Object { $_.saved }).Count } else { '' }
     $row = [pscustomobject]@{
         Case        = $c.id
         Target      = "$($spec.target) → $($c.lcsc)"
@@ -82,6 +91,10 @@ foreach ($c in $spec.cases) {
         Landed      = if ($checks) { $checks.partLanded } elseif ($reopenOk) { $reopenOk } else { $false }
         NetsIntact  = if ($checks) { $checks.netsIntact } else { '工程未改动' }
         ReopenOk    = if ($null -eq $reopenOk) { '—' } else { $reopenOk }
+        DrcState    = if ($drc) { $drc.state } else { '' }
+        DrcViolations = if ($drc) { $drc.violationCount } else { '' }
+        MfgSaved    = $mfgFiles
+        DfmAvail    = if ($mfg) { $mfg.dfm.available } else { '' }
         Code        = if ($err) { $err.code } else { '' }
         Report      = Split-Path -Leaf $reportFile
     }

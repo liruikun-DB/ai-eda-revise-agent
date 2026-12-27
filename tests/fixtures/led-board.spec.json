@@ -1,0 +1,15 @@
+{
+  "_说明": "练习电路2：5V 输入 → 1kΩ 限流 → 红 LED 指示。坐标单位 10mil。",
+  "pageName": "P1",
+  "stubLength": 100,
+  "parts": [
+    { "ref": "J1", "lcsc": "C8465",    "x": 2000, "y": 3000, "rotation": 0, "_desc": "WJ500V-5.08-2P 接线端子，5V 输入" },
+    { "ref": "R1", "lcsc": "C21190",  "x": 4800, "y": 3000, "rotation": 0, "_desc": "1kΩ 0603 LED 限流电阻" },
+    { "ref": "D1", "lcsc": "C2286",   "x": 6600, "y": 3000, "rotation": 0, "_desc": "0603 红色 LED" }
+  ],
+  "nets": [
+    { "net": "VIN",   "pins": ["J1.1", "R1.1"] },
+    { "net": "LED_A", "pins": ["R1.2", "D1.1"] },
+    { "net": "GND",   "pins": ["J1.2", "D1.2"] }
+  ]
+}

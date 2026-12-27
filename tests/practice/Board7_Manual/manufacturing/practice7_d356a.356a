@@ -1,0 +1,18 @@
+C  Project Name:Board7_Manual
+C  Board Name:
+C  PCB Name:PCB1_1
+C  Date:2026/12/26
+C  Time:12:50:54
+C  --------------- Layer Stackup --------------------
+C  Top Layer
+C  Bottom Layer
+C  ------------- Replace The Group ------------------
+C  --------------------------------------------------
+P  JOB 
+P  CODE  UTF-8
+P  UNITS  CUST 0
+P  TITLE  
+P  NUM   1.0
+P  REV   A
+P  VER   IPC-D-356A
+999

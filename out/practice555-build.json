@@ -1,0 +1,663 @@
+{
+  "builtAt": "2026-12-26T05:35:42.888Z",
+  "project": {
+    "uuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+    "friendlyName": "Board555"
+  },
+  "pcb": {
+    "board": "Board1",
+    "pcbUuid": "8a214f0748b332c5"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "J1",
+      "J2",
+      "LED1",
+      "LED2",
+      "LED3",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "U1",
+      "U2"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "J1",
+      "J2",
+      "LED1",
+      "LED2",
+      "LED3",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "U1",
+      "U2"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": true,
+    "created": false,
+    "layer": 11,
+    "source": null,
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "manual": {
+    "before": {
+      "C1": {
+        "x": 190,
+        "y": 147,
+        "rotation": 90
+      },
+      "C2": {
+        "x": 635,
+        "y": 120,
+        "rotation": -90.00000000000001
+      },
+      "C3": {
+        "x": 930,
+        "y": 700,
+        "rotation": 0
+      },
+      "C4": {
+        "x": 930,
+        "y": 589,
+        "rotation": 0
+      },
+      "J1": {
+        "x": -246,
+        "y": 360,
+        "rotation": -90.00000000000001
+      },
+      "J2": {
+        "x": 1060,
+        "y": 200,
+        "rotation": 90
+      },
+      "LED1": {
+        "x": -177,
+        "y": 700,
+        "rotation": 180
+      },
+      "LED2": {
+        "x": 94,
+        "y": 700,
+        "rotation": 180
+      },
+      "LED3": {
+        "x": 365,
+        "y": 700,
+        "rotation": 180
+      },
+      "R1": {
+        "x": 200,
+        "y": 315,
+        "rotation": 90
+      },
+      "R2": {
+        "x": -310,
+        "y": 700,
+        "rotation": 0
+      },
+      "R3": {
+        "x": -39,
+        "y": 700,
+        "rotation": 0
+      },
+      "R4": {
+        "x": 232,
+        "y": 700,
+        "rotation": 0
+      },
+      "R5": {
+        "x": 655,
+        "y": 666,
+        "rotation": 0
+      },
+      "R6": {
+        "x": 775,
+        "y": 665,
+        "rotation": 0
+      },
+      "R7": {
+        "x": 0,
+        "y": 398,
+        "rotation": 180
+      },
+      "R8": {
+        "x": 0,
+        "y": 322,
+        "rotation": 180
+      },
+      "U1": {
+        "x": 380,
+        "y": 230,
+        "rotation": -90.00000000000001
+      },
+      "U2": {
+        "x": 760,
+        "y": 480,
+        "rotation": 0
+      }
+    },
+    "after": {
+      "C1": {
+        "x": 190,
+        "y": 147,
+        "rotation": 90
+      },
+      "C2": {
+        "x": 635,
+        "y": 120,
+        "rotation": 270
+      },
+      "C3": {
+        "x": 930,
+        "y": 700,
+        "rotation": 0
+      },
+      "C4": {
+        "x": 930,
+        "y": 589,
+        "rotation": 0
+      },
+      "J1": {
+        "x": -246,
+        "y": 360,
+        "rotation": 270
+      },
+      "J2": {
+        "x": 1060,
+        "y": 200,
+        "rotation": 90
+      },
+      "LED1": {
+        "x": -177,
+        "y": 700,
+        "rotation": 180
+      },
+      "LED2": {
+        "x": 94,
+        "y": 700,
+        "rotation": 180
+      },
+      "LED3": {
+        "x": 365,
+        "y": 700,
+        "rotation": 180
+      },
+      "R1": {
+        "x": 200,
+        "y": 315,
+        "rotation": 90
+      },
+      "R2": {
+        "x": -310,
+        "y": 700,
+        "rotation": 0
+      },
+      "R3": {
+        "x": -39,
+        "y": 700,
+        "rotation": 0
+      },
+      "R4": {
+        "x": 232,
+        "y": 700,
+        "rotation": 0
+      },
+      "R5": {
+        "x": 655,
+        "y": 666,
+        "rotation": 0
+      },
+      "R6": {
+        "x": 775,
+        "y": 665,
+        "rotation": 0
+      },
+      "R7": {
+        "x": 0,
+        "y": 398,
+        "rotation": 180
+      },
+      "R8": {
+        "x": 0,
+        "y": 322,
+        "rotation": 180
+      },
+      "U1": {
+        "x": 380,
+        "y": 230,
+        "rotation": 270
+      },
+      "U2": {
+        "x": 760,
+        "y": 480,
+        "rotation": 0
+      }
+    },
+    "moved": [
+      {
+        "des": "R7",
+        "target": {
+          "x": 0,
+          "rotation": 180,
+          "y": 398
+        }
+      },
+      {
+        "des": "C4",
+        "target": {
+          "x": 930,
+          "rotation": 0,
+          "y": 589
+        }
+      },
+      {
+        "des": "LED3",
+        "target": {
+          "x": 365,
+          "rotation": 180,
+          "y": 700
+        }
+      },
+      {
+        "des": "R2",
+        "target": {
+          "x": -310,
+          "rotation": 0,
+          "y": 700
+        }
+      },
+      {
+        "des": "R1",
+        "target": {
+          "x": 200,
+          "rotation": 90,
+          "y": 315
+        }
+      },
+      {
+        "des": "C3",
+        "target": {
+          "x": 930,
+          "rotation": 0,
+          "y": 700
+        }
+      },
+      {
+        "des": "LED2",
+        "target": {
+          "x": 94,
+          "rotation": 180,
+          "y": 700
+        }
+      },
+      {
+        "des": "J2",
+        "target": {
+          "x": 1060,
+          "rotation": 90,
+          "y": 200
+        }
+      },
+      {
+        "des": "C2",
+        "target": {
+          "x": 635,
+          "rotation": 270,
+          "y": 120
+        }
+      },
+      {
+        "des": "R5",
+        "target": {
+          "x": 655,
+          "rotation": 0,
+          "y": 666
+        }
+      },
+      {
+        "des": "R4",
+        "target": {
+          "x": 232,
+          "rotation": 0,
+          "y": 700
+        }
+      },
+      {
+        "des": "U2",
+        "target": {
+          "x": 760,
+          "rotation": 0,
+          "y": 480
+        }
+      },
+      {
+        "des": "J1",
+        "target": {
+          "x": -246,
+          "rotation": 270,
+          "y": 360
+        }
+      },
+      {
+        "des": "LED1",
+        "target": {
+          "x": -177,
+          "rotation": 180,
+          "y": 700
+        }
+      },
+      {
+        "des": "C1",
+        "target": {
+          "x": 190,
+          "rotation": 90,
+          "y": 147
+        }
+      },
+      {
+        "des": "R8",
+        "target": {
+          "x": 0,
+          "rotation": 180,
+          "y": 322
+        }
+      },
+      {
+        "des": "R3",
+        "target": {
+          "x": -39,
+          "rotation": 0,
+          "y": 700
+        }
+      },
+      {
+        "des": "U1",
+        "target": {
+          "x": 380,
+          "rotation": 270,
+          "y": 230
+        }
+      },
+      {
+        "des": "R6",
+        "target": {
+          "x": 775,
+          "rotation": 0,
+          "y": 665
+        }
+      }
+    ],
+    "skipped": [],
+    "error": null,
+    "ratlinesAfterPlace": {
+      "total": 44,
+      "count": 44,
+      "nets": [
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "TIMER",
+        "TIMER",
+        "TIMER",
+        "CTRL",
+        "$1N53",
+        "$1N54",
+        "CHRG_K",
+        "$1N50",
+        "STDBY_K",
+        "$1N51",
+        "$1N52",
+        "PROG",
+        "OUT",
+        "DISCH",
+        "DISCH"
+      ]
+    }
+  },
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-1",
+    "lineCount": 147,
+    "viaCount": 9,
+    "linesByLayer": {
+      "1": 130,
+      "2": 17
+    },
+    "optimization": 1,
+    "error": null,
+    "ratlinesBefore": {
+      "total": 44,
+      "count": 44,
+      "nets": [
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "TIMER",
+        "TIMER",
+        "TIMER",
+        "CTRL",
+        "$1N53",
+        "$1N54",
+        "CHRG_K",
+        "$1N50",
+        "STDBY_K",
+        "$1N51",
+        "$1N52",
+        "PROG",
+        "OUT",
+        "DISCH",
+        "DISCH"
+      ]
+    },
+    "ratlinesAfter": {
+      "total": 0,
+      "count": 0,
+      "nets": []
+    }
+  },
+  "audit": {
+    "totalSegments": 147,
+    "byLayer": {
+      "1": 130,
+      "2": 17
+    },
+    "rightAngles": [
+      {
+        "net": "VIN/VIN",
+        "x": 266,
+        "y": 154,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "GND/GND",
+        "x": 230,
+        "y": 304,
+        "layer": 1,
+        "dir": "V-H"
+      },
+      {
+        "net": "GND/GND",
+        "x": 230,
+        "y": 304,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "BAT/BAT",
+        "x": 670,
+        "y": 320,
+        "layer": 1,
+        "dir": "V-H"
+      },
+      {
+        "net": "GND/GND",
+        "x": 230,
+        "y": 204,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "GND/GND",
+        "x": 230,
+        "y": 204,
+        "layer": 1,
+        "dir": "V-H"
+      },
+      {
+        "net": "GND/GND",
+        "x": 30,
+        "y": 322,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "GND/GND",
+        "x": 788,
+        "y": 422,
+        "layer": 2,
+        "dir": "H-V"
+      },
+      {
+        "net": "GND/GND",
+        "x": -180,
+        "y": 514,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "GND/GND",
+        "x": -180,
+        "y": 206,
+        "layer": 1,
+        "dir": "H-V"
+      }
+    ],
+    "slopes": [],
+    "sameLayerRightCount": 10
+  },
+  "drc": {
+    "skipped": true
+  },
+  "saved": true,
+  "screenshots": {
+    "routedTop": {
+      "saved": true,
+      "fileName": "555-routed-top.png",
+      "size": 188438,
+      "layerStatus": [
+        {
+          "id": 1,
+          "status": 1
+        },
+        {
+          "id": 2,
+          "status": 2
+        },
+        {
+          "id": 3,
+          "status": 1
+        },
+        {
+          "id": 4,
+          "status": 2
+        }
+      ],
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "exportedAt": "2026-12-26T04:42:55.015Z",
+  "project": {
+    "uuid": "95ff8542c20500002604cb25332e80b44277f580cd571a127c280bfb4e0639b1",
+    "friendlyName": "Board5_Manual"
+  },
+  "dfm": {
+    "available": false,
+    "buildType": "unknown",
+    "reason": "NOT_PRIVATE",
+    "issues": [],
+    "failedItems": null,
+    "warnings": [],
+    "error": null
+  },
+  "manufacturing": {
+    "outDir": "D:/LCEDA/ai-eda-revise-agent/tests/practice/Board5_Manual/manufacturing",
+    "files": [
+      {
+        "kind": "gerber",
+        "saved": true,
+        "fileName": "practice5_gerber.zip",
+        "size": 4332,
+        "type": "application/zip",
+        "error": null
+      },
+      {
+        "kind": "bom",
+        "saved": true,
+        "fileName": "practice5_bom.xlsx",
+        "size": 6613,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "pnp",
+        "saved": true,
+        "fileName": "practice5_pnp.xlsx",
+        "size": 6665,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "d356a",
+        "saved": true,
+        "fileName": "practice5_d356a.356a",
+        "size": 390,
+        "type": null,
+        "error": null
+      },
+      {
+        "kind": "pdf",
+        "saved": true,
+        "fileName": "practice5_pdf.pdf",
+        "size": 7650,
+        "type": "pdf",
+        "error": null
+      }
+    ],
+    "bundled": {
+      "available": false,
+      "reason": "getManufactureData 一键打包仅私有化部署版本有效，本机普通构建不支持"
+    }
+  }
+}

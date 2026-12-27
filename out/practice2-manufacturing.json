@@ -1,0 +1,65 @@
+{
+  "exportedAt": "2026-12-26T04:03:51.613Z",
+  "project": {
+    "uuid": "556c36b31337a9bac217021ddeb5fa2fe95020ef2347962bb99e725d8a8c950f",
+    "friendlyName": "Board2_LED"
+  },
+  "dfm": {
+    "available": false,
+    "buildType": "unknown",
+    "reason": "NOT_PRIVATE",
+    "issues": [],
+    "failedItems": null,
+    "warnings": [],
+    "error": null
+  },
+  "manufacturing": {
+    "outDir": "D:/LCEDA/ai-eda-revise-agent/tests/practice/Board2_LED/manufacturing",
+    "files": [
+      {
+        "kind": "gerber",
+        "saved": true,
+        "fileName": "practice2_gerber.zip",
+        "size": 15428,
+        "type": "application/zip",
+        "error": null
+      },
+      {
+        "kind": "bom",
+        "saved": true,
+        "fileName": "practice2_bom.xlsx",
+        "size": 6958,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "pnp",
+        "saved": true,
+        "fileName": "practice2_pnp.xlsx",
+        "size": 7158,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "d356a",
+        "saved": true,
+        "fileName": "practice2_d356a.356a",
+        "size": 1075,
+        "type": null,
+        "error": null
+      },
+      {
+        "kind": "pdf",
+        "saved": true,
+        "fileName": "practice2_pdf.pdf",
+        "size": 296513,
+        "type": "pdf",
+        "error": null
+      }
+    ],
+    "bundled": {
+      "available": false,
+      "reason": "getManufactureData 一键打包仅私有化部署版本有效，本机普通构建不支持"
+    }
+  }
+}

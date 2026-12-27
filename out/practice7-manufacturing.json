@@ -1,0 +1,65 @@
+{
+  "exportedAt": "2026-12-26T04:50:54.901Z",
+  "project": {
+    "uuid": "4bed51335158023f5c98d0df4d5f643c142272ae01a32f635a70118a18442003",
+    "friendlyName": "Board7_Manual"
+  },
+  "dfm": {
+    "available": false,
+    "buildType": "unknown",
+    "reason": "NOT_PRIVATE",
+    "issues": [],
+    "failedItems": null,
+    "warnings": [],
+    "error": null
+  },
+  "manufacturing": {
+    "outDir": "D:/LCEDA/ai-eda-revise-agent/tests/practice/Board7_Manual/manufacturing",
+    "files": [
+      {
+        "kind": "gerber",
+        "saved": true,
+        "fileName": "practice7_gerber.zip",
+        "size": 4333,
+        "type": "application/zip",
+        "error": null
+      },
+      {
+        "kind": "bom",
+        "saved": true,
+        "fileName": "practice7_bom.xlsx",
+        "size": 6614,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "pnp",
+        "saved": true,
+        "fileName": "practice7_pnp.xlsx",
+        "size": 6665,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "d356a",
+        "saved": true,
+        "fileName": "practice7_d356a.356a",
+        "size": 390,
+        "type": null,
+        "error": null
+      },
+      {
+        "kind": "pdf",
+        "saved": true,
+        "fileName": "practice7_pdf.pdf",
+        "size": 7650,
+        "type": "pdf",
+        "error": null
+      }
+    ],
+    "bundled": {
+      "available": false,
+      "reason": "getManufactureData 一键打包仅私有化部署版本有效，本机普通构建不支持"
+    }
+  }
+}

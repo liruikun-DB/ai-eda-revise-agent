@@ -201,6 +201,42 @@ if ($apply -and $apply.ok) {
         }
     }
     Add ''
+    Add '**PCB DRC 复核**'
+    Add ''
+    $drc = Field $apply 'pcbDrc'
+    if ($drc) {
+        $drcStateText = switch (Field $drc 'state') {
+            'passed' { '通过' }
+            'failed' { '存在违规' }
+            'incomplete' { '结果不完整（规则未跑完，不能视为通过）' }
+            'notChecked' { '未检查' }
+            'checking' { '检查中' }
+            default { "$(Field $drc 'state')" }
+        }
+        Add '| 项 | 结果 |'
+        Add '| --- | --- |'
+        Add "| DRC 状态 | $drcStateText |"
+        Add "| 违规条数 | $(if ($null -ne (Field $drc 'violationCount')) { (Field $drc 'violationCount') } else { '—' }) |"
+        Add "| 未跑完规则数 | $(if ($null -ne (Field $drc 'failedItems')) { (Field $drc 'failedItems') } else { '—' }) |"
+        Add ''
+        $dv = Field $drc 'violations'
+        if ($dv -and $dv.Count) {
+            Add '| 规则 | 类型 | 说明 |'
+            Add '| --- | --- | --- |'
+            foreach ($v in $dv) {
+                Add "| $(Txt (Field $v 'ruleName')) | $(Txt (Field $v 'errorType')) | $(Txt (Field $v 'explanation')) |"
+            }
+            Add ''
+        }
+        if (-not (Field $drc 'available')) {
+            $derr = Field $drc 'error'
+            Add "- DRC 未采集：$(if ($derr) { "$(Field $derr 'code') $(Txt (Field $derr 'message'))" } else { '接口未返回' })"
+            Add ''
+        }
+    } else {
+        Add '- 本次未返回 PCB DRC 结果。'
+        Add ''
+    }
     Add '## 7 未受影响部分确认'
     Add ''
     $checks = Field $apply 'checks'

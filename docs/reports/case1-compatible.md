@@ -1,6 +1,6 @@
 # 改版报告 · ReviseFixture_LDO · 位号 U1
 
-> 生成时间：2026-12-20 11:19:20　　工具：ai-eda-revise-agent（豆包 + 嘉立创EDA专业版 CLI）
+> 生成时间：2026-12-25 19:34:33　　工具：ai-eda-revise-agent（豆包 + 嘉立创EDA专业版 CLI）
 
 ## 1 改版请求
 
@@ -68,7 +68,7 @@
 | U1 | deviceName | AMS1117-3.3 | AMS1117-3.3V_C5205141 |
 | U1 | manufacturerPart | AMS1117-3.3 | AMS1117-3.3V |
 | U1 | manufacturer | YONGYUTAI(永裕泰) | JSMSEMI(杰盛微) |
-| U1 | symbolUuid | a1ad5024036eb077 | 42a2c20ee30354dc |
+| U1 | symbolUuid | a1ad5024036eb077 | 7ffe9321ea525c38 |
 
 **网络变化**
 
@@ -80,6 +80,18 @@
 | --- | --- | --- | --- |
 | added | C5205141 | 1 | U1 |
 | removed | C2891839 | 1 | U1 |
+
+**PCB DRC 复核**
+
+| 项 | 结果 |
+| --- | --- |
+| DRC 状态 | 存在违规 |
+| 违规条数 | 1 |
+| 未跑完规则数 | 0 |
+
+| 规则 | 类型 | 说明 |
+| --- | --- | --- |
+| Import Changes | Netlist Error | PCB and schematic netlist does not match. You can click on the rule name "Import Changes" to view the difference. |
 
 ## 7 未受影响部分确认
 

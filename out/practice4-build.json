@@ -1,0 +1,211 @@
+{
+  "builtAt": "2026-12-26T04:11:37.594Z",
+  "project": {
+    "uuid": "0535a7fb5b9f4b41c394b2c6750170c608751c3490683566f0b7d67cbaffee7a",
+    "friendlyName": "Board4_Decouple"
+  },
+  "pcb": {
+    "board": "Board1",
+    "pcbUuid": "adb65c9eed8f45b2"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "C1",
+      "D1",
+      "J1",
+      "R1"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "C1",
+      "D1",
+      "J1",
+      "R1"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": false,
+    "created": true,
+    "layer": 11,
+    "source": [
+      "R",
+      0,
+      0,
+      1500,
+      700,
+      0,
+      0
+    ],
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "layout": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-1",
+    "error": null,
+    "before": {
+      "C1": {
+        "x": 534.6139999999966,
+        "y": -511.1683999999946,
+        "rotation": 0
+      },
+      "D1": {
+        "x": 841.282000000005,
+        "y": -423.9003999999982,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 228.622,
+        "y": -423.90039999999715,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 692.1369999999973,
+        "y": -423.90039999999647,
+        "rotation": 0
+      }
+    },
+    "after": {
+      "C1": {
+        "x": 927.9605020246963,
+        "y": -213.83604479,
+        "rotation": 180
+      },
+      "D1": {
+        "x": 644.9378463756967,
+        "y": -461.16651370266845,
+        "rotation": 270
+      },
+      "J1": {
+        "x": 903.2218179956967,
+        "y": -455.14603461,
+        "rotation": 180
+      },
+      "R1": {
+        "x": 1180.5368145456969,
+        "y": -476.0065019214268,
+        "rotation": 90
+      }
+    }
+  },
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-2",
+    "lineCount": 14,
+    "viaCount": 0,
+    "linesByLayer": {
+      "1": 14
+    },
+    "optimization": 1,
+    "error": null
+  },
+  "audit": {
+    "totalSegments": 14,
+    "byLayer": {
+      "1": 14
+    },
+    "rightAngles": [
+      {
+        "net": "VIN/VIN",
+        "x": 1040,
+        "y": -418,
+        "layer": 1,
+        "dir": "V-H"
+      }
+    ],
+    "slopes": [],
+    "sameLayerRightCount": 1
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798258294274,
+    "error": null
+  },
+  "saved": true,
+  "screenshots": {
+    "routedTop": {
+      "saved": true,
+      "fileName": "practice4-routed-top.png",
+      "size": 114858,
+      "layerStatus": [
+        {
+          "id": 1,
+          "status": 1
+        },
+        {
+          "id": 2,
+          "status": 2
+        },
+        {
+          "id": 3,
+          "status": 1
+        },
+        {
+          "id": 4,
+          "status": 2
+        }
+      ],
+      "error": null
+    }
+  }
+}

@@ -13,7 +13,7 @@ if (!comp.primitiveId) { throw new Error('位号 ' + target + ' 没有 primitive
 if (!comp.schematicName || !comp.pageName) { throw new Error('缺少 schematicName/pageName，无法定位目标'); }
 
 const lib = await loadLibraryPart(lcsc);
-if (!lib) { return { ok: false, stage: 'library', error: { code: 'PART_NOT_FOUND', message: '库中查不到 ' + lcsc } }; }
+if (!lib) { const pcbDrc = await runPcbDrc(); return { ok: false, stage: 'library', pcbDrc, error: { code: 'PART_NOT_FOUND', message: '库中查不到 ' + lcsc } }; }
 
 const precheck = comparePins(comp.pins, lib.pins);
 const plan = {
@@ -25,9 +25,10 @@ const plan = {
 };
 
 if (precheck.verdict === 'incompatible' && !force) {
-  return { ok: false, stage: 'precheck', plan: plan, error: { code: 'PRECHECK_INCOMPATIBLE', message: '引脚映射判定为不兼容，已中止写入（如确需强制写入请加 force）' } };
+  const pcbDrc = await runPcbDrc();
+  return { ok: false, stage: 'precheck', plan: plan, pcbDrc, error: { code: 'PRECHECK_INCOMPATIBLE', message: '引脚映射判定为不兼容，已中止写入（如确需强制写入请加 force）' } };
 }
-if (dryRun) { return { ok: true, dryRun: true, plan: plan }; }
+if (dryRun) { const pcbDrc = await runPcbDrc(); return { ok: true, dryRun: true, plan: plan, pcbDrc }; }
 
 // 写入：异步生效，先等 1.5s 再读网表；写后以 Source 重读为准
 const res = await eda.sch_SourcePrimitiveComponent.replace({
@@ -39,7 +40,8 @@ const res = await eda.sch_SourcePrimitiveComponent.replace({
   name: lib.name
 });
 if (!res || res.ok !== true) {
-  return { ok: false, stage: 'replace', plan: plan, error: res ? res.error : { code: 'NO_RESULT', message: 'replace 无返回' } };
+  const pcbDrc = await runPcbDrc();
+  return { ok: false, stage: 'replace', plan: plan, pcbDrc, error: res ? res.error : { code: 'NO_RESULT', message: 'replace 无返回' } };
 }
 
 await sleep(1500);
@@ -56,12 +58,14 @@ const landed = !!(afterComp && String(afterComp.lcsc).toUpperCase() === String(l
 const untouchedComponents = diff.components.added.length === 0 && diff.components.removed.length === 0
   && diff.components.changed.every(c => c.designator === target);
 const netTouched = diff.nets.changes.map(n => n.net);
+const pcbDrc = await runPcbDrc();
 
 return {
   ok: landed,
   stage: landed ? 'done' : 'verify',
   dryRun: false,
   saved: !!saved,
+  pcbDrc: pcbDrc,
   plan: plan,
   replaceValue: res.value === undefined ? null : res.value,
   after: afterComp ? {

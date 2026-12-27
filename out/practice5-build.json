@@ -1,0 +1,237 @@
+{
+  "builtAt": "2026-12-26T04:42:29.759Z",
+  "project": {
+    "uuid": "95ff8542c20500002604cb25332e80b44277f580cd571a127c280bfb4e0639b1",
+    "friendlyName": "Board5_Manual"
+  },
+  "pcb": {
+    "board": "Board2",
+    "pcbUuid": "365e9e7e18ab76a0"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "D1",
+      "J1",
+      "R1"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "D1",
+      "J1",
+      "R1"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": false,
+    "created": true,
+    "layer": 11,
+    "source": [
+      "R",
+      20,
+      -160,
+      880,
+      500,
+      0,
+      0
+    ],
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "manual": {
+    "before": {
+      "D1": {
+        "x": 660.9829999999964,
+        "y": -423.9003999999982,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 228.62200000000058,
+        "y": -423.90039999999715,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 511.8379999999978,
+        "y": -423.90039999999647,
+        "rotation": 0
+      }
+    },
+    "after": {
+      "D1": {
+        "x": 800,
+        "y": -420,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 260,
+        "y": -420,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 600,
+        "y": -420,
+        "rotation": 0
+      }
+    },
+    "moved": [
+      {
+        "des": "D1",
+        "target": {
+          "x": 800,
+          "y": -420,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "J1",
+        "target": {
+          "x": 260,
+          "y": -420,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "R1",
+        "target": {
+          "x": 600,
+          "y": -420,
+          "rotation": 0
+        }
+      }
+    ],
+    "skipped": [],
+    "error": null,
+    "ratlinesAfterPlace": {
+      "total": 3,
+      "count": 3,
+      "nets": [
+        "GND",
+        "LED_A",
+        "VIN"
+      ]
+    }
+  },
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-1",
+    "lineCount": 9,
+    "viaCount": 0,
+    "linesByLayer": {
+      "1": 9
+    },
+    "optimization": 1,
+    "error": null,
+    "ratlinesBefore": {
+      "total": 3,
+      "count": 3,
+      "nets": [
+        "GND",
+        "LED_A",
+        "VIN"
+      ]
+    },
+    "ratlinesAfter": {
+      "total": 0,
+      "count": 0,
+      "nets": []
+    }
+  },
+  "audit": {
+    "totalSegments": 9,
+    "byLayer": {
+      "1": 9
+    },
+    "rightAngles": [],
+    "slopes": [],
+    "sameLayerRightCount": 0
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798260144875,
+    "error": null
+  },
+  "saved": true,
+  "screenshots": {
+    "routedTop": {
+      "saved": true,
+      "fileName": "practice5-routed-top.png",
+      "size": 117627,
+      "layerStatus": [
+        {
+          "id": 1,
+          "status": 1
+        },
+        {
+          "id": 2,
+          "status": 2
+        },
+        {
+          "id": 3,
+          "status": 1
+        },
+        {
+          "id": 4,
+          "status": 2
+        }
+      ],
+      "error": null
+    }
+  }
+}

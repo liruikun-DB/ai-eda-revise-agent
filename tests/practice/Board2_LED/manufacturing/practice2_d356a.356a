@@ -1,0 +1,28 @@
+C  Project Name:Board2_LED
+C  Board Name:
+C  PCB Name:PCB1
+C  Date:2026/12/26
+C  Time:12:03:49
+C  --------------- Layer Stackup --------------------
+C  Top Layer
+C  Bottom Layer
+C  ------------- Replace The Group ------------------
+C  --------------------------------------------------
+P  JOB 
+P  CODE  UTF-8
+P  UNITS  CUST 0
+P  TITLE  
+P  NUM   1.0
+P  REV   A
+P  VER   IPC-D-356A
+327GND              D1    -2         PA01X 007177Y-005050X0315Y0315R090 S2
+327LED_A            D1    -1         PA01X 007177Y-004460X0315Y0315R090 S2
+317GND              J1    -2    D0512PA00X 008760Y-004541X0787Y         S0
+317VIN              J1    -1    D0512PA00X 010760Y-004541X0787Y         S0
+327LED_A            R1    -2         PA01X 009576Y-002224X0318Y0340R180 S2
+327VIN              R1    -1         PA01X 010169Y-002224X0318Y0340R180 S2
+378GND            L01 X100 X8760Y-4541 X8250Y-5050  X7177
+378LED_A          L01 X100 X9576Y-2224 X7340Y-4460  X7177
+378VIN            L01 X100 X10169Y-2224 Y-3950  X10760Y-4541
+389BOARD_EDGE         X100Y100 X0Y-7000 X15000  Y0  X0  Y-7000
+999

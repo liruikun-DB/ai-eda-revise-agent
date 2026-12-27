@@ -1,0 +1,283 @@
+{
+  "builtAt": "2026-12-26T04:46:40.012Z",
+  "project": {
+    "uuid": "3813acb1a894599d0bc2dfe4d8f43ea456922ddc84e5cbbb302d6be5f459e6a3",
+    "friendlyName": "Board6_Manual"
+  },
+  "pcb": {
+    "board": "Board1",
+    "pcbUuid": "c78c7f80b1dabf1d"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "D1",
+      "D2",
+      "J1",
+      "R1",
+      "R2"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "D1",
+      "D2",
+      "J1",
+      "R1",
+      "R2"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": false,
+    "created": true,
+    "layer": 11,
+    "source": [
+      "R",
+      20,
+      -180,
+      860,
+      550,
+      0,
+      0
+    ],
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "manual": {
+    "before": {
+      "D1": {
+        "x": 660.983000000001,
+        "y": -740.5263999999949,
+        "rotation": 0
+      },
+      "D2": {
+        "x": 660.9829999999964,
+        "y": -229.44939999999932,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 228.62200000000058,
+        "y": -505.1923999999957,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 511.8379999999978,
+        "y": -740.526399999993,
+        "rotation": 0
+      },
+      "R2": {
+        "x": 511.8379999999978,
+        "y": -229.4493999999995,
+        "rotation": 0
+      }
+    },
+    "after": {
+      "D1": {
+        "x": 760,
+        "y": -660,
+        "rotation": 0
+      },
+      "D2": {
+        "x": 760,
+        "y": -260,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 250,
+        "y": -460,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 560,
+        "y": -660,
+        "rotation": 0
+      },
+      "R2": {
+        "x": 560,
+        "y": -260,
+        "rotation": 0
+      }
+    },
+    "moved": [
+      {
+        "des": "D2",
+        "target": {
+          "y": -260,
+          "rotation": 0,
+          "x": 760
+        }
+      },
+      {
+        "des": "R1",
+        "target": {
+          "y": -660,
+          "rotation": 0,
+          "x": 560
+        }
+      },
+      {
+        "des": "J1",
+        "target": {
+          "y": -460,
+          "rotation": 0,
+          "x": 250
+        }
+      },
+      {
+        "des": "D1",
+        "target": {
+          "y": -660,
+          "rotation": 0,
+          "x": 760
+        }
+      },
+      {
+        "des": "R2",
+        "target": {
+          "y": -260,
+          "rotation": 0,
+          "x": 560
+        }
+      }
+    ],
+    "skipped": [],
+    "error": null,
+    "ratlinesAfterPlace": {
+      "total": 6,
+      "count": 6,
+      "nets": [
+        "GND",
+        "GND",
+        "LED_A1",
+        "LED_A2",
+        "VIN",
+        "VIN"
+      ]
+    }
+  },
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-1",
+    "lineCount": 13,
+    "viaCount": 0,
+    "linesByLayer": {
+      "1": 13
+    },
+    "optimization": 1,
+    "error": null,
+    "ratlinesBefore": {
+      "total": 6,
+      "count": 6,
+      "nets": [
+        "GND",
+        "GND",
+        "LED_A1",
+        "LED_A2",
+        "VIN",
+        "VIN"
+      ]
+    },
+    "ratlinesAfter": {
+      "total": 0,
+      "count": 0,
+      "nets": []
+    }
+  },
+  "audit": {
+    "totalSegments": 13,
+    "byLayer": {
+      "1": 13
+    },
+    "rightAngles": [],
+    "slopes": [],
+    "sameLayerRightCount": 0
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798260395194,
+    "error": null
+  },
+  "saved": true,
+  "screenshots": {
+    "routedTop": {
+      "saved": true,
+      "fileName": "practice6-routed-top.png",
+      "size": 123695,
+      "layerStatus": [
+        {
+          "id": 1,
+          "status": 1
+        },
+        {
+          "id": 2,
+          "status": 2
+        },
+        {
+          "id": 3,
+          "status": 1
+        },
+        {
+          "id": 4,
+          "status": 2
+        }
+      ],
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "builtAt": "2026-12-26T04:07:53.468Z",
+  "project": {
+    "uuid": "7a3b4d9ab0621e24bc212b3bad4787bfd596fea3674d770256454a3e5db5811b",
+    "friendlyName": "Board3_DualLED"
+  },
+  "pcb": {
+    "board": "Board1",
+    "pcbUuid": "f003cbc071d9c203"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "D1",
+      "D2",
+      "J1",
+      "R1",
+      "R2"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "D1",
+      "D2",
+      "J1",
+      "R1",
+      "R2"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": false,
+    "created": true,
+    "layer": 11,
+    "source": [
+      "R",
+      0,
+      0,
+      1700,
+      800,
+      0,
+      0
+    ],
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "layout": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-1",
+    "error": null,
+    "before": {
+      "D1": {
+        "x": 660.983000000001,
+        "y": -740.5263999999949,
+        "rotation": 0
+      },
+      "D2": {
+        "x": 660.9829999999964,
+        "y": -229.44939999999932,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 228.62200000000058,
+        "y": -505.1923999999957,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 511.8379999999978,
+        "y": -740.526399999993,
+        "rotation": 0
+      },
+      "R2": {
+        "x": 511.8379999999978,
+        "y": -229.4493999999995,
+        "rotation": 0
+      }
+    },
+    "after": {
+      "D1": {
+        "x": 599.8257246485144,
+        "y": -289.5100272999998,
+        "rotation": 270
+      },
+      "D2": {
+        "x": 514.9407369385143,
+        "y": -289.5100272999998,
+        "rotation": 270
+      },
+      "J1": {
+        "x": 615.0801750482365,
+        "y": -599.1460615699999,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 709.6407018685145,
+        "y": -313.1659616450297,
+        "rotation": 0
+      },
+      "R2": {
+        "x": 337.76517849823654,
+        "y": -594.5181684739066,
+        "rotation": 270
+      }
+    }
+  },
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-2",
+    "lineCount": 16,
+    "viaCount": 1,
+    "linesByLayer": {
+      "1": 14,
+      "2": 2
+    },
+    "optimization": 1,
+    "error": null
+  },
+  "audit": {
+    "totalSegments": 16,
+    "byLayer": {
+      "1": 14,
+      "2": 2
+    },
+    "rightAngles": [],
+    "slopes": [],
+    "sameLayerRightCount": 0
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798258069621,
+    "error": null
+  },
+  "saved": true,
+  "screenshots": {
+    "routedTop": {
+      "saved": true,
+      "fileName": "practice3-routed-top.png",
+      "size": 124086,
+      "layerStatus": [
+        {
+          "id": 1,
+          "status": 1
+        },
+        {
+          "id": 2,
+          "status": 2
+        },
+        {
+          "id": 3,
+          "status": 1
+        },
+        {
+          "id": 4,
+          "status": 2
+        }
+      ],
+      "error": null
+    }
+  }
+}

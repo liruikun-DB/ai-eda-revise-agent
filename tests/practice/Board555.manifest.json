@@ -1,0 +1,1207 @@
+{
+  "projectUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+  "pageUuid": "63e2ae9de356b3e3",
+  "pageName": "P1",
+  "parts": [
+    {
+      "ref": "C1",
+      "lcsc": "C15850",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "ccb32feceadc4298b406326a506ce8e7",
+      "symbolUuid": "5f9529790e034d94aefbb6c46308260a",
+      "primitiveId": "25b161707248e951",
+      "x": 285,
+      "y": 550,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 305,
+          "y": 550,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 265,
+          "y": 550,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C15850",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "ccb32feceadc4298b406326a506ce8e7",
+      "symbolUuid": "5f9529790e034d94aefbb6c46308260a",
+      "primitiveId": "4a953ffad48cd350",
+      "x": 210,
+      "y": 320,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 230,
+          "y": 320,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 190,
+          "y": 320,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "lcsc": "C15850",
+      "deviceName": "CL21A106KAYNNNE_C15850",
+      "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "ccb32feceadc4298b406326a506ce8e7",
+      "symbolUuid": "5f9529790e034d94aefbb6c46308260a",
+      "primitiveId": "80428ad59604a3b3",
+      "x": 700,
+      "y": 250,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 720,
+          "y": 250,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 680,
+          "y": 250,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "lcsc": "C282520",
+      "deviceName": "TCC0603X7R104K500CTS",
+      "deviceUuid": "d2ee40a49b284876a9153387077d3b90",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "76d6c29a47804db487f8a92b2621751b",
+      "symbolUuid": "167b5c1258e1492c9cadccb9bf7ed8e6",
+      "primitiveId": "d75e11c3aac609d2",
+      "x": 770,
+      "y": 320,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 750,
+          "y": 320,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 790,
+          "y": 320,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "lcsc": "C19274013",
+      "deviceName": "HC-TYPE-C-6P-012A",
+      "deviceUuid": "12cc19141e1a4fcf8918753a224e4e7a",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "a0c68050561f4ce998cbaf89050427a5",
+      "symbolUuid": "3089ff7d49a04d85bc56bb16b67277ca",
+      "primitiveId": "78fcb954c068e87f",
+      "x": 145,
+      "y": 560,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "4",
+          "name": "EP",
+          "x": 185,
+          "y": 580,
+          "rotation": 0
+        },
+        {
+          "number": "3",
+          "name": "EP",
+          "x": 185,
+          "y": 570,
+          "rotation": 0
+        },
+        {
+          "number": "2",
+          "name": "EP",
+          "x": 185,
+          "y": 560,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "EP",
+          "x": 185,
+          "y": 550,
+          "rotation": 0
+        },
+        {
+          "number": "B5",
+          "name": "CC2",
+          "x": 105,
+          "y": 540,
+          "rotation": 180
+        },
+        {
+          "number": "B9",
+          "name": "VBUS",
+          "x": 105,
+          "y": 550,
+          "rotation": 180
+        },
+        {
+          "number": "B12",
+          "name": "GND",
+          "x": 105,
+          "y": 560,
+          "rotation": 180
+        },
+        {
+          "number": "A12",
+          "name": "GND",
+          "x": 105,
+          "y": 570,
+          "rotation": 180
+        },
+        {
+          "number": "A9",
+          "name": "VBUS",
+          "x": 105,
+          "y": 580,
+          "rotation": 180
+        },
+        {
+          "number": "A5",
+          "name": "CC1",
+          "x": 105,
+          "y": 590,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "J2",
+      "lcsc": "C18077753",
+      "deviceName": "BX-PH2.0-2PWZ",
+      "deviceUuid": "f6095850833c4b69a1e109a7196f8c38",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "54cb885342b44db0b9df1381727bf68e",
+      "symbolUuid": "09f8ba3e39c549fc8896889886696fdf",
+      "primitiveId": "e1d20a98944f7bb2",
+      "x": 120,
+      "y": 320,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 100,
+          "y": 325,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 100,
+          "y": 315,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "LED1",
+      "lcsc": "C2286",
+      "deviceName": "KT-0603R",
+      "deviceUuid": "044668f4d8a64015bfbf32f95a0f5c4c",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "2b6174e0f2f64c5da0cc3871989f25ee",
+      "symbolUuid": "bcddfae8744546fc94f42ec3b23dc337",
+      "primitiveId": "a3401d4ebfeb0311",
+      "x": 730,
+      "y": 630,
+      "rotation": 180,
+      "pins": [
+        {
+          "number": "2",
+          "name": "K",
+          "x": 750,
+          "y": 630,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "A",
+          "x": 710,
+          "y": 630,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "LED2",
+      "lcsc": "C2286",
+      "deviceName": "KT-0603R",
+      "deviceUuid": "044668f4d8a64015bfbf32f95a0f5c4c",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "2b6174e0f2f64c5da0cc3871989f25ee",
+      "symbolUuid": "bcddfae8744546fc94f42ec3b23dc337",
+      "primitiveId": "ed8e746a2e225e22",
+      "x": 730,
+      "y": 538,
+      "rotation": 180,
+      "pins": [
+        {
+          "number": "2",
+          "name": "K",
+          "x": 750,
+          "y": 538,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "A",
+          "x": 710,
+          "y": 538,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "LED3",
+      "lcsc": "C2286",
+      "deviceName": "KT-0603R",
+      "deviceUuid": "044668f4d8a64015bfbf32f95a0f5c4c",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "2b6174e0f2f64c5da0cc3871989f25ee",
+      "symbolUuid": "bcddfae8744546fc94f42ec3b23dc337",
+      "primitiveId": "a14b2611d9443231",
+      "x": 1020,
+      "y": 338,
+      "rotation": 180,
+      "pins": [
+        {
+          "number": "2",
+          "name": "K",
+          "x": 1040,
+          "y": 338,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "A",
+          "x": 1000,
+          "y": 338,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C22765",
+      "deviceName": "0603WAF1201T5E",
+      "deviceUuid": "5ff010136db04b7a9334c6b08ca76f4d",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "7da76df0cb0341a1b05429e57a01c11a",
+      "primitiveId": "89cc30bc6e39fc46",
+      "x": 325,
+      "y": 570,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 345,
+          "y": 570,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 305,
+          "y": 570,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C21190",
+      "deviceName": "0603WAF1001T5E",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "25bf754adc304483add0d0d9357319e3",
+      "primitiveId": "aff80b76791bf241",
+      "x": 620,
+      "y": 630,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 640,
+          "y": 630,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 600,
+          "y": 630,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C21190",
+      "deviceName": "0603WAF1001T5E",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "25bf754adc304483add0d0d9357319e3",
+      "primitiveId": "0d9d1f7a07ef90be",
+      "x": 620,
+      "y": 538,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 640,
+          "y": 538,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 600,
+          "y": 538,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C881327",
+      "deviceName": "CR0603F220RP05Z",
+      "deviceUuid": "da730c8bb1b14d9682d0961fcdd63aa6",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "7a1d8a69ddc54508b5af4355cbfda8f6",
+      "primitiveId": "559b9c6e6dbcbc6c",
+      "x": 900,
+      "y": 338,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 920,
+          "y": 338,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 880,
+          "y": 338,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R5",
+      "lcsc": "C25803",
+      "deviceName": "0603WAF1003T5E",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "6d3562bdc96243ae97feaf073d2c8f4e",
+      "primitiveId": "b0d1eea509ff6c92",
+      "x": 500,
+      "y": 250,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 520,
+          "y": 250,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 480,
+          "y": 250,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R6",
+      "lcsc": "C25803",
+      "deviceName": "0603WAF1003T5E",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "6d3562bdc96243ae97feaf073d2c8f4e",
+      "primitiveId": "d9229f6ee56808a3",
+      "x": 600,
+      "y": 250,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 620,
+          "y": 250,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 580,
+          "y": 250,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R7",
+      "lcsc": "C23186",
+      "deviceName": "0603WAF5101T5E",
+      "deviceUuid": "b5d09b57bc354a60b86d6a6308651647",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "ab4a1b05c63347fc877e30d15b95594f",
+      "primitiveId": "7f2633652fb26ca2",
+      "x": 50,
+      "y": 590,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 70,
+          "y": 590,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 30,
+          "y": 590,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "R8",
+      "lcsc": "C23186",
+      "deviceName": "0603WAF5101T5E",
+      "deviceUuid": "b5d09b57bc354a60b86d6a6308651647",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "50b4943912284dab97752312e589e9e2",
+      "symbolUuid": "ab4a1b05c63347fc877e30d15b95594f",
+      "primitiveId": "a79532d2b43d97f2",
+      "x": 50,
+      "y": 540,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "x": 70,
+          "y": 540,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "x": 30,
+          "y": 540,
+          "rotation": 180
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "lcsc": "C382139",
+      "deviceName": "TP4056_C382139",
+      "deviceUuid": "ca9a97fc35444caeaa70d1e7cf24d30f",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "236714646ca442a4843d26e3285daa73",
+      "symbolUuid": "614b4aa65162486184b619adbd3d8e53",
+      "primitiveId": "d6dc3daad1a35b0e",
+      "x": 430,
+      "y": 570,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "1",
+          "name": "TEMP",
+          "x": 380,
+          "y": 580,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "PROG",
+          "x": 380,
+          "y": 570,
+          "rotation": 180
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "x": 380,
+          "y": 560,
+          "rotation": 180
+        },
+        {
+          "number": "4",
+          "name": "VCC",
+          "x": 380,
+          "y": 550,
+          "rotation": 180
+        },
+        {
+          "number": "5",
+          "name": "BAT",
+          "x": 480,
+          "y": 550,
+          "rotation": 0
+        },
+        {
+          "number": "6",
+          "name": "STDBY#",
+          "x": 480,
+          "y": 560,
+          "rotation": 0
+        },
+        {
+          "number": "7",
+          "name": "CHRG#",
+          "x": 480,
+          "y": 570,
+          "rotation": 0
+        },
+        {
+          "number": "8",
+          "name": "CE",
+          "x": 480,
+          "y": 580,
+          "rotation": 0
+        },
+        {
+          "number": "9",
+          "name": "EP",
+          "x": 480,
+          "y": 590,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "lcsc": "C504549",
+      "deviceName": "NE555",
+      "deviceUuid": "bb2944d37c55416a94f53e227fa1cdda",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "footprintUuid": "9dc8c3c77596437188be634a9fd884fc",
+      "symbolUuid": "51b1598e82924db880217657cce65915",
+      "primitiveId": "f3eaf720b23a4764",
+      "x": 600,
+      "y": 330,
+      "rotation": 0,
+      "pins": [
+        {
+          "number": "8",
+          "name": "VCC",
+          "x": 650,
+          "y": 350,
+          "rotation": 0
+        },
+        {
+          "number": "7",
+          "name": "DISCH",
+          "x": 650,
+          "y": 340,
+          "rotation": 0
+        },
+        {
+          "number": "6",
+          "name": "THRES",
+          "x": 650,
+          "y": 330,
+          "rotation": 0
+        },
+        {
+          "number": "5",
+          "name": "CONT",
+          "x": 650,
+          "y": 320,
+          "rotation": 0
+        },
+        {
+          "number": "4",
+          "name": "RESET",
+          "x": 540,
+          "y": 320,
+          "rotation": 180
+        },
+        {
+          "number": "3",
+          "name": "OUT",
+          "x": 540,
+          "y": 330,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "TRIG",
+          "x": 540,
+          "y": 340,
+          "rotation": 180
+        },
+        {
+          "number": "1",
+          "name": "GND",
+          "x": 540,
+          "y": 350,
+          "rotation": 180
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "net": "BAT",
+      "pins": [
+        {
+          "ref": "C2.1",
+          "pinX": 190,
+          "pinY": 320,
+          "stubEndX": 180,
+          "stubEndY": 320,
+          "stub": 10
+        },
+        {
+          "ref": "J2.1",
+          "pinX": 100,
+          "pinY": 325,
+          "stubEndX": 90,
+          "stubEndY": 325,
+          "stub": 10
+        },
+        {
+          "ref": "R5.1",
+          "pinX": 480,
+          "pinY": 250,
+          "stubEndX": 470,
+          "stubEndY": 250,
+          "stub": 10
+        },
+        {
+          "ref": "U1.5",
+          "pinX": 480,
+          "pinY": 550,
+          "stubEndX": 490,
+          "stubEndY": 550,
+          "stub": 10
+        },
+        {
+          "ref": "U2.4",
+          "pinX": 540,
+          "pinY": 320,
+          "stubEndX": 530,
+          "stubEndY": 320,
+          "stub": 10
+        },
+        {
+          "ref": "U2.8",
+          "pinX": 650,
+          "pinY": 350,
+          "stubEndX": 660,
+          "stubEndY": 350,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "CHRG_K",
+      "pins": [
+        {
+          "ref": "LED1.2",
+          "pinX": 750,
+          "pinY": 630,
+          "stubEndX": 760,
+          "stubEndY": 630,
+          "stub": 10
+        },
+        {
+          "ref": "U1.7",
+          "pinX": 480,
+          "pinY": 570,
+          "stubEndX": 490,
+          "stubEndY": 570,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "CTRL",
+      "pins": [
+        {
+          "ref": "C4.1",
+          "pinX": 750,
+          "pinY": 320,
+          "stubEndX": 740,
+          "stubEndY": 320,
+          "stub": 10
+        },
+        {
+          "ref": "U2.5",
+          "pinX": 650,
+          "pinY": 320,
+          "stubEndX": 660,
+          "stubEndY": 320,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "DISCH",
+      "pins": [
+        {
+          "ref": "R5.2",
+          "pinX": 520,
+          "pinY": 250,
+          "stubEndX": 530,
+          "stubEndY": 250,
+          "stub": 10
+        },
+        {
+          "ref": "R6.1",
+          "pinX": 580,
+          "pinY": 250,
+          "stubEndX": 570,
+          "stubEndY": 250,
+          "stub": 10
+        },
+        {
+          "ref": "U2.7",
+          "pinX": 650,
+          "pinY": 340,
+          "stubEndX": 660,
+          "stubEndY": 340,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "GND",
+      "pins": [
+        {
+          "ref": "C1.2",
+          "pinX": 305,
+          "pinY": 550,
+          "stubEndX": 315,
+          "stubEndY": 550,
+          "stub": 10
+        },
+        {
+          "ref": "C2.2",
+          "pinX": 230,
+          "pinY": 320,
+          "stubEndX": 240,
+          "stubEndY": 320,
+          "stub": 10
+        },
+        {
+          "ref": "C3.2",
+          "pinX": 720,
+          "pinY": 250,
+          "stubEndX": 730,
+          "stubEndY": 250,
+          "stub": 10
+        },
+        {
+          "ref": "C4.2",
+          "pinX": 790,
+          "pinY": 320,
+          "stubEndX": 800,
+          "stubEndY": 320,
+          "stub": 10
+        },
+        {
+          "ref": "J1.1",
+          "pinX": 185,
+          "pinY": 550,
+          "stubEndX": 195,
+          "stubEndY": 550,
+          "stub": 10
+        },
+        {
+          "ref": "J1.2",
+          "pinX": 185,
+          "pinY": 560,
+          "stubEndX": 195,
+          "stubEndY": 560,
+          "stub": 10
+        },
+        {
+          "ref": "J1.3",
+          "pinX": 185,
+          "pinY": 570,
+          "stubEndX": 195,
+          "stubEndY": 570,
+          "stub": 10
+        },
+        {
+          "ref": "J1.4",
+          "pinX": 185,
+          "pinY": 580,
+          "stubEndX": 195,
+          "stubEndY": 580,
+          "stub": 10
+        },
+        {
+          "ref": "J1.A12",
+          "pinX": 105,
+          "pinY": 570,
+          "stubEndX": 95,
+          "stubEndY": 570,
+          "stub": 10
+        },
+        {
+          "ref": "J1.B12",
+          "pinX": 105,
+          "pinY": 560,
+          "stubEndX": 95,
+          "stubEndY": 560,
+          "stub": 10
+        },
+        {
+          "ref": "J2.2",
+          "pinX": 100,
+          "pinY": 315,
+          "stubEndX": 90,
+          "stubEndY": 315,
+          "stub": 10
+        },
+        {
+          "ref": "LED3.2",
+          "pinX": 1040,
+          "pinY": 338,
+          "stubEndX": 1050,
+          "stubEndY": 338,
+          "stub": 10
+        },
+        {
+          "ref": "R1.2",
+          "pinX": 345,
+          "pinY": 570,
+          "stubEndX": 355,
+          "stubEndY": 570,
+          "stub": 10
+        },
+        {
+          "ref": "R7.1",
+          "pinX": 30,
+          "pinY": 590,
+          "stubEndX": 20,
+          "stubEndY": 590,
+          "stub": 10
+        },
+        {
+          "ref": "R8.1",
+          "pinX": 30,
+          "pinY": 540,
+          "stubEndX": 20,
+          "stubEndY": 540,
+          "stub": 10
+        },
+        {
+          "ref": "U1.1",
+          "pinX": 380,
+          "pinY": 580,
+          "stubEndX": 370,
+          "stubEndY": 580,
+          "stub": 10
+        },
+        {
+          "ref": "U1.3",
+          "pinX": 380,
+          "pinY": 560,
+          "stubEndX": 370,
+          "stubEndY": 560,
+          "stub": 10
+        },
+        {
+          "ref": "U1.9",
+          "pinX": 480,
+          "pinY": 590,
+          "stubEndX": 490,
+          "stubEndY": 590,
+          "stub": 10
+        },
+        {
+          "ref": "U2.1",
+          "pinX": 540,
+          "pinY": 350,
+          "stubEndX": 530,
+          "stubEndY": 350,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "OUT",
+      "pins": [
+        {
+          "ref": "R4.1",
+          "pinX": 880,
+          "pinY": 338,
+          "stubEndX": 870,
+          "stubEndY": 338,
+          "stub": 10
+        },
+        {
+          "ref": "U2.3",
+          "pinX": 540,
+          "pinY": 330,
+          "stubEndX": 530,
+          "stubEndY": 330,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "PROG",
+      "pins": [
+        {
+          "ref": "R1.1",
+          "pinX": 305,
+          "pinY": 570,
+          "stubEndX": 295,
+          "stubEndY": 570,
+          "stub": 10
+        },
+        {
+          "ref": "U1.2",
+          "pinX": 380,
+          "pinY": 570,
+          "stubEndX": 370,
+          "stubEndY": 570,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "STDBY_K",
+      "pins": [
+        {
+          "ref": "LED2.2",
+          "pinX": 750,
+          "pinY": 538,
+          "stubEndX": 760,
+          "stubEndY": 538,
+          "stub": 10
+        },
+        {
+          "ref": "U1.6",
+          "pinX": 480,
+          "pinY": 560,
+          "stubEndX": 490,
+          "stubEndY": 560,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "TIMER",
+      "pins": [
+        {
+          "ref": "C3.1",
+          "pinX": 680,
+          "pinY": 250,
+          "stubEndX": 670,
+          "stubEndY": 250,
+          "stub": 10
+        },
+        {
+          "ref": "R6.2",
+          "pinX": 620,
+          "pinY": 250,
+          "stubEndX": 630,
+          "stubEndY": 250,
+          "stub": 10
+        },
+        {
+          "ref": "U2.2",
+          "pinX": 540,
+          "pinY": 340,
+          "stubEndX": 530,
+          "stubEndY": 340,
+          "stub": 10
+        },
+        {
+          "ref": "U2.6",
+          "pinX": 650,
+          "pinY": 330,
+          "stubEndX": 660,
+          "stubEndY": 330,
+          "stub": 10
+        }
+      ]
+    },
+    {
+      "net": "VIN",
+      "pins": [
+        {
+          "ref": "C1.1",
+          "pinX": 265,
+          "pinY": 550,
+          "stubEndX": 255,
+          "stubEndY": 550,
+          "stub": 10
+        },
+        {
+          "ref": "J1.A9",
+          "pinX": 105,
+          "pinY": 580,
+          "stubEndX": 95,
+          "stubEndY": 580,
+          "stub": 10
+        },
+        {
+          "ref": "J1.B9",
+          "pinX": 105,
+          "pinY": 550,
+          "stubEndX": 95,
+          "stubEndY": 550,
+          "stub": 10
+        },
+        {
+          "ref": "R2.1",
+          "pinX": 600,
+          "pinY": 630,
+          "stubEndX": 590,
+          "stubEndY": 630,
+          "stub": 10
+        },
+        {
+          "ref": "R3.1",
+          "pinX": 600,
+          "pinY": 538,
+          "stubEndX": 590,
+          "stubEndY": 538,
+          "stub": 10
+        },
+        {
+          "ref": "U1.4",
+          "pinX": 380,
+          "pinY": 550,
+          "stubEndX": 370,
+          "stubEndY": 550,
+          "stub": 10
+        },
+        {
+          "ref": "U1.8",
+          "pinX": 480,
+          "pinY": 580,
+          "stubEndX": 490,
+          "stubEndY": 580,
+          "stub": 10
+        }
+      ]
+    }
+  ],
+  "temporaryNets": [
+    {
+      "net": "$1N267",
+      "pins": [
+        {
+          "ref": "LED1.1"
+        },
+        {
+          "ref": "R2.2"
+        }
+      ]
+    },
+    {
+      "net": "$1N269",
+      "pins": [
+        {
+          "ref": "LED2.1"
+        },
+        {
+          "ref": "R3.2"
+        }
+      ]
+    },
+    {
+      "net": "$1N271",
+      "pins": [
+        {
+          "ref": "LED3.1"
+        },
+        {
+          "ref": "R4.2"
+        }
+      ]
+    },
+    {
+      "net": "$1N335",
+      "pins": [
+        {
+          "ref": "J1.A5"
+        },
+        {
+          "ref": "R7.2"
+        }
+      ]
+    },
+    {
+      "net": "$1N336",
+      "pins": [
+        {
+          "ref": "J1.B5"
+        },
+        {
+          "ref": "R8.2"
+        }
+      ]
+    }
+  ],
+  "saved": true
+}

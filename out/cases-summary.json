@@ -7,6 +7,10 @@
     "Landed": true,
     "NetsIntact": true,
     "ReopenOk": true,
+    "DrcState": "failed",
+    "DrcViolations": 1,
+    "MfgSaved": 5,
+    "DfmAvail": false,
     "Code": "",
     "Report": "case1-compatible.md",
     "ExpectMatched": true
@@ -19,6 +23,10 @@
     "Landed": false,
     "NetsIntact": "工程未改动",
     "ReopenOk": "—",
+    "DrcState": "failed",
+    "DrcViolations": 1,
+    "MfgSaved": 5,
+    "DfmAvail": false,
     "Code": "REPLACE_REJECTED",
     "Report": "case2-review.md",
     "ExpectMatched": true
@@ -31,6 +39,10 @@
     "Landed": false,
     "NetsIntact": "工程未改动",
     "ReopenOk": "—",
+    "DrcState": "failed",
+    "DrcViolations": 1,
+    "MfgSaved": 5,
+    "DfmAvail": false,
     "Code": "PRECHECK_INCOMPATIBLE",
     "Report": "case3-incompatible.md",
     "ExpectMatched": true

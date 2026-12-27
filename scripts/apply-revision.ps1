@@ -54,6 +54,7 @@ function Get-Field($obj, $name) {
 $checks = Get-Field $r 'checks'
 $diff = Get-Field $r 'diff'
 $err = Get-Field $r 'error'
+$drc = Get-Field $r 'pcbDrc'
 
 [pscustomobject]@{
     Result         = if ($r.ok) { 'OK' } else { "FAIL@$(Get-Field $r 'stage')" }
@@ -65,6 +66,8 @@ $err = Get-Field $r 'error'
     OnlyTargetChg  = if ($checks) { $checks.onlyTargetComponentChanged } else { '' }
     NetsIntact     = if ($checks) { $checks.netsIntact } else { '' }
     BomChanges     = if ($diff) { ($diff.bom.changes | ForEach-Object { "$($_.status):$($_.lcsc)" }) -join ', ' } else { '' }
+    PcbDrcState    = if ($drc) { $drc.state } else { '' }
+    PcbDrcViolations = if ($drc) { $drc.violationCount } else { '' }
     BackedUpTo     = $backup
     Out            = $outPath
     Error          = if ($err) { "$($err.code): $($err.message)" } else { '' }

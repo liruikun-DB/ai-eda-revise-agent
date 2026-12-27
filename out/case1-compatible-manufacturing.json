@@ -1,0 +1,65 @@
+{
+  "exportedAt": "2026-12-25T11:34:57.271Z",
+  "project": {
+    "uuid": "e6d61d1a506138152f43df1cc357d187adec0614f88b74e6cb12300f72350c6d",
+    "friendlyName": "ReviseFixture_LDO"
+  },
+  "dfm": {
+    "available": false,
+    "buildType": "unknown",
+    "reason": "NOT_PRIVATE",
+    "issues": [],
+    "failedItems": null,
+    "warnings": [],
+    "error": null
+  },
+  "manufacturing": {
+    "outDir": "D:/LCEDA/ai-eda-revise-agent/tests/cases/case1-compatible/manufacturing",
+    "files": [
+      {
+        "kind": "gerber",
+        "saved": true,
+        "fileName": "case1-compatible_gerber.zip",
+        "size": 4331,
+        "type": "application/zip",
+        "error": null
+      },
+      {
+        "kind": "bom",
+        "saved": true,
+        "fileName": "case1-compatible_bom.xlsx",
+        "size": 6618,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "pnp",
+        "saved": true,
+        "fileName": "case1-compatible_pnp.xlsx",
+        "size": 6669,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "d356a",
+        "saved": true,
+        "fileName": "case1-compatible_d356a.356a",
+        "size": 392,
+        "type": null,
+        "error": null
+      },
+      {
+        "kind": "pdf",
+        "saved": true,
+        "fileName": "case1-compatible_pdf.pdf",
+        "size": 7650,
+        "type": "pdf",
+        "error": null
+      }
+    ],
+    "bundled": {
+      "available": false,
+      "reason": "getManufactureData 一键打包仅私有化部署版本有效，本机普通构建不支持"
+    }
+  }
+}

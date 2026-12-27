@@ -61,7 +61,7 @@ function dirOf(rot) {
   return [1, 0];
 }
 
-for (const n of spec.nets) {
+async function buildNet(n, manifestList) {
   const rec = { net: n.net, pins: [] };
   for (const entry of n.pins) {
     // 引脚项支持 "U1.3" 或 { "ref": "U1.3", "stub": 220 }（错开标签位置，避免文字重叠）
@@ -78,7 +78,43 @@ for (const n of spec.nets) {
     await eda.sch_PrimitiveAttribute.createNetLabel(ex, ey, n.net);
     rec.pins.push({ ref: ref, pinX: pin.x, pinY: pin.y, stubEndX: ex, stubEndY: ey, stub: stub });
   }
-  manifest.nets.push(rec);
+  manifestList.push(rec);
+}
+
+for (const n of spec.nets) {
+  await buildNet(n, manifest.nets);
+}
+
+// 临时网（LED–限流电阻支路、CC1/CC2 支路等内部节点）：历史成品口径为两点直连导线、不打 NetLabel。
+// 原因：EDA 不接受 `$` 前缀作为网络标签名，会自动改名，两点标签名不一致而孤立；直连同一条 WIRE 组后，
+// 编辑器自行分配内部网络名，两点天然连通。
+async function buildTempNet(n, manifestList) {
+  const rec = { net: n.net, pins: [] };
+  const refs = n.pins.map(e => typeof e === 'string' ? e : e.ref);
+  const pins = refs.map(ref => {
+    const pin = pinIndex[ref];
+    if (!pin) { throw new Error('规格引用了不存在的引脚：' + ref + '（临时网 ' + n.net + '）'); }
+    return pin;
+  });
+  if (pins.length === 2) {
+    const [a, b] = pins;
+    const nearY = Math.abs(a.y - b.y) < 1;
+    const line = nearY
+      ? [a.x, a.y, b.x, b.y]
+      : [[a.x, a.y, b.x, a.y], [b.x, a.y, b.x, b.y]];
+    await eda.sch_PrimitiveWire.create(line);
+  }
+  for (const ref of refs) {
+    rec.pins.push({ ref: ref });
+  }
+  manifestList.push(rec);
+}
+
+if (spec.temporaryNets) {
+  manifest.temporaryNets = [];
+  for (const n of spec.temporaryNets) {
+    await buildTempNet(n, manifest.temporaryNets);
+  }
 }
 
 await eda.sch_Document.save();

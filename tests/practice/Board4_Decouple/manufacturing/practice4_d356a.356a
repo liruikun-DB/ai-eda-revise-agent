@@ -1,0 +1,33 @@
+C  Project Name:Board4_Decouple
+C  Board Name:
+C  PCB Name:PCB1
+C  Date:2026/12/26
+C  Time:12:12:04
+C  --------------- Layer Stackup --------------------
+C  Top Layer
+C  Bottom Layer
+C  ------------- Replace The Group ------------------
+C  --------------------------------------------------
+P  JOB 
+P  CODE  UTF-8
+P  UNITS  CUST 0
+P  TITLE  
+P  NUM   1.0
+P  REV   A
+P  VER   IPC-D-356A
+327GND              C1    -2         PA01X 008886Y-002138X0555Y0531R180 S2
+327VIN              C1    -1         PA01X 009673Y-002138X0555Y0531R180 S2
+327GND              D1    -2         PA01X 006449Y-004316X0315Y0315R270 S2
+327LED_A            D1    -1         PA01X 006449Y-004907X0315Y0315R270 S2
+317GND              J1    -2    D0512PA00X 008032Y-004551X0787Y         S0
+317VIN              J1    -1    D0512PA00X 010032Y-004551X0787Y         S0
+327LED_A            R1    -2         PA01X 011805Y-004463X0318Y0340R090 S2
+327VIN              R1    -1         PA01X 011805Y-005057X0318Y0340R090 S2
+378LED_A          L01 X100 X11805Y-4463 X11196Y-5073  X6615  X6449Y-4907
+378GND            L01 X100 X8032Y-4551 X6684  X6449Y-4316  X6708  
+078 X8886Y-2138
+378VIN            L01 X100 X11805Y-5057 X12101Y-4761  Y-4252  X12028Y-4179 
+078  X10404  X10032Y-4551
+378VIN            L01 X100 X10404Y-4179 Y-2869  X9673Y-2138
+389BOARD_EDGE         X100Y100 X0Y-7000 X15000  Y0  X0  Y-7000
+999

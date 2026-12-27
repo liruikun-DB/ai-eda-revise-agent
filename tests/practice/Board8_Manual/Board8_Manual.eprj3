@@ -1,0 +1,101 @@
+{
+  "name": "Board8_Manual",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-26 12:56:45",
+  "updated_at": "2026-12-26 12:56:45",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "AI 辅助工程改版助手 · 测试电路",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "ac505bf8020026cd",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "198be1081d58aa73": {
+        "uuid": "198be1081d58aa73",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "8ff15f081f6aedd8": {
+        "uuid": "8ff15f081f6aedd8",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "68df6dd4de1decef": {
+        "uuid": "68df6dd4de1decef",
+        "name": "Schematic1",
+        "board": "8ff15f081f6aedd8",
+        "source": "",
+        "version": "1798261061757",
+        "updateTime": 1798261061757
+      }
+    },
+    "sheets": {
+      "d914ce269c90c7fa": {
+        "uuid": "d914ce269c90c7fa",
+        "title": "P1",
+        "schematic_uuid": "68df6dd4de1decef",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798261061757",
+        "updateTime": 1798261061757
+      }
+    },
+    "pcbs": {
+      "f28ca15eba94a461": {
+        "uuid": "f28ca15eba94a461",
+        "title": "PCB1",
+        "board": "8ff15f081f6aedd8",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798261077450",
+        "updateTime": 1798261077450
+      }
+    },
+    "panels": {
+      "ca1e240b38ca6231": {
+        "uuid": "ca1e240b38ca6231",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "ac505bf8020026cd",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

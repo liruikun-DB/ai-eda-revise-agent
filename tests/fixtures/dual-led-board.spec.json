@@ -1,0 +1,18 @@
+{
+  "_说明": "练习电路3：5V 输入分两路，各经 1kΩ 限流驱动一只红色 LED（双支路并联指示）。坐标单位 10mil。",
+  "pageName": "P1",
+  "stubLength": 100,
+  "parts": [
+    { "ref": "J1", "lcsc": "C8465",    "x": 1800, "y": 3000, "rotation": 0, "_desc": "WJ500V-5.08-2P 接线端子，5V 输入" },
+    { "ref": "R1", "lcsc": "C21190",  "x": 4200, "y": 2200, "rotation": 0, "_desc": "1kΩ 0603 LED1 限流电阻" },
+    { "ref": "D1", "lcsc": "C2286",   "x": 6200, "y": 2200, "rotation": 0, "_desc": "0603 红色 LED1" },
+    { "ref": "R2", "lcsc": "C21190",  "x": 4200, "y": 3800, "rotation": 0, "_desc": "1kΩ 0603 LED2 限流电阻" },
+    { "ref": "D2", "lcsc": "C2286",   "x": 6200, "y": 3800, "rotation": 0, "_desc": "0603 红色 LED2" }
+  ],
+  "nets": [
+    { "net": "VIN",     "pins": ["J1.1", "R1.1", "R2.1"] },
+    { "net": "LED_A1",  "pins": ["R1.2", "D1.1"] },
+    { "net": "LED_A2",  "pins": ["R2.2", "D2.1"] },
+    { "net": "GND",     "pins": ["J1.2", "D1.2", "D2.2"] }
+  ]
+}

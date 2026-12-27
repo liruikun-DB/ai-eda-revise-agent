@@ -1,0 +1,124 @@
+{
+  "builtAt": "2026-12-25T19:08:40.713Z",
+  "project": {
+    "uuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+    "friendlyName": "ReviseFixture_LDO"
+  },
+  "pcb": {
+    "board": "Board1",
+    "pcbUuid": "cf7876dbbcad0e11"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "C1",
+      "C2",
+      "D1",
+      "J1",
+      "R1",
+      "U1"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "C1",
+      "C2",
+      "D1",
+      "J1",
+      "R1",
+      "U1"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": false,
+    "created": true,
+    "layer": 11,
+    "source": [
+      "R",
+      0,
+      0,
+      1600,
+      700,
+      0,
+      0
+    ],
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "fe-auto-my3d5tpl-6wj2d6",
+    "partial": false,
+    "lineCount": 40,
+    "viaCount": 1,
+    "error": null
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798225718559,
+    "error": null
+  },
+  "saved": true,
+  "screenshot": {
+    "saved": true,
+    "fileName": "b3-routed-top.png",
+    "size": 84341,
+    "error": null
+  }
+}

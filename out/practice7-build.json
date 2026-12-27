@@ -1,0 +1,261 @@
+{
+  "builtAt": "2026-12-26T04:50:30.377Z",
+  "project": {
+    "uuid": "4bed51335158023f5c98d0df4d5f643c142272ae01a32f635a70118a18442003",
+    "friendlyName": "Board7_Manual"
+  },
+  "pcb": {
+    "board": "Board2",
+    "pcbUuid": "04383684b266369e"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "C1",
+      "D1",
+      "J1",
+      "R1"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "C1",
+      "D1",
+      "J1",
+      "R1"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": false,
+    "created": true,
+    "layer": 11,
+    "source": [
+      "R",
+      20,
+      -160,
+      930,
+      500,
+      0,
+      0
+    ],
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "manual": {
+    "before": {
+      "C1": {
+        "x": 534.6139999999966,
+        "y": -511.1683999999946,
+        "rotation": 0
+      },
+      "D1": {
+        "x": 841.282000000005,
+        "y": -423.9003999999982,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 228.622,
+        "y": -423.90039999999715,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 692.1369999999973,
+        "y": -423.90039999999647,
+        "rotation": 0
+      }
+    },
+    "after": {
+      "C1": {
+        "x": 470,
+        "y": -420,
+        "rotation": 0
+      },
+      "D1": {
+        "x": 850,
+        "y": -420,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 240,
+        "y": -420,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 660,
+        "y": -420,
+        "rotation": 0
+      }
+    },
+    "moved": [
+      {
+        "des": "R1",
+        "target": {
+          "x": 660,
+          "y": -420,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "C1",
+        "target": {
+          "x": 470,
+          "y": -420,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "D1",
+        "target": {
+          "x": 850,
+          "y": -420,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "J1",
+        "target": {
+          "x": 240,
+          "y": -420,
+          "rotation": 0
+        }
+      }
+    ],
+    "skipped": [],
+    "error": null,
+    "ratlinesAfterPlace": {
+      "total": 5,
+      "count": 5,
+      "nets": [
+        "GND",
+        "GND",
+        "VIN",
+        "VIN",
+        "LED_A"
+      ]
+    }
+  },
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-1",
+    "lineCount": 15,
+    "viaCount": 0,
+    "linesByLayer": {
+      "1": 15
+    },
+    "optimization": 1,
+    "error": null,
+    "ratlinesBefore": {
+      "total": 5,
+      "count": 5,
+      "nets": [
+        "GND",
+        "GND",
+        "VIN",
+        "VIN",
+        "LED_A"
+      ]
+    },
+    "ratlinesAfter": {
+      "total": 0,
+      "count": 0,
+      "nets": []
+    }
+  },
+  "audit": {
+    "totalSegments": 15,
+    "byLayer": {
+      "1": 15
+    },
+    "rightAngles": [],
+    "slopes": [],
+    "sameLayerRightCount": 0
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798260625497,
+    "error": null
+  },
+  "saved": true,
+  "screenshots": {
+    "routedTop": {
+      "saved": true,
+      "fileName": "practice7-routed-top.png",
+      "size": 141597,
+      "layerStatus": [
+        {
+          "id": 1,
+          "status": 1
+        },
+        {
+          "id": 2,
+          "status": 2
+        },
+        {
+          "id": 3,
+          "status": 1
+        },
+        {
+          "id": 4,
+          "status": 2
+        }
+      ],
+      "error": null
+    }
+  }
+}

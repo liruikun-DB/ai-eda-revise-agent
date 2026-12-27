@@ -17,6 +17,20 @@ while (Date.now() < deadline && !board) {
 }
 if (!board) { throw new Error('工程树中找不到新建的板：' + boardName); }
 
+// 清理游离空板：新建工程可能自带一块无原理图关联的板；只保留有关联 schematic 的板。
+// 探针实测：游离板 0 器件/0 走线/0 板框，删除不影响设计。
+let boardsAll = await eda.dmt_Board.getAllBoardsInfo();
+const orphans = (boardsAll || []).filter(b => b && !b.schematic);
+for (const o of orphans) {
+  try { await eda.dmt_Board.deleteBoard(o.name); } catch (e) {}
+}
+if (orphans.length) {
+  await eda.dmt_Project.waitForReady(proj.uuid, 15000);
+  boardsAll = await eda.dmt_Board.getAllBoardsInfo();
+  const kept = (boardsAll || []).find(b => b && b.schematic);
+  if (kept) { board = kept; }
+}
+
 const page = (board.schematic.page || [])[0];
 return {
   projectUuid: proj.uuid,

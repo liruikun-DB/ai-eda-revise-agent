@@ -72,6 +72,50 @@
     - **过孔**：`pcb_PrimitiveVia.create(net,x,y,holeDiameter,diameter,viaType?)`；通孔 viaType 省略或 `VIA(0)`，`diameter>holeDiameter>0`，非法抛 INVALID_PARAM 不留半成品。底层无器件焊盘群，顶层拥挤压邻焊盘时，可顶层扇出短线 + 过孔 + 底层主干绕行。
     - **GND 地脚未连铜箔规律**：未连的多为芯片 EP / 内侧地脚、电容地脚，被器件本体或相邻脚围在中间，顶层铜箔到达受限；preserveSilos=false 时底层被走线切成的孤岛可能被丢弃。这类在 CLI 下手动重构两层铜箔拓扑风险高，优先编辑器 GUI 目视打过孔贯通底层整片。
 
+30. **PCB DRC 结构化采集（V4.1.128 实测，`runPcbDrc()`）**：先 `activateDoc(board.pcb.uuid, 20000)` 激活 PCB（工程树取法同 `compare-netlist.js` 的 `board.pcb.uuid`），再调 `eda.pcb_Drc.checkDetailed({ includeGroups: true })`。返回 `IPCB_DrcResult`：`state`（`notChecked/checking/passed/failed/incomplete`）、`totalCount`、`failedItems`（**>0 表示规则没跑完、结果不完整，不能视为通过**）、`groups[]`{name,count}、`violations[]`{ruleName,errorType,layerIds,position,obj1,obj1Type,obj2,obj2Type,explanation,minDistance,clearance}。旧 `check(strict,ui,verbose)` 布尔模式只给 boolean，要违规明细必须用 `checkDetailed`。口径：CLI 生成的夹具板未执行「导入变更」，基线恒有 1 条 `Netlist Error`（Import Changes，原理图网表与 PCB 不匹配）；改版前后与未改动基线（`out/pcb-drc-baseline.json`）逐条比对，违规数/类型不变才算未新增；`state=failed` 的既有基线**不得写成「DRC 通过」**。采集函数 `scripts/js/_lib-design.js → runPcbDrc()`，结果落 `out/<case>-apply.json → pcbDrc`。
+
+31. **制造资料导出与 DFM 的构建限定（V4.1.128 实测，`exportManufactureFiles()` / `runDfm()`）**：
+    - **DFM 仅私有化构建可用**：`eda.pcb_Dfm.getDfmAvailability()` 所有构建都能调，返回 `{available, reason, buildType}`；本机普通桌面构建返回 `available=false / reason=NOT_PRIVATE / buildType=unknown`，`getDfmRules()` / `checkDfm()` 抛「DFM 仅在私有化构建可用」。封装时先探可用性，不可用如实落原因，不调用 `checkDfm`、不编造问题项。
+    - **制造文件分两类**：`pcb_ManufactureData` 单文件接口在普通构建可用——`getGerberFile`(zip)、`getBomFile(name,'xlsx')`、`getPickAndPlaceFile(name,'xlsx')`、`getIpcD356AFile`、`getPdfFile` 均返回 File；`getManufactureData()`（一键打包）**仅私有化部署有效**，其它版本调用始终 throw Error。
+    - **落盘走 `saveFileToFileSystem`**：CLI 会话不受路径白名单限制（写根含 `D:\LCEDA`）；`saveFile(file, name)` 会弹保存对话框、CLI 无法交互，禁用。目录用 `createDirectoryInFileSystem(path)` 递归预建；`saveFileToFileSystem(uri, file, fileName)` 返回 boolean，目录形式 uri 末尾要带 `/` 且第三参给文件名。
+    - **File.name 常缺后缀**：gerber/pnp 返回名不带扩展名，落盘前按 kind 补 `.zip`/`.xlsx`；BOM/PnP 选 `xlsx` 规避 csv 的 UTF-16LE 制表符分隔坑。`getNetlistFile(name, ESYS_NetlistType.JLCEDA_PRO)` 第二参必须传枚举常量，传字符串 `'JLCEDA_PRO'` 返回 null。
+    - 清单落 `out/<case>-manufacturing.json → manufacturing.files[]`（kind/fileName/size/type/saved/error）与 `dfm`；文件本体在 `tests/cases/<case>/manufacturing/`。
+
+32. **B3 PCB 最小闭环实测（V4.1.140 半离线，LDO 6 器件 4 网络，`scripts/js/build-pcb.js`）**：
+    - **导入变更 `importChanges(uuid?, force?)`**：无头会话必须 `force=true` 跳过确认并等待导入完成；本板约 5.9s 返回 `true`。导入后**必须回读 PCB 器件/焊盘网络**核对位号与原理图网表一致（`pcb_PrimitiveComponent.getAll` + `getAllPinsByPrimitiveId`），`true` 不代表变更已落到 PCB。未 save 就关会话，内存态不持久化、磁盘 `.epcb2` 回退空板。
+    - **极速引擎布线前置：板框层必须有闭合轮廓**。空新建板默认无板框，`startAutoRouting` 直接抛 `AUTO_ROUTE_FAILED：未读到板框（BOARD_OUTLINE 层无闭合轮廓）`，已尝试 Polyline/直线/圆弧三种方式。补板框：`pcb_MathPolygon.createPolygon(['R', x, y, w, h, 0, 0])`（x/y 为左上角、Y 向上为正、旋转角与圆角半径即使为 0 也要给）→ `pcb_PrimitivePolyline.create('', 11, polygon, 10, false)`，层 `11 = EPCB_LayerId.BOARD_OUTLINE`。画板框前先读器件包围盒留足边距。
+    - **作业模型轮询，不要用阻塞版**：`startAutoRouting(props)` 立即返回 `{jobId}`，`getAutoJobStatus(jobId)` 轮询到 `completed/failed/canceled`；`state/progress/partial/error`。几何**仅作业正常结束（completed）才提交**，取消或外部超时后已算走线/过孔被丢弃。阻塞版 `autoRouting()` 有 900s 硬上限、`--timeout` 压不住，长任务一律走作业模型。
+    - **极速引擎入参**：`optimization:2`（ULTRA_FAST）；`engineConfig.layers` 必须是数组、元素 `{id}`（先 `pcb_Layer.getAllLayers()` 筛 `type==='SIGNAL' && layerStatus===1`，停用内层排除）。极速引擎下 `RoutingNets/layers/ignoreNets` 不参与，网络范围由 `engineConfig.classes/skipNets` 控制；`cornerStyle` 已废弃、固定 45°。
+    - **业务脚本前置：先 `waitProjectLoaded(30000)`**。直接调 `runPcbDrc()` 等公共函数时，若工程树未就绪，`getProjectInfo()` 抛「当前没有打开的工程」，被 catch 成 `DRC_COLLECT_FAILED`；探针/独立脚本开头必须先等工程就绪。
+    - **本板实测**：导入 6 器件位号全对齐、Top/Bottom 两层信号层；极速引擎布线 `completed/progress100`，40 条走线、1 个过孔；DRC `passed`、8 类违规全 0；制造资料 5/5 导出。自动布局 `startAutoLayout()` 本轮**未启用**（小板不可用见第 26 条），元件为导入后默认位置；DRC 0 违规不等于可投产（未人工审布局/线宽/载流）。
+    - **截图取当前视口**：`dmt_EditorControl.getCurrentRenderedAreaImage(tabId)` 返回 Blob，`saveFileToFileSystem(outDir+'/', img, name.png)` 落盘；导入后元件可能在视口边缘/未居中，帧不自动缩放，视口构图需另走 zoomTo 类接口。
+
+33. **练习板1–4 自动布局/布线补充实测（V4.1.140 半离线，`practice-pcb.js` 系列）**：
+    - **新建工程自带一块游离空板**：工程树里除关联原理图+PCB 的板外，还会有一块 `schematic=null`、0 器件/0 走线/0 板框的空板；按 `itemType==='Board'` 取板会误取它，导致 `importChanges` 返回 false。取板必须 `b.schematic && b.pcb` 都非空；游离板用 `dmt_Board.deleteBoard(板名)` 删除，`create-board.js` 已固化建板后自动清理。
+    - **布线档位以 COMPLETION 为默认**：`EPCB_AutoRoutingOptimization` FASTER=0 / COMPLETION=1（优先布通）/ ULTRA_FAST=2（极速）。极速档在小电路上同板两次结果不可复现：一轮 13 线全通，下一轮 27 线、3 处 No Connection、出现孤立红线段；COMPLETION 档 6 线全通更稳。重跑布线前先 `clearRouting('all')` 清上一轮残留，避免新旧走线叠加。
+    - **`startAutoLayout()` 可 completed 并落盘**（与第 26 条"只在内存"在本批工程上表现不同：save 后 `.epcb2` 回读到新位置），但质量只到"聚拢到能连线"：不按回路就近、并联支路被压叠、去耦电容不贴电源端子；布局后逐件回读 `getState_Rotation()`，丝印多为 180/270/90 倒置，列入人工回正。
+    - **拐角审计口径**：层值 `Number()` 归一；跨层（顶层/底层）交汇算换层不算直角；只统计同层 H+V 配对为 90°；45° 与任意斜跨由 |dx|≈|dy| 区分。DRC 不判拐角角度，板4 出现 1 处 VIN 同层直角，DRC 仍 0 违规，须靠脚本几何审计单独抓。
+    - **纯顶层截图**：`setLayerVisible(1/3)`、`setLayerInvisible(2/4)`，`triggerCanvasUpdateCalculation` 后 sleep 800 再 `zoomToBoardOutline`、sleep 1000 取图；回读 layerStatus 确认底层铜/丝印已隐藏，避免两层叠加被误判为背面。
+    - **四板横向数据**：板1 LDO 6器件 50线/4孔/顶47底3；板2 LED 3器件 6线/0孔/全顶；板3 双LED 5器件 16线/1孔/顶14底2；板4 去耦 4器件 14线/0孔/全顶。自动布线在 COMPLETION 档基本全顶层、少换层；布局分组/就近/丝印/板框留白仍需人工。
+
+34. **手动 `modify` 摆位后必须刷新飞线再布线（V4.1.140 半离线，`manual-pcb.js` / 练习板5）**：
+    - **手动摆位 0 线完工屏障**：`pcb_PrimitiveComponent.modify(id,{x,y,rotation})` 只改器件位置，不重算 PCB 网表/飞线缓存；直接接 `startAutoRouting` 会返回 `completed/progress100` 但走线 0 条、DRC 仍 0 违规（布线器读到待连网络为空，直接判完工）。自动布局由布局器内部维护网表一致，不走这个坑。处置：摆位后依次 `importChanges(undefined,true)` → `startCalculatingRatline()` → sleep 后 `getRatlines({limit:200})` 回读待连条数；布线前、布线后各存一次飞线计数做闭环凭据（本板 3 → 0）。
+    - **板框矩形坐标语义**：`pcb_MathPolygon.createPolygon(['R', x, y, w, h, 0, 0])` 的 `(x,y)` 是**左上角**，Y 向上为正，下边 = `y - h`（不是 y 向下延伸 h）；把 y 当下边会把板框盖到器件上方、器件落框外。建框前先按器件 fullBBox 四角 + 25–30mil 余量定 x/y/w/h。
+    - **新建工程默认无板框**：`createBoard` 模板不带板框，折线 `getAll()` 为空；脚本必须自建层 11（BOARD_OUTLINE）闭合轮廓，否则布线器抛「未读到板框」。
+    - **封装 bbox 非对称**：接口/连接器类本地 bbox 左右伸量不同（J1 端子 minX=-228.6 / maxX=206，锚点不在框中心）；摆位坐标与板框边距按 `lib_Footprint.getGeometry(fp.uuid,'project')` 的 fullBBox 推算，不能「中心 ± 半宽」。第二参必须传字符串 `'project'`。
+    - **手动 vs 自动布局对照（同 LED 3 器件电路）**：板2 自动布局 6 线/0孔/全顶/0直角，但 D1=90、J1=180、R1=180 丝印倒置、器件压叠右半；板5 手动就近摆位 9 线/0孔/全顶/0直角，旋转全 0 丝印正向、J1→R1→D1 沿回路横排。间距拉开后绕行段数略多（9 vs 6），但分组/就近/丝印朝向是自动布局给不了的；段数差异来自布局间距，不代表手动走线更差。
+    - **双 LED 5 器件对照（板3 自动 vs 板6 手动）**：板3 自动布局 16 线/1过孔/顶14底2/0直角，D1=270、D2=270、R2=270 丝印倒置、两支路压叠；板6 手动上下支路分层（上 R2→D2、下 R1→D1）、端子居中汇流，13 线/0过孔/全顶层/0直角、旋转全 0。手动在多支路电路上分组更清、还少换层；左右拓扑下 VIN/GND 汇流斜跨在端子右侧视觉交叉（DRC 0 未短路），属人工目视项。多支路摆位：y 向分层、同支路 x 向就近，公共端子放汇流侧居中。
+    - **去耦 4 器件对照（板4 自动 vs 板7 手动）**：板4 自动布局 14 线/0孔/全顶/1直角（VIN V→H），C1=180、D1=270、J1=180、R1=90 丝印倒置、C1 甩到端子左上未贴近入口；板7 手动 J1→C1→R1→D1 横排、C1 紧贴入口右侧跨 VIN/GND，15 线/0孔/全顶/0直角、旋转全 0。去耦/旁路电容摆位准则：紧贴电源入口端子，两脚分别就近挂 VIN/GND 汇流干路、回路包围最小；自动布局不保证就近。板内残留标记、丝印框交叠属目视项，DRC 不判，须截图人工复核。
+    - **手动基线四块横向（板5/6/7/8 vs 板2/3/4/1）**：LED 3件 自动6线/手动9线；双LED 5件 自动16线1孔换层/手动13线0孔全顶；去耦4件 自动14线1直角/手动15线0直角；LDO 6件 自动50线4孔底3/手动25线1孔底1。手动统一拿到丝印正向、回路/支路/电源链分组、去耦就近；器件越多，手动相对自动在段数/过孔/换层上优势越明显。CLI 手动摆位链路闭环稳定：飞线 N→0、DRC 0、制造资料 5/5。
+    - **器件间距干涉（otherClearance, Device×Device）定位与处置**：违规 `obj1/obj2` 是 COMPONENT primitiveId，不是位号；在磁盘 `.epcb2` NDJSON 里按 id 找 `COMPONENT` 行，其 `attrs.DeviceName`/相邻 `ATTR Designator` 才是位号。接口/连接器 fullBBox 非对称、丝印框伸量大（WJ500V 端子本地右伸 206mil），相邻件间距按 fullBBox 四角投影判，不能按焊盘/中心距；首轮干涉先按 id 回读位号再把相邻件拉开，不盲调。
+    - **板框复用坑**：`manual-pcb.js` 板框段检测到已有层 11 轮廓就复用不重建；改宽/改板框坐标后旧框仍在磁盘，脚本化须支持删旧建新，否则只能删工程重建。
+
+35. **555 呼吸灯板复刻：地脚悬空根因、孔位照搬与脚本超时拆分（V4.1.140 半离线，`tests/practice/Board555/`）**：
+    - **地脚悬空根因之二——信号网绕圈切碎铜域**（区别于第 29 条「器件本体围住」）：自动布线把某信号网（PROG）绕成大回圈，竖线 + 横线把 U1/C1 周边 GND 铺铜切成三块孤岛，相邻地脚盖不上铜、DRC 报 No Connection。此类不要在孤岛内补短线/补孤立孔；对照样板把绕圈信号改回就近短连（去掉绕圈竖/横线），让出走廊后 `rebuildAllCopperRegions()` 重建铺铜连片，地脚即被铜直盖闭环。判定根因靠探针 dump 区域焊盘/走线/孔坐标，比对样板同区域走线拓扑。
+    - **照搬样板孔位到拓扑不同的板会压线**：样板缝合孔位是按样板走线几何布的；当前板自动布线拓扑不同，直接搬孔位会压到信号线/焊盘，DRC 恶化到走线压孔、悬空孔、悬空 SMD 焊盘。孤立过孔落不到同网铜（顶层/底层铺铜都被避让切到）会自己变成悬空孔。处置：冲突过滤只看坐标不够，必须按当前走线几何复核；照搬失败后按坐标清单删孔、保留原孔、重建铺铜回退干净。
+    - **单脚本超时拆分落盘**：一个脚本内「open 加载 + 改线 + 重建铺铜 + save」容易撞 180s `REQUEST_TIMEOUT`；超时中断发生在 save 之前时磁盘不被改动（先核 `.epcb2` mtime/Length 确认）。稳妥拆两步：第一步改线/改宽 + `save()`，第二步单独 `rebuildAllCopperRegions()` + `save()`，每步独立落盘、可单独回退。
+    - **本板实测口径**：19 器件 / 15 网络，双层 GND 铺铜连片；DRC `passed`、8 类违规全 0；82 段走线、2 个贴盘直角（与样板持平）、0 非 45° 斜线；制造资料 5/5。遗留：VIN/BAT 拓扑仍是自动布线绕路、主干未压到样板 1mm 宽；缝合地孔 9 个（样板 33）；自动布线 beta，未人工审载流/可投产。
+
 ## 6 一句话总结
 
 CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。
