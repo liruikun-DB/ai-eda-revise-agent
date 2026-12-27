@@ -1,0 +1,11 @@
+[order] REV-20261220-01 · 目标 U1 · 候选 C5205141/C6186/C725791
+[order] 请求：客户说 U1 那颗 AMS1117-3.3（C2891839）原厂缺货，让我们换一颗 SOT-223 的替代料，不许改板也不许改连线。
+
+Order   : REV-20261220-01
+Plan    : D:/LCEDA/ai-eda-revise-agent/out/REV-20261220-01-plan.json
+Apply   : D:/LCEDA/ai-eda-revise-agent/out/REV-20261220-01-apply.json
+Report  : docs/reports/REV-20261220-01.md
+Written : True
+Code    : 
+
+

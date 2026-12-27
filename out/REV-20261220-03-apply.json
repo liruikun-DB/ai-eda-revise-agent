@@ -119,6 +119,64 @@
       ]
     }
   },
+  "pcbDrc": {
+    "available": true,
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "violationCount": 1,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 1
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [
+      {
+        "ruleName": "Import Changes",
+        "errorType": "Netlist Error",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+        "obj1": "",
+        "obj1Type": "Schematic Netlist",
+        "obj2": "",
+        "obj2Type": "PCB Netlist",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "checkedAt": 1798349676749,
+    "error": null
+  },
   "error": {
     "code": "PRECHECK_INCOMPATIBLE",
     "message": "引脚映射判定为不兼容，已中止写入（如确需强制写入请加 force）"

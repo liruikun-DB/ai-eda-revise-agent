@@ -1,0 +1,12 @@
+{
+  "orderId": "REV-20261220-01",
+  "request": "客户说 U1 那颗 AMS1117-3.3（C2891839）原厂缺货，让我们换一颗 SOT-223 的替代料，不许改板也不许改连线。",
+  "target": "U1",
+  "candidates": ["C5205141", "C6186", "C725791"],
+  "apply": "C5205141",
+  "model": {
+    "vendor": "豆包（Doubao）",
+    "surface": "桌面客户端会话内推理，用于把自然语言请求翻译成上面的改版单",
+    "versionExposed": false
+  }
+}
