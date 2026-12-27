@@ -1,0 +1,125 @@
+{
+  "tag": "board555",
+  "capturedAt": "2026-12-26T17:10:30.3891161+08:00",
+  "project": "D:\\LCEDA\\ai-eda-revise-agent\\tests\\practice\\Board555\\Board555.eprj3",
+  "corners": {
+    "totalSegments": 82,
+    "rightCount": 2,
+    "rightAngles": [
+      {
+        "net": "VIN/VIN",
+        "x": 266,
+        "y": 154,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "BAT/BAT",
+        "x": 670,
+        "y": 320,
+        "layer": 1,
+        "dir": "H-V"
+      }
+    ],
+    "slopeCount": 0,
+    "slopes": []
+  },
+  "vias": {
+    "total": 9,
+    "byNet": {
+      "GND": 3,
+      "CHRG_K": 2,
+      "OUT": 2,
+      "VIN": 2
+    },
+    "vias": [
+      {
+        "net": "GND",
+        "x": 419.6889,
+        "y": 725.1581999999999
+      },
+      {
+        "net": "CHRG_K",
+        "x": -104.6897,
+        "y": 691.4982
+      },
+      {
+        "net": "CHRG_K",
+        "x": 78.9698,
+        "y": 492.8287
+      },
+      {
+        "net": "GND",
+        "x": 681.6983,
+        "y": 423.3389
+      },
+      {
+        "net": "OUT",
+        "x": 635.7684,
+        "y": 488.1788
+      },
+      {
+        "net": "OUT",
+        "x": 764.9481000000001,
+        "y": 430.98889999999994
+      },
+      {
+        "net": "VIN",
+        "x": 274.3293,
+        "y": 130.2797
+      },
+      {
+        "net": "VIN",
+        "x": 457.7288,
+        "y": 304.9992
+      },
+      {
+        "net": "GND",
+        "x": -149.3996,
+        "y": 615.6384
+      }
+    ]
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": []
+  }
+}

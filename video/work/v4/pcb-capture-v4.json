@@ -1,0 +1,730 @@
+{
+  "builtAt": "2026-12-26T15:52:48.757Z",
+  "project": {
+    "uuid": "e7ed9150cca7e7f888c85784247e1dfaa6f575c0f02da9d391279825c78e1bed",
+    "friendlyName": "V4Rebuild555"
+  },
+  "pcb": {
+    "board": "Board1",
+    "pcbUuid": "e0d3d0650af132b5"
+  },
+  "schematicPages": [
+    {
+      "itemType": "Schematic Page",
+      "uuid": "c64639deb6f08bbc",
+      "name": "P1",
+      "parentSchematicUuid": "cf1cbd4ca53b95d0",
+      "showTitleBlock": true,
+      "titleBlockData": {
+        "Symbol": {
+          "showTitle": false,
+          "showValue": false,
+          "value": "Drawing-Symbol_A4"
+        },
+        "Company": {
+          "showTitle": false,
+          "showValue": false,
+          "value": "嘉立创EDA"
+        },
+        "Drawed": {
+          "showTitle": false,
+          "showValue": true,
+          "value": ""
+        },
+        "Reviewed": {
+          "showTitle": false,
+          "showValue": true,
+          "value": ""
+        },
+        "Part Number": {
+          "showTitle": false,
+          "showValue": true,
+          "value": ""
+        },
+        "Version": {
+          "showTitle": false,
+          "showValue": false,
+          "value": "V1.0"
+        },
+        "Page Size": {
+          "showTitle": false,
+          "showValue": false,
+          "value": "A4"
+        },
+        "@Project Name": {
+          "showTitle": false,
+          "showValue": false,
+          "value": "V4Rebuild555"
+        },
+        "@Update Date": {
+          "showTitle": false,
+          "showValue": false,
+          "value": "2026-12-26"
+        },
+        "@Create Date": {
+          "showTitle": false,
+          "showValue": false,
+          "value": "2026-12-26"
+        },
+        "Device": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "Drawing-Symbol_A4"
+        },
+        "@Board Name": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "Board1"
+        },
+        "@Page Name": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "P1"
+        },
+        "@Create Time": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "23:50:01"
+        },
+        "@Page Count": {
+          "showTitle": null,
+          "showValue": null,
+          "value": 1
+        },
+        "@Page No": {
+          "showTitle": null,
+          "showValue": null,
+          "value": 1
+        },
+        "@Schematic Name": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "Schematic1"
+        },
+        "@Update Time": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "23:50:01"
+        },
+        "@Assembly Variant": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "Basic"
+        },
+        "Border": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "1"
+        },
+        "Title Block Position": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "3"
+        },
+        "Size": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "A4"
+        },
+        "Width": {
+          "showTitle": null,
+          "showValue": null,
+          "value": 1170
+        },
+        "Height": {
+          "showTitle": null,
+          "showValue": null,
+          "value": 825
+        },
+        "Region Start": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "1"
+        },
+        "X Region Count": {
+          "showTitle": null,
+          "showValue": null,
+          "value": 6
+        },
+        "Y Region Count": {
+          "showTitle": null,
+          "showValue": null,
+          "value": 4
+        },
+        "Blade Width": {
+          "showTitle": null,
+          "showValue": null,
+          "value": 10
+        },
+        "Color": {
+          "showTitle": null,
+          "showValue": null,
+          "value": ""
+        },
+        "Title Block": {
+          "showTitle": null,
+          "showValue": null,
+          "value": "1"
+        },
+        "Name": {
+          "showTitle": null,
+          "showValue": null,
+          "value": ""
+        },
+        "Description": {
+          "showTitle": null,
+          "showValue": null,
+          "value": ""
+        },
+        "ID": {}
+      }
+    }
+  ],
+  "imported": {
+    "C1": {
+      "x": 285,
+      "y": 550,
+      "rotation": 0
+    },
+    "C2": {
+      "x": 210,
+      "y": 320,
+      "rotation": 0
+    },
+    "C3": {
+      "x": 700,
+      "y": 250,
+      "rotation": 0
+    },
+    "C4": {
+      "x": 770,
+      "y": 320,
+      "rotation": 0
+    },
+    "J1": {
+      "x": 145,
+      "y": 560,
+      "rotation": 0
+    },
+    "J2": {
+      "x": 120,
+      "y": 320,
+      "rotation": 0
+    },
+    "LED1": {
+      "x": 730,
+      "y": 630,
+      "rotation": 180
+    },
+    "LED2": {
+      "x": 730,
+      "y": 538,
+      "rotation": 180
+    },
+    "LED3": {
+      "x": 1020,
+      "y": 338,
+      "rotation": 180
+    },
+    "R1": {
+      "x": 325,
+      "y": 570,
+      "rotation": 0
+    },
+    "R2": {
+      "x": 620,
+      "y": 630,
+      "rotation": 0
+    },
+    "R3": {
+      "x": 620,
+      "y": 538,
+      "rotation": 0
+    },
+    "R4": {
+      "x": 900,
+      "y": 338,
+      "rotation": 0
+    },
+    "R5": {
+      "x": 500,
+      "y": 250,
+      "rotation": 0
+    },
+    "R6": {
+      "x": 600,
+      "y": 250,
+      "rotation": 0
+    },
+    "R7": {
+      "x": 50,
+      "y": 590,
+      "rotation": 0
+    },
+    "R8": {
+      "x": 50,
+      "y": 540,
+      "rotation": 0
+    },
+    "U1": {
+      "x": 430,
+      "y": 570,
+      "rotation": 0
+    },
+    "U2": {
+      "x": 600,
+      "y": 330,
+      "rotation": 0
+    }
+  },
+  "importedDesignators": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "J1",
+    "J2",
+    "LED1",
+    "LED2",
+    "LED3",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "U1",
+    "U2"
+  ],
+  "moved": [
+    {
+      "des": "R1",
+      "target": {
+        "x": 325,
+        "y": 570,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "R4",
+      "target": {
+        "x": 900,
+        "y": 338,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "U1",
+      "target": {
+        "x": 430,
+        "y": 570,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "R5",
+      "target": {
+        "x": 500,
+        "y": 250,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "C1",
+      "target": {
+        "x": 285,
+        "y": 550,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "LED2",
+      "target": {
+        "x": 730,
+        "y": 538,
+        "rotation": 180
+      }
+    },
+    {
+      "des": "U2",
+      "target": {
+        "x": 600,
+        "y": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "R7",
+      "target": {
+        "x": 50,
+        "y": 590,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "C4",
+      "target": {
+        "x": 770,
+        "y": 320,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "J2",
+      "target": {
+        "x": 120,
+        "y": 320,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "C2",
+      "target": {
+        "x": 210,
+        "y": 320,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "C3",
+      "target": {
+        "x": 700,
+        "y": 250,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "R8",
+      "target": {
+        "x": 50,
+        "y": 540,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "LED1",
+      "target": {
+        "x": 730,
+        "y": 630,
+        "rotation": 180
+      }
+    },
+    {
+      "des": "R6",
+      "target": {
+        "x": 600,
+        "y": 250,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "LED3",
+      "target": {
+        "x": 1020,
+        "y": 338,
+        "rotation": 180
+      }
+    },
+    {
+      "des": "R3",
+      "target": {
+        "x": 620,
+        "y": 538,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "J1",
+      "target": {
+        "x": 145,
+        "y": 560,
+        "rotation": 0
+      }
+    },
+    {
+      "des": "R2",
+      "target": {
+        "x": 620,
+        "y": 630,
+        "rotation": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "placed": {
+    "C1": {
+      "x": 285,
+      "y": 550,
+      "rotation": 0
+    },
+    "C2": {
+      "x": 210,
+      "y": 320,
+      "rotation": 0
+    },
+    "C3": {
+      "x": 700,
+      "y": 250,
+      "rotation": 0
+    },
+    "C4": {
+      "x": 770,
+      "y": 320,
+      "rotation": 0
+    },
+    "J1": {
+      "x": 145,
+      "y": 560,
+      "rotation": 0
+    },
+    "J2": {
+      "x": 120,
+      "y": 320,
+      "rotation": 0
+    },
+    "LED1": {
+      "x": 730,
+      "y": 630,
+      "rotation": 180
+    },
+    "LED2": {
+      "x": 730,
+      "y": 538,
+      "rotation": 180
+    },
+    "LED3": {
+      "x": 1020,
+      "y": 338,
+      "rotation": 180
+    },
+    "R1": {
+      "x": 325,
+      "y": 570,
+      "rotation": 0
+    },
+    "R2": {
+      "x": 620,
+      "y": 630,
+      "rotation": 0
+    },
+    "R3": {
+      "x": 620,
+      "y": 538,
+      "rotation": 0
+    },
+    "R4": {
+      "x": 900,
+      "y": 338,
+      "rotation": 0
+    },
+    "R5": {
+      "x": 500,
+      "y": 250,
+      "rotation": 0
+    },
+    "R6": {
+      "x": 600,
+      "y": 250,
+      "rotation": 0
+    },
+    "R7": {
+      "x": 50,
+      "y": 590,
+      "rotation": 0
+    },
+    "R8": {
+      "x": 50,
+      "y": 540,
+      "rotation": 0
+    },
+    "U1": {
+      "x": 430,
+      "y": 570,
+      "rotation": 0
+    },
+    "U2": {
+      "x": 600,
+      "y": 330,
+      "rotation": 0
+    }
+  },
+  "ratlinesImported": {
+    "total": 39,
+    "count": 39,
+    "nets": [
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "VIN",
+      "VIN",
+      "VIN",
+      "VIN",
+      "VIN",
+      "VIN",
+      "BAT",
+      "BAT",
+      "BAT",
+      "BAT",
+      "BAT",
+      "TIMER",
+      "TIMER",
+      "CTRL",
+      "$1N53",
+      "$1N54",
+      "CHRG_K",
+      "$1N50",
+      "STDBY_K",
+      "$1N51",
+      "$1N52",
+      "PROG",
+      "OUT",
+      "DISCH",
+      "DISCH"
+    ]
+  },
+  "ratlinesPlaced": {
+    "total": 39,
+    "count": 39,
+    "nets": [
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "VIN",
+      "VIN",
+      "VIN",
+      "VIN",
+      "VIN",
+      "VIN",
+      "BAT",
+      "BAT",
+      "BAT",
+      "BAT",
+      "BAT",
+      "TIMER",
+      "TIMER",
+      "CTRL",
+      "$1N53",
+      "$1N54",
+      "CHRG_K",
+      "$1N50",
+      "STDBY_K",
+      "$1N51",
+      "$1N52",
+      "PROG",
+      "OUT",
+      "DISCH",
+      "DISCH"
+    ]
+  },
+  "routing": {
+    "started": false,
+    "jobId": null,
+    "state": null,
+    "progress": null,
+    "error": "Error: 自动布线作业启动失败（引擎拒绝或画布未就绪，详见 PCB 画布控制台）",
+    "snapshots": [],
+    "logs": [],
+    "ratlinesBefore": {
+      "total": 39,
+      "count": 39,
+      "nets": [
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "TIMER",
+        "TIMER",
+        "CTRL",
+        "$1N53",
+        "$1N54",
+        "CHRG_K",
+        "$1N50",
+        "STDBY_K",
+        "$1N51",
+        "$1N52",
+        "PROG",
+        "OUT",
+        "DISCH",
+        "DISCH"
+      ]
+    },
+    "layers": [
+      {
+        "id": 1,
+        "name": "Top Layer"
+      },
+      {
+        "id": 2,
+        "name": "Bottom Layer"
+      }
+    ]
+  },
+  "segments": [],
+  "vias": [],
+  "screenshots": {
+    "import": {
+      "saved": true,
+      "fileName": "v4-import-top.png",
+      "size": 252788,
+      "error": null
+    },
+    "placed": {
+      "saved": true,
+      "fileName": "v4-placed-top.png",
+      "size": 262955,
+      "error": null
+    },
+    "routed": {
+      "saved": true,
+      "fileName": "v4-routed-top.png",
+      "size": 262955,
+      "error": null
+    }
+  },
+  "saved": true
+}

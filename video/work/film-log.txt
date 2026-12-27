@@ -1,0 +1,59 @@
+[90mRemotion root directory:[39m [90mD:\LCEDA\ai-eda-revise-agent\video[39m
+[90mApplied configuration from D:\LCEDA\ai-eda-revise-agent\video\remotion.config.ts.[39m
+[90mChecking if[39m [90mWishlistVideo[39m [90mis the entry file[39m
+[90mSelected[39m [90mD:\LCEDA\ai-eda-revise-agent\video\src\index.ts[39m [90mas the entry point because file exists and is a common entry point and no entry point was explicitly selected[39m
+[90m[90mEntry point = D:\LCEDA\ai-eda-revise-agent\video\src\index.ts (common paths)[39m[90m[39m
+[90mEnsuring browser executable[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = null, executable = D:\LCEDA\ai-eda-revise-agent\video\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 3182.14 MiB (os.freemem())[39m
+Bundling 6%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+[90mBundling done in 3029ms[39m
+[90mCopying done in 0ms[39m
+Getting composition
+[90mBundled under[39m [90mC:\Users\20937\AppData\Local\Temp\remotion-webpack-bundle-OwOy4f[39m
+[90mCreated directory for temporary files[39m [90mC:\Users\20937\AppData\Local\Temp\remotion-v4.0.551-assetsx91wgu4jci[39m
+[90mAvailable memory: 2588.05 MiB (os.freemem())[39m
+ chrome  [1226/170730.608:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (6741)
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms[39m[90m[39m
+ chrome  [1226/170730.633:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 11ms", source: http://localhost:3000/bundle.js (6741)
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 11ms[39m[90m[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+ chrome  [1226/170730.636:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition WishlistVideo" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (6741)
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition WishlistVideo" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 3ms[39m
+[90mComposition = WishlistVideo (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = out/frame-0.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 2575.87 MiB (os.freemem())[39m
+ chrome  [1226/170730.759:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (6741)
+Rendered 0/1
+ chrome  [1226/170730.781:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 17ms", source: http://localhost:3000/bundle.js (6741)
+Rendered 0/1
+ chrome  [1226/170730.834:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "WishlistVideo"" handle was cleared after 60ms", source: http://localhost:3000/bundle.js (6741)
+Rendered 0/1
+ chrome  [1226/170730.838:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (6741)
+Rendered 0/1
+ chrome  [1226/170730.838:INFO:CONSOLE:6741] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 0" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (6741)
+Rendered 0/1
+Rendered 1/1
+[34m○                    out/frame-0.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Delete C:\Users\20937\AppData\Local\Temp\remotion-webpack-bundle-OwOy4f" done[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 105ms[39m

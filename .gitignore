@@ -18,3 +18,16 @@ out/*.rar
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 555 返工过程的本地整目录备份（仅留作本机回滚，不入库）
+out/backup-*/
+
+# 视频大体积中间产物（源码、数据、v4 成片与封面保留）
+video/public/audio/*.wav
+video/work/edge-profile/
+video/work/ref/
+video/work/qa*/
+video/work/v*/rebuild/
+video/out/wishlist-video.mp4
+video/out/wishlist-video-v2.mp4
+video/out/wishlist-video-v3.mp4

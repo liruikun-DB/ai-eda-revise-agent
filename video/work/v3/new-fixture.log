@@ -1,0 +1,17 @@
+[1/5] 建工程 V3Rebuild555
+[2/5] 挪到仓库内
+[3/5] 建板（原理图 + PCB）
+[4/5] 按规格放置器件与网络
+[5/5] 完成
+
+[32;1mProjectPath  : [0mD:\LCEDA\ai-eda-revise-agent\video\work\v3\rebuild\V3Rebuild555\V3Rebuild555.eprj3
+[32;1mManifestPath : [0mD:\LCEDA\ai-eda-revise-agent\video\work\v3\rebuild\V3Rebuild555.manifest.json
+[32;1mBoard        : [0mBoard1
+[32;1mPageUuid     : [0m2309256e4b41f022
+[32;1mParts        : [0mC1=CL21A106KAYNNNE_C15850, C2=CL21A106KAYNNNE_C15850, C3=CL21A106KAYNNNE_C15850, C4=TCC0603X7R104K500CTS
+               , J1=HC-TYPE-C-6P-012A, J2=BX-PH2.0-2PWZ, LED1=KT-0603R, LED2=KT-0603R, LED3=KT-0603R, R1=0603WAF1201T5E
+               , R2=0603WAF1001T5E, R3=0603WAF1001T5E, R4=CR0603F220RP05Z, R5=0603WAF1003T5E, R6=0603WAF1003T5E, R7=060
+               3WAF5101T5E, R8=0603WAF5101T5E, U1=TP4056_C382139, U2=NE555
+[32;1mNets         : [0mBAT, CHRG_K, CTRL, DISCH, GND, OUT, PROG, STDBY_K, TIMER, VIN
+
+

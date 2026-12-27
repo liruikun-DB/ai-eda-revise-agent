@@ -1,0 +1,22 @@
+{
+  "name": "wishlist-hardware-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "参赛演示视频：许愿式硬件开发助手（Remotion 4 + React 18 + TS）",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render WishlistVideo out/wishlist-video.mp4",
+    "still": "remotion still WishlistVideo out/frame.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.6.3"
+  }
+}

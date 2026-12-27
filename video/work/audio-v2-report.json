@@ -1,0 +1,28 @@
+{
+  "duration": 154,
+  "sampleRate": 44100,
+  "channels": 2,
+  "bitDepth": 16,
+  "bpm": 100,
+  "chords": [
+    "Em9",
+    "Cmaj7",
+    "G6",
+    "Dadd9",
+    "E"
+  ],
+  "rmsDbfs": -15.02,
+  "peak": 0.8867,
+  "peakDbTp": -1.04,
+  "shelf": "3 kHz 一阶高通派生 +4 dB（音乐轨）",
+  "sfx": [
+    "tick",
+    "pluck",
+    "chime",
+    "ding",
+    "buzz",
+    "thump",
+    "swish/whoosh"
+  ],
+  "note": "全程序合成；旁白轨留空，由用户后期自录/另配。"
+}

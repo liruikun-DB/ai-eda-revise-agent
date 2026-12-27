@@ -1,0 +1,28 @@
+{
+  "duration": 140,
+  "sampleRate": 44100,
+  "channels": 2,
+  "bitDepth": 16,
+  "bpm": 100,
+  "chords": [
+    "Em9",
+    "Cmaj7",
+    "G6",
+    "Dadd9",
+    "E"
+  ],
+  "rmsBefore": 0.11475,
+  "normalizationGain": 3.52,
+  "peakAfter": 0.891,
+  "peakDbTp": -1,
+  "bandRatio2to6k": 0.0014,
+  "qa": {
+    "method": "tools/qa-audio.js 分块 Hann 窗 DFT，降采样 11025Hz/块 512",
+    "rmsDbfs": -15.73,
+    "peakDbfs": -0.98,
+    "bandRatio2to6k": 0.0014,
+    "bandRatioPct": 0.14,
+    "note": "AAC 编码后复测；未编码 WAV 约 0.16%。中高频占比偏低，未达官方 ≥1% 参考线；母带未加 3kHz 高搁架。"
+  },
+  "note": "LUFS 以 RMS 近似；真峰已限幅到 ≤ -1 dBTP；旁白轨留空，由用户后期自录。2–6kHz 占比经分块 DFT 复核约 0.14–0.16%，偏低（pad 低通为主），未达官方 ≥1% 参考线；未加母带高搁架。"
+}

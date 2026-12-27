@@ -1,0 +1,37 @@
+{
+  "project": "e7ed9150cca7e7f888c85784247e1dfaa6f575c0f02da9d391279825c78e1bed",
+  "pages": [
+    {
+      "name": "P1",
+      "uuid": "c64639deb6f08bbc"
+    }
+  ],
+  "activeUuid": "c64639deb6f08bbc@e7ed9150cca7e7f888c85784247e1dfaa6f575c0f02da9d391279825c78e1bed",
+  "region": {
+    "minX": 20,
+    "maxY": 680,
+    "maxX": 1090,
+    "minY": 200
+  },
+  "width": 2400,
+  "savedName": "v4-schematic.png",
+  "okInfo": {
+    "schematicName": "Schematic1",
+    "pageName": "P1"
+  },
+  "attempts": [
+    {
+      "c": {
+        "schematicName": "Schematic1",
+        "pageName": "P1"
+      },
+      "resOk": true,
+      "resErr": null,
+      "valueType": "object",
+      "ctor": "File",
+      "valueKeys": [],
+      "strHead": null,
+      "saved": true
+    }
+  ]
+}

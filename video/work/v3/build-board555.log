@@ -1,0 +1,18 @@
+摆位=moved:19 布线=completed 走线=143 过孔=8 同层直角=15 非45°斜线=0；DRC=passed 违规=0
+
+[32;1mProject       : [0mV3Rebuild555
+[32;1mImported      : [0mTrue
+[32;1mMoved         : [0m19
+[32;1mSkipped       : [0m
+[32;1mRouteState    : [0mcompleted
+[32;1mLines         : [0m143
+[32;1mVias          : [0m8
+[32;1mLinesByLayer  : [0m@{1=129; 2=14}
+[32;1mRightAngles   : [0m15
+[32;1mSlopes        : [0m0
+[32;1mDrcState      : [0mpassed
+[32;1mDrcViolations : [0m0
+[32;1mBuildJson     : [0mD:\LCEDA\ai-eda-revise-agent\video\work\v3\rebuild-build.json
+[32;1mRoutedShot    : [0mD:\LCEDA\ai-eda-revise-agent\video\work\v3\rebuild\V3Rebuild555\manufacturing\555-routed-top.png
+
+

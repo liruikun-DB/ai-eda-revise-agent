@@ -1,0 +1,4 @@
+
+[1226/170017.604:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"endpoint":"JLCEDAPro62be42ab","connected":true,"bridgeVersion":"4.1.140.8cc86230","versionMatch":true,"resultChannel":null},"logs":[],"durationMs":5}
+

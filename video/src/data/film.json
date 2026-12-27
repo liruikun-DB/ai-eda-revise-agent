@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "title": "许愿式硬件开发助手",
+    "subtitle": "AI Agent × 嘉立创EDA专业版 CLI",
+    "cliCommand": "lceda-pro",
+    "cliVersion": "4.1.140.8cc86230",
+    "mode": "HALF_OFFLINE",
+    "endpoint": "JLCEDAPro62be42ab",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "language": "zh",
+    "note": "旁白轨留空，由用户后期本人录制；画面与字幕先行。"
+  },
+  "facts": {
+    "cli": { "connected": true, "versionMatch": true },
+    "cases": {
+      "matched": "3/3",
+      "items": [
+        {
+          "id": "case1-compatible",
+          "target": "U1",
+          "oldLcsc": "C2891839",
+          "newLcsc": "C5205141",
+          "precheck": "compatible",
+          "written": true,
+          "landed": true,
+          "netsIntact": true,
+          "reopenOk": true,
+          "code": "",
+          "mfgSaved": 5,
+          "drcBaseline": { "state": "failed", "violationCount": 1, "note": "夹具基线 Netlist Error（未导入变更），非改版引入" }
+        },
+        {
+          "id": "case2-review",
+          "target": "U1",
+          "newLcsc": "C6186",
+          "precheck": "review",
+          "written": false,
+          "landed": false,
+          "netsIntact": "工程未改动",
+          "code": "REPLACE_REJECTED",
+          "mfgSaved": 5
+        },
+        {
+          "id": "case3-incompatible",
+          "target": "U1",
+          "newLcsc": "C725791",
+          "precheck": "incompatible",
+          "written": false,
+          "landed": false,
+          "netsIntact": "工程未改动",
+          "code": "PRECHECK_INCOMPATIBLE",
+          "mfgSaved": 5
+        }
+      ]
+    },
+    "b3": {
+      "components": 6,
+      "nets": 4,
+      "lines": 40,
+      "vias": 1,
+      "layers": 2,
+      "drc": { "state": "passed", "violationCount": 0 },
+      "mfg": "5/5"
+    },
+    "board555": {
+      "components": 19,
+      "nets": 15,
+      "segments": 82,
+      "vias": 9,
+      "rightAngles": 2,
+      "slopes": 0,
+      "drc": { "state": "passed", "violationCount": 0 },
+      "mfg": "5/5",
+      "stitchVias": 9
+    },
+    "notes": 35,
+    "model": { "provider": "豆包桌面端", "orders": 3, "otherModels": "未实测" },
+    "roadmap": {
+      "realized": ["需求拆解", "工程读取", "引脚映射判定", "替代料检索", "增量改版", "复核与报告", "制造资料导出", "PCB 最小闭环"],
+      "next": ["自动选型", "画原理图", "自动布局"]
+    },
+    "boundary": [
+      "价格与实时库存未接",
+      "自动布线 beta，未人工审载流，不背书投产",
+      "封装变化只提示，不改 PCB 焊盘",
+      "不做耐压/电流/时序等电气背书"
+    ],
+    "mfgFiles": ["Gerber", "BOM", "PnP 坐标", "IPC-D-356A", "PDF"],
+    "deliverTree": [
+      "tests/  工程：夹具 · B3 闭环 · 555 复刻 · 案例副本",
+      "docs/reports/  三份改版复核报告",
+      "out/  方案 · 写入 · 重开 · DRC 运行证据",
+      "制造资料  Gerber · BOM · 坐标 · 356A · PDF",
+      "docs/技术笔记  CLI 踩坑 35 条"
+    ]
+  },
+  "tracks": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 120,
+      "title": "钩子·成品",
+      "caption": { "main": "改板这件事，让 Agent 在原工程上做", "sub": "嘉立创EDA专业版 CLI · 4.1.140" },
+      "api": "",
+      "asset": { "type": "images", "files": ["555-after-power.png", "b3-routed-top.png"] }
+    },
+    {
+      "id": "env-bridge",
+      "start": 120,
+      "duration": 180,
+      "title": "环境·桥",
+      "caption": { "main": "先确认 CLI 端点连上了", "sub": "doctor → connected:true" },
+      "api": "doctor",
+      "command": "lceda-pro doctor",
+      "lines": ["ok: true", "connected: true", "bridgeVersion: 4.1.140.8cc86230", "versionMatch: true"],
+      "asset": { "type": "terminal", "file": "doctor.json" }
+    },
+    {
+      "id": "doc-page",
+      "start": 300,
+      "duration": 90,
+      "title": "文档公开页实拍",
+      "caption": { "main": "CLI 命令和签名都能查文档", "sub": "prodocs.lceda.cn · 未登录公开页" },
+      "api": "",
+      "asset": { "type": "images", "file": "cli-doc-public.png", "label": "未登录 · 公开页" }
+    },
+    {
+      "id": "request",
+      "start": 390,
+      "duration": 240,
+      "title": "一句话需求",
+      "caption": { "main": "客户一句话：这颗料买不到，换一颗", "sub": "改版单：目标位号 + 候选 C 号 + 约束" },
+      "api": "plan-revision",
+      "command": "order.json → plan-revision",
+      "lines": ["target: U1  AMS1117-3.3 (C2891839)", "candidate: C5205141", "constraints: 不改板 · 不改线"],
+      "asset": { "type": "terminal", "file": "REV-20261220-01-plan.json" }
+    },
+    {
+      "id": "make-read",
+      "start": 630,
+      "duration": 420,
+      "title": "制作① 读工程·判脚位",
+      "caption": { "main": "读工程不靠猜，逐脚跟候选比", "sub": "read-design.js → plan-revision.js" },
+      "api": "sch_SourcePrimitiveComponent.get",
+      "asset": { "type": "images", "files": ["plan-u1.json", "plan-u1-c6186.json"] }
+    },
+    {
+      "id": "verify-netlist",
+      "start": 1050,
+      "duration": 360,
+      "title": "验证① 网表比对",
+      "caption": { "main": "脚位全对也可能被拒，原因写进报告", "sub": "3 案例：1 通过 · 1 被拒 · 1 预检拦下" },
+      "api": "sch_Netlist.getNetlist",
+      "asset": { "type": "report", "files": ["case1-compatible.md", "case2-review.md", "case3-incompatible.md"] }
+    },
+    {
+      "id": "apply-land",
+      "start": 1410,
+      "duration": 300,
+      "title": "写入·落盘复核",
+      "caption": { "main": "写完关掉重开，确认真的落盘", "sub": "apply-revision.js → 重开复核" },
+      "api": "SCH_SourcePrimitiveComponent.replace",
+      "command": "apply-revision → reopen",
+      "lines": ["written: true", "landed: true", "netsIntact: true", "reopenOk: true"],
+      "asset": { "type": "terminal", "file": "case1-compatible-reopen.json" }
+    },
+    {
+      "id": "make-pcb",
+      "start": 1710,
+      "duration": 540,
+      "title": "制作② PCB 闭环",
+      "caption": { "main": "PCB 侧：导入变更 → 布线 → DRC → 出板文件", "sub": "B3 6 器件 4 网络 · 555 19 器件 15 网络" },
+      "api": "PCB_Document.startAutoRouting",
+      "asset": { "type": "images", "files": ["b3-routed-top.png", "555-after-power.png"] }
+    },
+    {
+      "id": "verify-drc",
+      "start": 2250,
+      "duration": 300,
+      "title": "验证② DRC",
+      "caption": { "main": "DRC 复核清零", "sub": "checkDetailed：passed · 0 违规 · 规则跑完" },
+      "api": "PCB_Drc.checkDetailed",
+      "command": "pcb_Drc.checkDetailed",
+      "lines": ["state: passed", "violations: 0", "lines: 40 · vias: 1"],
+      "asset": { "type": "terminal", "file": "b3-demo-build.json" }
+    },
+    {
+      "id": "mfg-files",
+      "start": 2550,
+      "duration": 300,
+      "title": "成品① 制造资料",
+      "caption": { "main": "出板文件：Gerber · BOM · 坐标 · 356A · PDF", "sub": "制造资料 5/5" },
+      "api": "PCB_ManufactureData",
+      "asset": { "type": "images", "files": ["board555_bom.xlsx", "board555_pnp.xlsx", "board555_d356a.356a", "board555_gerber.zip", "board555_pdf.pdf"] }
+    },
+    {
+      "id": "board555-detail",
+      "start": 2850,
+      "duration": 300,
+      "title": "成品② 555 细节",
+      "caption": { "main": "第二块板：分步脚本复刻，铺铜连片、丝印回正", "sub": "缝合地孔 9 · 2 贴盘直角 · 0 非 45° 斜线" },
+      "api": "",
+      "asset": { "type": "images", "files": ["555-after-power.png", "555-u1c1-zoom.png"] }
+    },
+    {
+      "id": "boundary",
+      "start": 3150,
+      "duration": 300,
+      "title": "能力边界",
+      "caption": { "main": "做到的写清楚，做不到的也照实标", "sub": "自动布线 beta，未人工审载流，不背书投产" },
+      "api": "",
+      "asset": { "type": "panel", "files": ["roadmap-realized", "roadmap-next"] }
+    },
+    {
+      "id": "replay",
+      "start": 3450,
+      "duration": 300,
+      "title": "复刻演示",
+      "caption": { "main": "一条命令复跑三个案例", "sub": "run-cases.ps1 · build-b3-demo.ps1" },
+      "api": "",
+      "command": "pwsh -File scripts/run-cases.ps1",
+      "lines": ["case1 compatible · written true", "case2 review · REPLACE_REJECTED", "case3 incompatible · PRECHECK_INCOMPATIBLE", "matched: 3/3"],
+      "asset": { "type": "terminal", "file": "cases-summary.json" }
+    },
+    {
+      "id": "deliver",
+      "start": 3750,
+      "duration": 300,
+      "title": "交付",
+      "caption": { "main": "工程、报告、运行证据都在仓库可复跑", "sub": "模型接入：豆包桌面端 3 张改版单链路通过" },
+      "api": "",
+      "asset": { "type": "tree" }
+    },
+    {
+      "id": "outro",
+      "start": 4050,
+      "duration": 150,
+      "title": "片尾",
+      "caption": { "main": "许愿式硬件开发 · AI Agent 赛道", "sub": "CLI 4.1.140 半离线 · 画面均来自真实 CLI 运行" },
+      "api": "",
+      "asset": { "type": "panel" }
+    }
+  ]
+}

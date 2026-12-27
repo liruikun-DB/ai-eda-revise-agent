@@ -1,0 +1,56 @@
+{
+  "stage": "0-env-probe",
+  "probedAt": "2026-12-26T19:05:00+08:00",
+  "cli": {
+    "distribution": "lceda-pro",
+    "edition": "mainland",
+    "product": "JLCEDA Pro",
+    "installDir": "D:/Program Files/lceda-pro",
+    "executable": "D:/Program Files/lceda-pro/lceda-pro.exe",
+    "version": "4.1.140.8cc86230",
+    "endpoint": "JLCEDAPro62be42ab",
+    "connected": true,
+    "versionMatch": true,
+    "mode": "HALF_OFFLINE",
+    "versionGates": { "v4.1.70": true, "v4.1.79": true, "v4.1.115": true },
+    "openSessions": 0,
+    "userOwnedSessions": 0,
+    "headlessProvenByHistory": true
+  },
+  "runtime": {
+    "node": "v22.23.2",
+    "npm": "10.9.8",
+    "python": "3.13.16",
+    "pythonPkgs": { "PIL": "13.0.0", "numpy": "2.5.5" },
+    "ffmpeg": "bundled n7.1 (@remotion/compositor-win32-x64-msvc)",
+    "gitBash": false,
+    "edge": true,
+    "playwrightCore": false
+  },
+  "hardware": {
+    "gpu": ["Intel(R) Arc(TM) Graphics", "Todesk Virtual Display Adapter"],
+    "ramTotalGB": 15.5,
+    "ramFreeGB": 2.9,
+    "disk": { "C:": { "totalGB": 198.9, "freeGB": 36.7 }, "D:": { "totalGB": 731.7, "freeGB": 486.1 } },
+    "renderNote": "内存空闲紧张，Remotion 必须 --concurrency=1；核显光追采样能力有限，3D 镜头优先复用既有 3D 转盘录屏"
+  },
+  "videoProject": {
+    "dir": "D:/LCEDA/ai-eda-revise-agent/video",
+    "remotion": "4.0.551",
+    "react": "18.3.1",
+    "typescript": "5.6.3",
+    "fonts": ["NotoSansSC-VF.ttf", "cascadia-code-400 (latin/extra/symbols2 woff2)"],
+    "assets": { "video": 1, "images": 24 },
+    "existingRender": "out/wishlist-video-v2.mp4 (154.0s, 1920x1080, 30fps, 49.5MB)"
+  },
+  "openQuestions": [
+    "主角作品：555 呼吸灯板（19 器件/15 网）为主，B3 LDO（6 器件/4 网）作对照闭环证据？",
+    "叙事主线：既有『缺货换料改版』闭环，还是要表现从零画板？（选型/画原理图/自动布局尚未实现，不能演成当场完成）",
+    "片长：沿用官方约 140s，还是保留现有 154s？",
+    "语言：仅中文版，还是需要 prompt 要求的中英双版？",
+    "片尾行动：无下单链接（不提交订单），片尾改为仓库树 + run-cases.ps1 复跑命令 + 3/3 案例一致？",
+    "安装段：客户端已装好，是否跳过安装/示意安装卡片？",
+    "字体：沿用 Noto Sans SC + Cascadia Code，还是补 Barlow/Source Sans 3/Noto Symbols 2？",
+    "既有 v2 成片保留作 A/B 对照，还是新流程成片覆盖？"
+  ]
+}
