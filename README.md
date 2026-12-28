@@ -70,8 +70,8 @@ pwsh -File scripts/run-cases.ps1
 pwsh -File scripts/run-order.ps1 -Order tests/orders/order1-shortage.json -Project <工程.eprj3>
 ```
 
-- 已实测：豆包（Doubao）桌面客户端会话内推理产出 3 张改版单，链路全部跑通，见 `tests/orders/`、`docs/模型接入记录.md` 与可复现运行记录 `docs/model-runs/doubao/`（提示词 → 模型原始输出 → 改版单 → 终端日志 → plan/apply 回包 → 报告 + SHA256 清单）；
-- 模型版本边界：豆包客户端未展示模型版本字段，记录中如实写 `versionExposed: false`，不推测、不拿客户端内核版本冒充模型版本；
+- 已实测：豆包桌面客户端会话内推理（本地电脑 Agent 模式，模型「豆包 2.1 Lite / 2.1 Lite」）产出 3 张改版单，链路全部跑通，见 `tests/orders/`、`docs/模型接入记录.md` 与可复现运行记录 `docs/model-runs/doubao/`（提示词 → 模型原始输出 → 改版单 → 终端日志 → plan/apply 回包 → 报告 + 模型选择界面截图 + SHA256 清单）；
+- 模型版本边界：客户端选择界面可见「豆包 2.1 Lite」，截图留档在证据目录；客户端程序内核版本不是模型版本，未混用；
 - 换厂商：只要能输出符合 `tests/orders/*.json` 结构的 JSON，任何模型都能接，无需改工具代码；新增厂商须使用同一作品版本与同一组 3 个案例实测，同一家只计一次；
 - 端到端生成阶段会把「改版单」扩展为「设计单」（功能指标 → 器件清单 → 连接关系），确定性校验仍由代码完成。
 

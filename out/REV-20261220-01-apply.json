@@ -58,7 +58,7 @@
         }
       }
     ],
-    "checkedAt": 1798349588004,
+    "checkedAt": 1798439556535,
     "error": null
   },
   "plan": {
@@ -215,7 +215,7 @@
             },
             "symbolUuid": {
               "before": "a1ad5024036eb077",
-              "after": "92319187856a3dca"
+              "after": "829a4ee4005dd437"
             }
           },
           "pinChanges": [

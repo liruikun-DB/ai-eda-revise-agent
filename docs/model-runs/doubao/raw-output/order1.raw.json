@@ -6,7 +6,10 @@
   "apply": "C5205141",
   "model": {
     "vendor": "豆包（Doubao）",
-    "surface": "桌面客户端会话内推理，用于把自然语言请求翻译成上面的改版单",
-    "versionExposed": false
+    "model": "豆包 2.1 Lite",
+    "version": "2.1 Lite",
+    "surface": "桌面客户端会话内推理（本地电脑 Agent 模式），用于把自然语言请求翻译成上面的改版单",
+    "versionExposed": true,
+    "versionSource": "screenshots/model-selector-21-lite.png"
   }
 }
