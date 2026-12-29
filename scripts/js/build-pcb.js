@@ -51,6 +51,10 @@ const extraInPcb = pcbDesignators.filter(d => !schDesignators.includes(d));
 if (missingInPcb.length) {
   throw new Error('导入后 PCB 缺器件：' + missingInPcb.join(', '));
 }
+const netlistCheck = await compareSchematicPcbNetlist(board);
+if (!netlistCheck.available) {
+  throw new Error('原理图 ↔ PCB 网表比对失败：' + ((netlistCheck.error && netlistCheck.error.message) || '未知错误'));
+}
 
 // 5. 回 PCB 激活，确保板框层（BOARD_OUTLINE=11）有闭合轮廓；极速引擎读不到板框会直接拒布
 await activateDoc(board.pcb.uuid, 20000);
@@ -148,7 +152,7 @@ return {
   project: { uuid: proj.uuid, friendlyName: proj.friendlyName },
   pcb: { board: board.name, pcbUuid: board.pcb.uuid },
   importChanges: { ok: importOk, designators: pcbDesignators },
-  schematic: { designators: schDesignators, missingInPcb, extraInPcb },
+  schematic: { designators: schDesignators, missingInPcb, extraInPcb, netlistCheck },
   outline,
   layers: signalLayers.map(l => ({ id: l.id, name: l.name, type: l.type, status: l.layerStatus })),
   routing,

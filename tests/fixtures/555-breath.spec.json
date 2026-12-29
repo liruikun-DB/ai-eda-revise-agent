@@ -2,6 +2,13 @@
   "_说明": "锂电池供电 555 呼吸灯 + Type-C 充电。TP4056 充电管理（天源 TPOWER C382139）+ NE555 多谐振荡。Type-C 6P 卧贴 C19274013（VBUS/GND/CC），CC1/CC2 经 R7/R8 5.1k 下拉，4 个 EP 外壳焊盘接 GND。坐标单位 10mil，y 向上为正；以画布实测为准。",
   "pageName": "P1",
   "stubLength": 10,
+  "sheet": {
+    "size": "A4",
+    "company": "嘉立创EDA",
+    "version": "V1.0"
+  },
+  "groundNets": ["GND"],
+  "powerNets": ["VIN", "BAT"],
   "designNotes": {
     "chargeCurrent": "R1=1.2kΩ，TP4056 官方公式 IBAT=(V_PROG/R_PROG)×1200（恒流阶段 V_PROG=1V）→ 典型 1.0A；规格书电特性 RPROG=1.2k 电流模式 950/1000/1050mA（最小/典型/最大）。涓流预充约 120~140mA，C/10 终止约 100mA。",
     "tempPin": "U1.1 TEMP 直接接 GND：规格书规定 TEMP 接 GND 即关闭电池温度检测，其余充电功能正常；本板不带 NTC。",

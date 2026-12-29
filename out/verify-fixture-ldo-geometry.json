@@ -1,0 +1,45 @@
+{
+  "available": true,
+  "checkedAt": "2026-12-29T14:26:42.831Z",
+  "project": {
+    "uuid": "ec889e3ba78db0223e9f4ea753f823339f8463d1144bc6649a3632dead0d9d7d",
+    "friendlyName": "ReviseFixture_LDO"
+  },
+  "thresholds": {
+    "centerDistanceMil": 20,
+    "viaPadMil": 15,
+    "viaViaMil": 15,
+    "outlineMarginMil": 80,
+    "cornerTolerance": 1.5
+  },
+  "counts": {
+    "components": 0,
+    "pads": 0,
+    "lines": 0,
+    "vias": 0,
+    "pours": 0,
+    "rightAngles": 0,
+    "slopes": 0
+  },
+  "layers": {
+    "linesByLayer": {},
+    "widthsByNet": {}
+  },
+  "parts": [],
+  "vias": [],
+  "pours": [],
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "issues": [],
+  "manualReview": [
+    {
+      "code": "OUTLINE_BOUNDS_REVIEW",
+      "message": "板框闭合、器件 fullBBox 是否越框与余量 ≥25–30mil，需结合封装几何和客户端目视复核",
+      "outlineCount": 0
+    }
+  ],
+  "pass": true
+}

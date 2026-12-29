@@ -1,0 +1,237 @@
+{
+  "available": true,
+  "checkedAt": "2026-12-29T14:27:19.935Z",
+  "project": {
+    "uuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+    "friendlyName": "ReviseFixture_LDO"
+  },
+  "thresholds": {
+    "centerDistanceMil": 20,
+    "viaPadMil": 15,
+    "viaViaMil": 15,
+    "outlineMarginMil": 80,
+    "cornerTolerance": 1.5
+  },
+  "counts": {
+    "components": 6,
+    "pads": 14,
+    "lines": 40,
+    "vias": 1,
+    "pours": 0,
+    "rightAngles": 1,
+    "slopes": 0
+  },
+  "layers": {
+    "linesByLayer": {
+      "1": 37,
+      "2": 3
+    },
+    "widthsByNet": {
+      "GND": {
+        "10": 22
+      },
+      "LED_A": {
+        "10": 4
+      },
+      "VIN": {
+        "10": 8
+      },
+      "VOUT": {
+        "10": 6
+      }
+    }
+  },
+  "parts": [
+    {
+      "des": "C1",
+      "x": 534.6,
+      "y": -511.2,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+        "uuid": "8047bd0f58ebe173",
+        "name": "C0805"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 495.2,
+        "minY": -511.2,
+        "maxX": 574,
+        "maxY": -511.2
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 454.3,
+        "y": -467.6
+      }
+    },
+    {
+      "des": "C2",
+      "x": 1096.5,
+      "y": -511.2,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+        "uuid": "8047bd0f58ebe173",
+        "name": "C0805"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 1057.1,
+        "minY": -511.2,
+        "maxX": 1135.8,
+        "maxY": -511.2
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 1016.2,
+        "y": -467.6
+      }
+    },
+    {
+      "des": "D1",
+      "x": 1403.1,
+      "y": -423.9,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+        "uuid": "de6eaa1b381cda28",
+        "name": "LED-SMD_L1.6-W0.8-R-RD"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 1373.6,
+        "minY": -423.9,
+        "maxX": 1432.7,
+        "maxY": -423.9
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 1331.2,
+        "y": -386.3
+      }
+    },
+    {
+      "des": "J1",
+      "x": 228.6,
+      "y": -423.9,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+        "uuid": "827fd419c438da50",
+        "name": "CONN-TH_2P-P5.00_WJ500V-5.08-2P"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 128.6,
+        "minY": -423.9,
+        "maxX": 328.6,
+        "maxY": -423.9
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 0,
+        "y": -191.9
+      }
+    },
+    {
+      "des": "R1",
+      "x": 1254,
+      "y": -423.9,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+        "uuid": "a1e776f6559ba712",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 1224.3,
+        "minY": -423.9,
+        "maxX": 1283.7,
+        "maxY": -423.9
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 1196.5,
+        "y": -389.9
+      }
+    },
+    {
+      "des": "U1",
+      "x": 797.6,
+      "y": -423.9,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+        "uuid": "43bf6df31456f686",
+        "name": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR"
+      },
+      "padCount": 4,
+      "bbox": {
+        "minX": 680.7,
+        "minY": -514.5,
+        "maxX": 914.5,
+        "maxY": -333.4
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 634.6,
+        "y": -284.9
+      }
+    }
+  ],
+  "vias": [
+    {
+      "net": "GND",
+      "x": 535,
+      "y": -469.2,
+      "hole": 12,
+      "diameter": 24
+    }
+  ],
+  "pours": [],
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "issues": [
+    {
+      "code": "RIGHT_ANGLE_CORNER",
+      "severity": "warn",
+      "message": "发现 1 个同层 90° 拐角，需逐条确认非换层合法拐角",
+      "detail": {
+        "rightAngles": [
+          {
+            "net": "VIN/VIN",
+            "x": 496,
+            "y": -476,
+            "layer": 1,
+            "dir": "V-H"
+          }
+        ]
+      }
+    }
+  ],
+  "manualReview": [
+    {
+      "code": "OUTLINE_BOUNDS_REVIEW",
+      "message": "板框闭合、器件 fullBBox 是否越框与余量 ≥25–30mil，需结合封装几何和客户端目视复核",
+      "outlineCount": 1
+    }
+  ],
+  "pass": true
+}

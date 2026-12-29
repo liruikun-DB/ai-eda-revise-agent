@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-29T13:27:05.703Z",
+  "project": {
+    "uuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+    "friendlyName": "Board555"
+  },
+  "netlistCheck": {
+    "available": true,
+    "pass": true,
+    "schCompCount": 19,
+    "pcbCompCount": 19,
+    "schPadCount": 59,
+    "pcbPadCount": 59,
+    "missingInPcb": [],
+    "extraInPcb": [],
+    "diffs": [],
+    "tmpNetCount": 5,
+    "tmpMismatch": [],
+    "error": null
+  }
+}

@@ -18,8 +18,16 @@ if (existingParts.length && !CLI_ARGS.allowAppend) {
 
 const STUB = spec.stubLength || 100;
 const manifest = { projectUuid: proj.uuid, pageUuid: page.uuid, pageName: page.name, pagesInfo: pages, parts: [], nets: [], log: [] };
+const groundNets = new Set(spec.groundNets || []);
+const powerNets = new Set(spec.powerNets || []);
+const blockByRef = new Map();
+for (const b of (spec.blocks || [])) {
+  for (const ref of (b.refs || [])) blockByRef.set(ref, b.title);
+}
 const log = manifest.log; let seq = 0; const t0 = Date.now();
 const mark = (op, data) => { log.push(Object.assign({ seq: seq++, ms: Date.now() - t0, op: op }, data || {})); };
+manifest.sheet = await ensureSchematicSheet(spec.sheet || { size: 'A4', company: '嘉立创EDA', version: 'V1.0' });
+mark('sheet', { patched: manifest.sheet.patched, ok: manifest.sheet.ok });
 const pinIndex = {};   // "REF.PIN" -> {x, y, rotation}
 
 for (const p of spec.parts) {
@@ -65,24 +73,67 @@ function dirOf(rot) {
   return [1, 0];
 }
 
+function flagRotation(kind, pinRot) {
+  const r = ((pinRot % 360) + 360) % 360;
+  if (kind === 'Ground') return r === 0 ? 0 : r === 90 ? 90 : r === 180 ? 180 : 270;
+  return r === 0 ? 0 : r === 90 ? 90 : r === 180 ? 180 : 270;
+}
+
+function netRefs(n) {
+  return (n.pins || []).map(e => typeof e === 'string' ? e : e.ref);
+}
+
+function isInternalBlockNet(n) {
+  const refs = netRefs(n);
+  if (!refs.length) return false;
+  const titles = refs.map(r => blockByRef.get(r)).filter(Boolean);
+  return titles.length === refs.length && titles.every(t => t === titles[0]);
+}
+
 async function buildNet(n, manifestList) {
-  const rec = { net: n.net, pins: [] };
-  for (const entry of n.pins) {
-    // 引脚项支持 "U1.3" 或 { "ref": "U1.3", "stub": 220 }（错开标签位置，避免文字重叠）
-    const ref = typeof entry === 'string' ? entry : entry.ref;
-    const stub = (typeof entry === 'string' ? null : entry.stub) || n.stubLength || STUB;
+  const refs = netRefs(n);
+  const pinEntries = refs.map(ref => {
     const pin = pinIndex[ref];
-    if (!pin) { throw new Error('规格引用了不存在的引脚：' + ref + '（网络 ' + n.net + '）'); }
+    if (!pin) throw new Error('规格引用了不存在的引脚：' + ref + '（网络 ' + n.net + '）');
+    return { ref, pin };
+  });
+  const internal = isInternalBlockNet(n);
+  const kind = groundNets.has(n.net) ? 'Ground' : powerNets.has(n.net) ? 'Power' : null;
+  const rec = { net: n.net, internal: internal, kind: kind || 'NetLabel', pins: [] };
+
+  if (internal) {
+    for (let i = 0; i < pinEntries.length - 1; i++) {
+      const a = pinEntries[i].pin;
+      const b = pinEntries[i + 1].pin;
+      const nearY = Math.abs(a.y - b.y) < 1;
+      const line = nearY
+        ? [a.x, a.y, b.x, b.y]
+        : [[a.x, a.y, b.x, a.y], [b.x, a.y, b.x, b.y]];
+      await eda.sch_PrimitiveWire.create(line);
+      mark('wire', { net: n.net, ref: pinEntries.slice(i, i + 2).map(e => e.ref).join('+'), line: line });
+    }
+    for (const e of pinEntries) rec.pins.push({ ref: e.ref, pinX: e.pin.x, pinY: e.pin.y });
+    manifestList.push(rec);
+    return;
+  }
+
+  for (const e of pinEntries) {
+    const { pin } = e;
+    const idx = refs.indexOf(e.ref);
+    const stub = (typeof n.pins[idx] === 'object' ? n.pins[idx].stub : null) || n.stubLength || STUB;
     const [dx, dy] = dirOf(pin.rotation);
     const ex = pin.x + dx * stub;
     const ey = pin.y + dy * stub;
-    // 导线不再带 net（避免与 NetLabel 各挂一份组级网络名，导致短桩上重复出现两个网名）；
-    // 网络名由末端唯一的 NetLabel 赋予该 WIRE 组。
     await eda.sch_PrimitiveWire.create([pin.x, pin.y, ex, ey]);
-    mark('wire', { net: n.net, ref: ref, line: [pin.x, pin.y, ex, ey] });
-    await eda.sch_PrimitiveAttribute.createNetLabel(ex, ey, n.net);
-    mark('netlabel', { net: n.net, x: ex, y: ey });
-    rec.pins.push({ ref: ref, pinX: pin.x, pinY: pin.y, stubEndX: ex, stubEndY: ey, stub: stub });
+    mark('wire', { net: n.net, ref: e.ref, line: [pin.x, pin.y, ex, ey] });
+    if (kind) {
+      await eda.sch_PrimitiveComponent.createNetFlag(kind, n.net, ex, ey, flagRotation(kind, pin.rotation), false);
+      mark('netflag', { net: n.net, kind: kind, x: ex, y: ey });
+    } else {
+      await eda.sch_PrimitiveAttribute.createNetLabel(ex, ey, n.net);
+      mark('netlabel', { net: n.net, x: ex, y: ey });
+    }
+    rec.pins.push({ ref: e.ref, pinX: pin.x, pinY: pin.y, stubEndX: ex, stubEndY: ey, stub: stub });
   }
   manifestList.push(rec);
 }
@@ -123,6 +174,9 @@ if (spec.temporaryNets) {
     await buildTempNet(n, manifest.temporaryNets);
   }
 }
+
+manifest.groups = await ensureSchematicGroups(spec.blocks || []);
+mark('groups', { createdRects: manifest.groups.createdRects.length, createdTitles: manifest.groups.createdTitles.length });
 
 mark('save', { before: true });
 await eda.sch_Document.save();

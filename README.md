@@ -28,7 +28,7 @@
 | 引脚映射判定 | 旧脚位 → 新脚位 → 依据，疑点显式标注 | ✅ `plan-revision.js` → `compatible / review / incompatible` 三态 |
 | 替代料检索 | 带商城编号、封装、归档（Basic/Extended）、电气参数 | ✅ 同一步产出候选对比表（**无实时价格与库存**） |
 | 增量改版 | 在原工程只替换目标图元，其余不动 | ✅ `apply-revision.js`（`SCH_SourcePrimitiveComponent.replace`） |
-| 复核与报告 | 改前/改后快照比对 + 重开工程复核 + PCB DRC 结构化采集 + 中文报告 | ✅ `diffDesign` + `runPcbDrc` + `make-report.ps1` |
+| 复核与报告 | 改前/改后快照比对 + 重开工程复核 + SCH↔PCB 逐脚网表比对 + PCB 几何审计 + PCB DRC 结构化采集 + 中文报告 | ✅ `diffDesign` + `check-netlist.ps1` + `check-pcb-geometry.ps1` + `runPcbDrc` + `make-report.ps1` |
 | 制造资料导出 | 既有工程导出 Gerber/BOM/坐标/IPC-D-356A/PDF，DFM 可用性探测 | ✅ `export-manufacturing.ps1`（DFM 与一键打包仅私有化部署版本有效，本机如实标注不可用） |
 | PCB 最小闭环 | 原理图变更导入 PCB → 补板框 → 自动布线 → DRC → 导出 | ✅ `build-b3-demo.ps1` / `build-pcb.js`：极速引擎布线 completed（40 线 / 1 过孔）、DRC passed 0 违规、制造资料 5/5；自动布局未启用，元件为导入默认位置。**第二块 555 呼吸灯板**（`tests/practice/Board555/`，19 器件/15 网）：双层 GND 铺铜连片、丝印回正、电源分档加宽，DRC passed 0 违规、制造资料 5/5；分步脚本复刻，未沉淀一键 ps1，VIN/BAT 拓扑与主干宽度仍逊于样板 |
 | 端到端画板 | 构想 → 新建工程 → 原理图 → PCB 布局布线 | ⏳ 上游自动生成（选型/画图/自动布局）未做；PCB 侧导入/布线/复核/导出已打通 |
@@ -87,7 +87,7 @@ docs/模型接入记录.md           模型侧实测记录与接入方式
 docs/model-runs/doubao/       豆包可复现运行记录（提示词/原始输出/日志/回包/报告/截图/SHA256）
 docs/model-runs/deepseek/     DeepSeek V4.1 Flash 可复现运行记录（同上结构）
 docs/DeepSeek555-画板实录.md   DeepSeek V4.1 Flash 会话从 spec 复刻 555 板的实录、截图与缺口
-docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（36 条）
+docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（37 条）
 docs/视频交付说明-v4.md        v4 宣发片改了什么、真实数据证据、口径、复现命令
 docs/reports/                3 个案例 + 3 张改版单的改版报告
 skills/lceda-polish/         可迁移参赛 Skill（工程返工优化 + 每块板出宣发视频流程）
@@ -101,6 +101,8 @@ scripts/
   run-order.ps1              改版单 → 方案 → 执行 → 报告（一条命令）
   run-cases.ps1              一键复跑 3 个案例并核对预期（含 DRC/DFM 探测/制造资料导出）
   export-manufacturing.ps1   导出 Gerber/BOM/坐标/356A/PDF + DFM 可用性探测
+  check-netlist.ps1          SCH↔PCB 逐脚网表比对：器件/焊盘/网络/临时网络连通性
+  check-pcb-geometry.ps1     PCB 几何审计：拐角/层向/线宽/过孔净空/丝印朝向/铺铜汇总
   new-fixture.ps1            从 spec 生成测试工程（夹具）
   build-b3-demo.ps1          PCB 最小闭环：导入变更 → 补板框 → 自动布线 → DRC → 导出
   js/                        实际注入编辑器的脚本（_prelude / _lib-design / 业务）

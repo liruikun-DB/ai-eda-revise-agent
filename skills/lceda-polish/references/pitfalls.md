@@ -62,6 +62,7 @@
 - **极速引擎 cluster 缺陷**：ULTRA_FAST（optimization:2）在局部重排（DISCH 类网络）阶段报 `minComps undefined` 崩溃，0 走线提交、画布未污染；与板况/网表/规则无关。退回普通引擎 COMPLETION（optimization:1），不传 engineConfig，走工程默认规则。
 - **飞线读取**：`getRatlines()` 返回 `{items:[...]}`，每条 `net / startId / endId / start / end`；条数读 `items.length`，不要把返回对象当数组。
 - **二次布线救不回拥挤布局**：普通引擎 `existingPrimitiveMode:'keep'` 只保留既有铜；剩余飞线多为布局拥挤/朝向反置，反复纯布线无效，先回布局拉开间距或翻转器件。
+- **复用几何审计口径**：`check-pcb-geometry.ps1` → `pcb-geometry-audit.js` 只回读稳定图元：器件焊盘外接框、走线端点/层向/线宽、过孔坐标/网络、铺铜边框、Designator 属性 `rotation/reverse/mirror`。同层 H+V 才判 90°，跨层换层拐角不计；`bodyBBox/fullBBox`、文字字形压盖、铺铜孤岛连通性无稳定 getter，列入 `manualReview`，不用焊盘外接框或 DRC 单一结果替代人工投产复核。
 
 ## PCB 布局舒展性几何校验（2026-12-23 实测）
 
@@ -162,7 +163,8 @@
 - **JLCEDA JSON 结构（V4.1.128 实测）**：`components` 是**对象**（内部 uid → 器件），**不是数组**；器件 `{ props, altLibs, pinInfoMap }`。位号在 `props.Designator`；引脚在 `pinInfoMap`（键=引脚号），每项 `{ number, name, net, pinClass, props }`。早期按数组遍历会报 "object is not iterable"。
 - **PCB 侧取焊盘**：`pcb_PrimitiveComponent.getAll()` → 逐件 `getAllPinsByPrimitiveId(compId)`，pad 字段 `padNumber / net`。
 - **逐脚比对口径**：① 器件级：sch 有 pcb 无 = 缺件，反之多余；② 焊盘级：同名 pad 网络不一致 = 告警；③ 临时网络 `$1Nxxx` 两侧编号可能不同，**跳过字面编号比对**，改按「`位号.引脚号` 排序后 join 成集合」比对连通关系，集合相等即连通正确。
-- **本次基线（555 呼吸灯板）**：19 器件 = 19 器件，59 引脚 = 59 引脚，0 缺件/0 多件/0 网络不一致，5 个临时网络连通性全对。比对脚本 `scripts/js/compare-netlist.js`。
+- **固化链路**：复用函数 `_lib-design.js → compareSchematicPcbNetlist(board)`；定稿复核命令 `pwsh -File scripts/check-netlist.ps1 -Project <工程.eprj3> -Out out/<板名>-netlist-check.json`，结果含 `available/pass/schCompCount/pcbCompCount/schPadCount/pcbPadCount/missingInPcb/extraInPcb/diffs/tmpNetCount/tmpMismatch`。PCB 最小闭环与手动摆位链路在导入变更后自动调用同一函数，结果写入 `schematic.netlistCheck`。
+- **本次基线（555 呼吸灯板）**：19 器件 = 19 器件，59 引脚 = 59 引脚，0 缺件/0 多件/0 网络不一致，5 个临时网络连通性全对。证据 `out/board555-netlist-check.json`；比对脚本 `scripts/js/compare-netlist.js`。
 - PowerShell 解析含空字符串网络名（`""`）的 JSON 会报错，必须用 `ConvertFrom-Json -AsHashtable`。
 
 ## 库器件
@@ -186,8 +188,16 @@
 - **浮动网络标签**：`sch_PrimitiveAttribute.getAll()` 里 `ParentPrimitiveId` 不属于任何器件、`Key==='Name'` 的才是独立标签；跳过 `x==null` 或 bbox 缺 minX 的空属性，否则多出一条 anchor=null 越框误报。
 - **文本锚点方向**：LEFT_TOP 锚点对应文字**顶边**（=bbox maxY），文字向 −y 方向延伸一个 fontSize 字高。标题放框外上方时，锚 y = 框顶 + 间距 + 字高；锚在框顶下侧会让文字伸进框内压器件。
 - **框体外扩口径**：包围盒要取器件本体 **∪ 标签文字完整 bbox**，不能只取标签锚点；右侧短桩标签文字朝右生长，只按锚点外扩会贴边/越框。建议余量左右 16、底 12。
+- **模块矩形 Y 坐标方向**：y 向上为正，`spec.box.y` 存框的下沿、`h` 向上增长；`sch_PrimitiveRectangle.create(x, topY, w, h, ...)` 的第二参是 TopLeftY，必须传 `box.y + box.h`。直接传 `box.y` 会把整框向下平移一个高度，审计表现为器件/标签全部 `compOutsideBox / labelOutsideBox`。
 - 相交判定用轴对齐包围盒：`!(a.maxX<=b.minX || b.maxX<=a.minX || a.maxY<=b.minY || b.maxY<=a.minY)`。贴边/越框阈值 margin 取 6 单位。
-- 通用脚本：`scripts/sch-layout-audit.js`，返回 `counts` 与 `issues`（titleOverlapComp / labelOverlapComp / labelNearComp / labelOverlapWire / labelOverlapFlag / labelOverlapLabel / labelBorderTight / labelOutsideBox / compOutsideBox / titleInOtherBox / boxOverlapBox / titleOverlapTitle）。
+- 通用脚本：`scripts/sch-layout-audit.js`，返回 `counts`、`page`、`erc`、`manualReview` 与 `issues`（missingSheetFrame / missingModuleBox / missingModuleTitle / titleBarMissing / duplicateDesignator / missingDesignator / blockRefMismatch / titleOverlapComp / labelOverlapComp / labelNearComp / labelOverlapWire / labelOverlapFlag / labelOverlapLabel / labelBorderTight / labelOutsideBox / compOutsideBox / titleInOtherBox / boxOverlapBox / titleOverlapTitle / ownLabelOverlapComp / ownLabelBorderTight / ownLabelOutsideBox）。
+- **图框存在性门禁**：先数 `ComponentType==='sheet'` 图框并回读 `getSchematicPageInfo`；`showTitleBlock===false` 或 `titleBlockData` 为空，即使没有几何相交问题也要报 `missingSheetFrame`。
+- **模块框存在性门禁**：有 `spec.blocks` 时按标题清单核对模块框与标题；无 spec 但器件≥4 且矩形为 0，报 `missingModuleBox`。审计不能只检查已有框体的相交/贴边，空框工程必须被拦下。
+- **标题栏/位号/归属门禁**：`titleBarMissing` 检查 Company/Version/Size/Width/Height/Border 回读值；`duplicateDesignator` 查重复位号，`missingDesignator` 查普通器件缺位号；`blockRefMismatch` 按 spec.blocks.refs 核对期望位号是否落在对应框内，以及普通器件是否有模块归属。
+- **自动审计边界**：脚本只能做几何、存在性、位号归属、电源/地符号缺失和同框直连提示；datasheet 参数范围、封装极性、BOM 替代料、版本变更记录无法由几何图元推断，必须进入 `manualReview` 人工复核，不能脚本空结果就判定可投产。
+- **电源/地符号门禁口径**：`netflag` 实例按网络名/标签值归入符号集合；`GND/AGND/DGND/PGND/Earth` 缺 Ground 符号、`VCC/VDD/VIN/VBAT/BAT/VBUS/VPP` 缺 Power 符号时报 `missingPowerGroundSymbol`。门禁只报网络一次，不逐个重复标签刷屏。
+- **同框直连门禁口径**：spec 网络全部引脚归属同一 `blocks.title` 时，判定为同框内部网络；按网络名汇总所有导线端点，只要该网络导线端点贴近两个不同器件引脚即视为直连（T 型网络会拆成多条线段，不能要求单条线段碰到两个引脚）。若只剩短桩 + NetLabel，报 `internalBlockNetLabel`。跨框信号允许标签；门禁不能把跨框网络误判为必须直连。
+- 新建工程补图框：`modifySchematicPageTitleBlock(true, { Size: {showTitle:true,showValue:true,value:'A4'}, Company: {...}, Version: {...} })`；`Size` 是写入专用 key，不回读在 `titleBlockData` 中，非法尺寸会抛 TypeError。
 
 ### 标签检测盲区（2026-12-22 复盘补强）
 
@@ -197,15 +207,24 @@
 - **导线参与检测**：`sch_PrimitiveWire.getAll()`，`getState_Line()` 为扁平 `[x1,y1,x2,y2]`；线段与标签 bbox 相交用轴对齐框判定（导线只水平/竖直）。
 - 脚本全绿仍不等于目视通过；贴线、贴器件这类浅间隙要逐区放大截图复核，不能只信相交审计。
 
+## 原理图成熟工程复核边界
+
+- **ERC/DRC 只汇总规则结果**：`sch_Drc.check(true, false, true)` 不可用或报错时，审计结果必须保留 `erc.error`；不能把接口失败写成“ERC 通过”。NC 悬空脚若属设计预期，要在交付说明逐条列出，不静默吞掉。
+- **符号-封装一致性需人工对照**：几何审计能看到位号、引脚坐标和标签，但不能证明原理图引脚号与 PCB 封装焊盘一一对应；仍需走网表逐脚比对，并人工核对第一脚、极性方向。
+- **参数与 BOM 不在几何门禁内**：充电电流、振荡周期、LED 限流、电容耐压、上下拉/分压阻值要按 datasheet 或公式复核；BOM 的型号、参数、封装、编号、替代料由原理图库属性和人工复核共同确认。
+- **版本与变更记录独立核对**：原理图标题栏、PCB、BOM 版本号必须一致；改版记录要写清器件/网络/参数变更原因，旧版交付物不覆盖。
+- **就近原则是布局规范，不是自动判决**：审计可标出器件所属模块和明显越框；某颗去耦/滤波/设定阻容是否“够近”，需结合对应引脚网络和截图复核，不能只看中心距离。
+
 ## 电源/地 NetFlag 符号
 
-- 接口：`sch_PrimitiveComponent.createNetFlag(identification, net, x, y, rotation, mirror)`；`x/y` 是**引脚落点坐标**（非符号中心），符号本体在引脚外侧。`identification` 用 `'Power'` / `'Ground'`。
+- 接口：画布层 `sch_PrimitiveComponent.createNetFlag(identification, net, x, y, rotation, mirror)`；源数据层 `sch_SourcePrimitiveComponent.addNetFlag({ branchUuid:'', projectId, schematicName, pageName, type, net, x, y, rotation, mirror })`。`x/y` 是**引脚落点坐标**（非符号中心），符号本体在引脚外侧。`identification/type` 用 `'Power'` / `'Ground'`；无分支工程源数据身份必须显式带 `branchUuid: ''`。
 - **NetFlag 不能走 `modify`**（报错「仅当器件类型为元件时允许使用该函数进行修改」）；要改位置/方向只能删后重建。其 `addIntoBom:true` 但 BOM 导出会自动排除，无需关闭。
 - 方向映射（实测 4 向样板，rotation 单位度）：
   - Power：rot0→引脚朝下(D)、rot90→朝左(L)、rot180→朝上(U)、rot270→朝右(R)。
   - Ground：rot0→朝上(U)、rot90→朝右(R)、rot180→朝下(D)、rot270→朝左(L)。
   - 引脚朝左（符号在左）：Power 用 rot270、Ground 用 rot90；引脚朝右（符号在右）：Power 用 rot90、Ground 用 rot270。
 - **rotation 必须以 canvas `getState_Rotation()` 实测为准**；探针/快照里缓存的 rotation 字段可能不准（实测出现快照 0、实际 270）。摆符号前先读实测朝向，不要凭旧记录直接定 rotation。
+- **符号摆完必须回读 bbox 复核**：左侧入框短桩若把 Ground 转到 body 朝外（rot270），本体可能落到图纸框外并触发 `OBJECTOUTSIDESHEET`；应改成 body 朝框内的方向，符号本体不得压住 stub 导线。
 - 挂符号后，原来引出的短线段 stub 和文字网络标号必须一并删净，否则符号与旧线段/标签叠放形成遮挡；任何图元零遮挡。
 - **叠压间距基准**：相邻引脚竖向间距 10mil，符号本体竖向高约 21mil，同侧贴放 bbox 必然上下侵入；不叠需竖向错开 ≥20mil（配竖直短引线）或横向分置器件两侧。窄列同侧无法竖向全拉开，不要硬挤。
 

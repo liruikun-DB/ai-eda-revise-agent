@@ -2,6 +2,47 @@
 
 > 每次原理图/PCB 返工发现的问题、根因、整改动作与复核结果都记在这里，供后续同类板复用。坐标单位 10mil，y 向上为正。
 
+## 2026-12-29 ｜ 原理图工程规范与审计门禁补强
+
+### 背景
+- Board555 副本复核发现 A4 图框/模块框补齐后，成熟工程还需覆盖信号流向、就近原则、电源/地符号、标注避让、ERC、符号-封装一致性、BOM 与版本变更记录。
+
+### 沉淀内容
+- `SKILL.md` 补：模块内就近、电源/地统一符号、标注可见性、ERC 清单、符号-封装一致性、参数可追溯、BOM 完整性、版本与变更记录。
+- `sch-layout-audit.js` 补：标题栏完整性、重复/缺失位号、spec 模块归属核对、ERC 汇总与人工复核清单；几何脚本不替代 datasheet、极性、BOM 替代料和版本记录人工复核。
+- `pitfalls.md` 补自动审计边界：接口失败不能写成 ERC 通过；就近距离、封装极性、参数范围不在几何门禁内自动判决。
+
+### 复核口径
+- 新增门禁只做存在性、几何归属和规则汇总；无法由图元推断的工程判断进入 `manualReview`，交付前逐条人工确认。
+
+## 2026-12-29 ｜ 电源/地符号与同框直连门禁
+
+### 背景
+- Board555 副本回归后回读：`BAT/VIN/GND` 仍为普通 NetLabel，`netflag` 实例为 0；`PROG/CTRL/DISCH/TIMER` 四个同框内部网络仍靠短桩 + 标签连接，未达到“框内就近导线直连、跨框才用标号”的成熟原理图口径。
+
+### 沉淀内容
+- `sch-layout-audit.js` 新增 `missingPowerGroundSymbol`、`internalBlockNetLabel` 两类门禁：导轨网络缺 Power/Ground 符号按网络汇总；spec 引脚全部归属同一模块框时，按网络名汇总全部线段端点，只要贴近两个不同器件引脚即判直连（T 型网络拆段后不要求单段碰两脚），否则提示同框网络未直连。
+- `build-fixture.js` / `build-fixture-v4log.js` 识别 `spec.groundNets`、`spec.powerNets` 与模块归属；导轨网络末端可挂 NetFlag，同框网络优先生成引脚到引脚导线，跨框信号保留 NetLabel。
+- spec 补 `groundNets: ["GND"]`、`powerNets: ["VIN", "BAT"]`；`SKILL.md`/`pitfalls.md` 同步 Source 层 `addNetFlag` 身份字段（`branchUuid:''`）、符号 bbox 图框内复核、同框直连按网络汇总线段与误报排除口径。
+
+### 副本复核
+- 副本整改后门禁复跑：`missingPowerGroundSymbol=0`、`internalBlockNetLabel=0`；ERC 仍为 10 条历史 `NETOBJECTONGRID` 警告，未新增错误。
+- 整改后原理图网表与原始 Board555 逐脚比对 `diffCount=0`；原始 Board555 与已定稿 PCB 布局、走线、铺铜和网表未改动。
+
+## 2026-12-29 ｜ SCH↔PCB 逐脚网表比对与 PCB 几何审计门禁
+
+### 背景
+- 既有 `compare-netlist.js` 可做缺件/多件/焊盘/网络/临时网络连通性核对，但未接入定稿复核入口；PCB 拐角、层向、线宽、过孔净空、丝印朝向与铺铜统计仍散落在历史一次性探针里。
+
+### 沉淀内容
+- `_lib-design.js` 新增共享 `compareSchematicPcbNetlist(board)`；`compare-netlist.js`、`manual-pcb.js`、`build-pcb.js` 复用同一比对口径；新增 `scripts/check-netlist.ps1` 定稿复核入口，输出 `available/pass/schCompCount/pcbCompCount/schPadCount/pcbPadCount/missingInPcb/extraInPcb/diffs/tmpNetCount/tmpMismatch/error`。
+- 新增 `skills/lceda-polish/scripts/pcb-geometry-audit.js` 与 `scripts/check-pcb-geometry.ps1`：回读器件/焊盘坐标、位号 `rotation/reverse/mirror`、走线层向/线宽/同层直角/非 45° 斜线、过孔坐标/网络/孔盘、铺铜边框与目标焊盘数量；不可稳定推断的 bodyBBox/fullBBox、文字压盖、铺铜孤岛进入 `manualReview`。
+
+### 复核基线
+- Board555 网表比对：19/19 器件、59/59 焊盘、0 缺件/多件/网络不一致，5 条临时网络连通全对（`out/board555-netlist-check.json`）。
+- Board555 几何审计：19 器件、59 焊盘、82 走线、9 过孔、2 铺铜、2 同层直角警告、0 非 45° 斜线、错误级 0（`out/board555-pcb-geometry.json`）。
+- 三项目回归复核：夹具 LDO（PCB 未导入，6 器件/14 焊盘缺件属预期）、B3 已导入布线 LDO（6/6、14/14、40 线、1 孔）、Board555（19/19、59/59、82 线、9 孔、2 铺铜）；汇总 `out/verify-three-projects-summary.json`。临时网络连通性改为原理图/PCB 双向集合比对，避免 PCB 多出临时网络时漏报。
+
 ## 2026-12-23 ｜ USB 模块逐模块重摆（清铺铜 / 电阻远离接口 / 翻转 180 / CC2 45° 布线）
 
 ### 背景

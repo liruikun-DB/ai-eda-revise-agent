@@ -294,6 +294,87 @@ function comparePins(oldPins, newPins) {
   };
 }
 
+// 原理图图框：回读当前图页标题栏，补齐 A4 尺寸/公司/版本等缺失明细项。
+// Size 为写入专用 key；每项必须带 showTitle/showValue 布尔值。
+async function ensureSchematicSheet(sheet = {}) {
+  const pages = await eda.dmt_Schematic.getAllSchematicPagesInfo();
+  if (!pages || !pages.length) { throw new Error('工程内没有原理图图页'); }
+  const page = pages.find(p => p.name === CLI_ARGS.pageName) || pages[0];
+  await activateDoc(page.uuid);
+  let info = await eda.dmt_Schematic.getSchematicPageInfo(page.uuid);
+  const fields = (info && info.titleBlockData) || {};
+  const item = (value, showTitle = true, showValue = true) => ({ showTitle, showValue, value });
+  const patch = {};
+  const want = { Size: sheet.size || 'A4', Company: sheet.company, Version: sheet.version };
+  for (const [key, value] of Object.entries(want)) {
+    if (!value) { continue; }
+    const current = fields[key] && fields[key].value;
+    if (current === undefined || current === null || current === '' || String(current) !== String(value)) {
+      patch[key] = item(value);
+    }
+  }
+  let ok = true;
+  if (Object.keys(patch).length) {
+    ok = await eda.dmt_Schematic.modifySchematicPageTitleBlock(true, patch);
+    await sleep(500);
+    info = await eda.dmt_Schematic.getSchematicPageInfo(page.uuid);
+  }
+  return {
+    pageUuid: page.uuid,
+    pageName: page.name,
+    showTitleBlock: info && info.showTitleBlock,
+    titleBlockData: (info && info.titleBlockData) || {},
+    patched: patch,
+    ok: !!ok
+  };
+}
+
+// 原理图功能模块框：按 spec.blocks 幂等创建灰色无填充矩形与框外上方粗体标题。
+// 坐标口径：y 向上为正；box.y 是框的下沿，box.h 向上增长，矩形 API 的 TopLeftY = box.y + box.h。
+// 矩形/标题重复创建前先按坐标尺寸或标题文字查重，避免复跑时叠第二份。
+async function ensureSchematicGroups(blocks = []) {
+  if (!blocks.length) { return { createdRects: [], createdTitles: [], skipped: [] }; }
+  const rects = await eda.sch_PrimitiveRectangle.getAll();
+  const texts = await eda.sch_PrimitiveText.getAll();
+  const titleTexts = new Map();
+  for (const t of (texts || [])) {
+    const v = safe(() => t.getState_Content());
+    if (v) { titleTexts.set(v, t); }
+  }
+
+  const createdRects = [], createdTitles = [], skipped = [];
+  for (const b of blocks) {
+    const box = b.box;
+    if (!box) { throw new Error('模块块缺少 box：' + b.title); }
+    const topY = box.y + box.h;
+    let rect = (rects || []).find(r => {
+      const dx = Math.abs(r.getState_TopLeftX() - box.x);
+      const dy = Math.abs(r.getState_TopLeftY() - topY);
+      const dw = Math.abs(r.getState_Width() - box.w);
+      const dh = Math.abs(r.getState_Height() - box.h);
+      return dx <= 1 && dy <= 1 && dw <= 1 && dh <= 1;
+    });
+    if (!rect) {
+      rect = await eda.sch_PrimitiveRectangle.create(
+        box.x, topY, box.w, box.h, 0, 0, '#9AA0A6', null, 1, 0, 'None'
+      );
+      createdRects.push({ title: b.title, x: box.x, y: box.y, topY, w: box.w, h: box.h });
+    } else {
+      skipped.push({ title: b.title, reason: 'rect-exists' });
+    }
+
+    if (!titleTexts.has(b.title)) {
+      await eda.sch_PrimitiveText.create(
+        b.titleX, b.titleY, b.title, 0, '#333333', 'Arial', 20, true, false, false, 1
+      );
+      createdTitles.push({ title: b.title, x: b.titleX, y: b.titleY });
+    } else {
+      skipped.push({ title: b.title, reason: 'title-exists' });
+    }
+  }
+  return { createdRects, createdTitles, skipped };
+}
+
 // DFM 可制造性检查：先探测当前构建是否支持，不可用则如实落原因，不编造结果。
 // 仅私有化构建可执行 checkDfm；其它构建 getDfmAvailability 返回 available=false 且不抛错。
 // 结果不完整（failedItems>0 或抛 INCOMPLETE_RESULT）同样不视为检查通过。
@@ -390,6 +471,122 @@ async function runPcbDrc() {
     return out;
   } catch (e) {
     out.error = { code: 'DRC_COLLECT_FAILED', message: String((e && e.message) || e) };
+    return out;
+  }
+}
+
+// 原理图 ↔ PCB 逐脚网表比对：位号/焊盘/网络不一致与临时网络连通性全部结构化落盘。
+// 临时网络 $1Nxxx 两侧编号可能不同，不按字面编号比对，只按“位号.引脚”集合是否一致判断。
+async function compareSchematicPcbNetlist(board) {
+  const out = {
+    available: false, pass: false,
+    schCompCount: 0, pcbCompCount: 0, schPadCount: 0, pcbPadCount: 0,
+    missingInPcb: [], extraInPcb: [], diffs: [], tmpNetCount: 0, tmpMismatch: [], error: null
+  };
+  try {
+    if (!board || !board.pcb || !board.pcb.uuid) {
+      throw new Error('工程树里找不到关联 PCB 文档');
+    }
+    const schPage = board.schematic && (board.schematic.page || [])[0];
+    if (!schPage || !schPage.uuid) {
+      throw new Error('工程树里找不到关联原理图图页');
+    }
+
+    await activateDoc(schPage.uuid, 20000);
+    await sleep(300);
+    const schRaw = await eda.sch_Netlist.getNetlist('JLCEDA');
+    if (!schRaw) { throw new Error('原理图网表返回空字符串'); }
+    const sch = JSON.parse(schRaw);
+
+    const schMap = {};
+    for (const uid of Object.keys(sch.components || {})) {
+      const c = sch.components[uid];
+      const des = c.props && c.props.Designator;
+      if (!des) { continue; }
+      schMap[des] = {};
+      const pm = c.pinInfoMap || {};
+      for (const pad of Object.keys(pm)) {
+        schMap[des][String(pm[pad].number || pad)] = pm[pad].net || null;
+      }
+    }
+
+    await activateDoc(board.pcb.uuid, 20000);
+    await sleep(300);
+    const comps = await eda.pcb_PrimitiveComponent.getAll();
+    const pcb = {};
+    for (const c of (comps || [])) {
+      const des = safe(() => c.getState_Designator());
+      if (!des) { continue; }
+      const pins = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId());
+      pcb[des] = {};
+      for (const p of (pins || [])) {
+        pcb[des][String(p.padNumber)] = p.net || null;
+      }
+    }
+
+    const schDes = Object.keys(schMap).sort();
+    const pcbDes = Object.keys(pcb).sort();
+    out.missingInPcb = schDes.filter(d => !pcb[d]);
+    out.extraInPcb = pcbDes.filter(d => !schMap[d]);
+
+    for (const des of schDes) {
+      if (!pcb[des]) { continue; }
+      for (const pad of Object.keys(schMap[des])) {
+        const sNet = schMap[des][pad];
+        const pNet = pcb[des][pad];
+        if (pNet === undefined) {
+          out.diffs.push({ des, pad, issue: 'PCB 缺焊盘', schNet: sNet });
+          continue;
+        }
+        if (/^\$1N/.test(String(sNet || '')) && /^\$1N/.test(String(pNet || ''))) { continue; }
+        if (sNet !== pNet) {
+          out.diffs.push({ des, pad, issue: '网络不一致', schNet: sNet, pcbNet: pNet });
+        }
+      }
+      for (const pad of Object.keys(pcb[des])) {
+        if (schMap[des][pad] === undefined) {
+          out.diffs.push({ des, pad, issue: 'PCB 多余焊盘', pcbNet: pcb[des][pad] });
+        }
+      }
+    }
+
+    const groupByNet = (map) => {
+      const g = {};
+      for (const des of Object.keys(map)) {
+        for (const pad of Object.keys(map[des])) {
+          const n = map[des][pad];
+          (g[n] = g[n] || []).push(des + '.' + pad);
+        }
+      }
+      return g;
+    };
+    const schGrp = groupByNet(schMap);
+    const pcbGrp = groupByNet(pcb);
+    const schTempSets = Object.keys(schGrp).filter(n => /^\$1N/.test(String(n)))
+      .map(n => ({ net: n, pins: [...schGrp[n]].sort() }));
+    const pcbTempSets = Object.keys(pcbGrp).filter(n => /^\$1N/.test(String(n)))
+      .map(n => ({ net: n, pins: [...pcbGrp[n]].sort() }));
+    const sameTempSet = (a, b) => a.pins.join('|') === b.pins.join('|');
+    out.tmpNetCount = schTempSets.length;
+    for (const s of schTempSets) {
+      const hit = pcbTempSets.find(p => sameTempSet(s, p));
+      if (!hit) { out.tmpMismatch.push({ schNet: s.net, pins: s.pins }); }
+    }
+    for (const p of pcbTempSets) {
+      const hit = schTempSets.find(s => sameTempSet(s, p));
+      if (!hit) { out.tmpMismatch.push({ pcbNet: p.net, pins: p.pins }); }
+    }
+
+    out.schCompCount = schDes.length;
+    out.pcbCompCount = pcbDes.length;
+    out.schPadCount = Object.values(schMap).reduce((a, m) => a + Object.keys(m).length, 0);
+    out.pcbPadCount = Object.values(pcb).reduce((a, m) => a + Object.keys(m).length, 0);
+    out.available = true;
+    out.pass = out.missingInPcb.length === 0 && out.extraInPcb.length === 0 &&
+      out.diffs.length === 0 && out.tmpMismatch.length === 0;
+    return out;
+  } catch (e) {
+    out.error = { code: 'NETLIST_COMPARE_FAILED', message: String((e && e.message) || e) };
     return out;
   }
 }

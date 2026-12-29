@@ -1,0 +1,148 @@
+{
+  "checkedAt": "2026-12-29T14:31:23.507Z",
+  "projects": [
+    {
+      "key": "fixture-ldo",
+      "name": "ReviseFixture_LDO（夹具未导入PCB）",
+      "path": "tests/fixtures/ReviseFixture_LDO/ReviseFixture_LDO.eprj3",
+      "note": "夹具基线：PCB 未导入原理图变更，网表 pass=false 属于预期，用于验证缺件/空PCB路径。",
+      "netlist": {
+        "available": true,
+        "pass": false,
+        "schCompCount": 6,
+        "pcbCompCount": 0,
+        "schPadCount": 14,
+        "pcbPadCount": 0,
+        "missingInPcb": [
+          "C1",
+          "C2",
+          "D1",
+          "J1",
+          "R1",
+          "U1"
+        ],
+        "extraInPcb": [],
+        "diffCount": 0,
+        "tmpNetCount": 0,
+        "tmpMismatch": [],
+        "error": null
+      },
+      "geometry": {
+        "available": true,
+        "pass": true,
+        "counts": {
+          "components": 0,
+          "pads": 0,
+          "lines": 0,
+          "vias": 0,
+          "pours": 0,
+          "rightAngles": 0,
+          "slopes": 0
+        },
+        "issues": [],
+        "manualReview": [
+          "OUTLINE_BOUNDS_REVIEW"
+        ]
+      },
+      "evidence": {
+        "netlist": "out/verify-fixture-ldo-netlist.json",
+        "geometry": "out/verify-fixture-ldo-geometry.json"
+      }
+    },
+    {
+      "key": "b3-ldo",
+      "name": "B3Demo_LDO（已导入布线 LDO）",
+      "path": "tests/b3-demo/B3Demo_LDO/ReviseFixture_LDO.eprj3",
+      "note": "最小闭环：6 器件/14 焊盘已导入 PCB，网表一致；几何统计与历史 B3 构建记录一致。",
+      "netlist": {
+        "available": true,
+        "pass": true,
+        "schCompCount": 6,
+        "pcbCompCount": 6,
+        "schPadCount": 14,
+        "pcbPadCount": 14,
+        "missingInPcb": [],
+        "extraInPcb": [],
+        "diffCount": 0,
+        "tmpNetCount": 0,
+        "tmpMismatch": [],
+        "error": null
+      },
+      "geometry": {
+        "available": true,
+        "pass": true,
+        "counts": {
+          "components": 6,
+          "pads": 14,
+          "lines": 40,
+          "vias": 1,
+          "pours": 0,
+          "rightAngles": 1,
+          "slopes": 0
+        },
+        "issues": [
+          {
+            "code": "RIGHT_ANGLE_CORNER",
+            "severity": "warn",
+            "message": "发现 1 个同层 90° 拐角，需逐条确认非换层合法拐角"
+          }
+        ],
+        "manualReview": [
+          "OUTLINE_BOUNDS_REVIEW"
+        ]
+      },
+      "evidence": {
+        "netlist": "out/verify-b3-ldo-netlist.json",
+        "geometry": "out/verify-b3-ldo-geometry.json"
+      }
+    },
+    {
+      "key": "board555",
+      "name": "Board555（555 呼吸灯成品板）",
+      "path": "tests/practice/Board555/Board555.eprj3",
+      "note": "成品板：19 器件/59 焊盘，5 条临时网络连通；2 个同层直角为警告，封装/丝印/铺铜孤岛仍列入人工复核。",
+      "netlist": {
+        "available": true,
+        "pass": true,
+        "schCompCount": 19,
+        "pcbCompCount": 19,
+        "schPadCount": 59,
+        "pcbPadCount": 59,
+        "missingInPcb": [],
+        "extraInPcb": [],
+        "diffCount": 0,
+        "tmpNetCount": 5,
+        "tmpMismatch": [],
+        "error": null
+      },
+      "geometry": {
+        "available": true,
+        "pass": true,
+        "counts": {
+          "components": 19,
+          "pads": 59,
+          "lines": 82,
+          "vias": 9,
+          "pours": 2,
+          "rightAngles": 2,
+          "slopes": 0
+        },
+        "issues": [
+          {
+            "code": "RIGHT_ANGLE_CORNER",
+            "severity": "warn",
+            "message": "发现 2 个同层 90° 拐角，需逐条确认非换层合法拐角"
+          }
+        ],
+        "manualReview": [
+          "OUTLINE_BOUNDS_REVIEW",
+          "POUR_CONNECTIVITY"
+        ]
+      },
+      "evidence": {
+        "netlist": "out/verify-board555-netlist.json",
+        "geometry": "out/verify-board555-geometry.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-29T14:30:24.156Z",
+  "project": {
+    "uuid": "c1f099dc58476fc5fa988c3e6b083fc4615a1cc26ab3408fdd44bb66890af9e3",
+    "friendlyName": "ReviseFixture_LDO"
+  },
+  "netlistCheck": {
+    "available": true,
+    "pass": true,
+    "schCompCount": 6,
+    "pcbCompCount": 6,
+    "schPadCount": 14,
+    "pcbPadCount": 14,
+    "missingInPcb": [],
+    "extraInPcb": [],
+    "diffs": [],
+    "tmpNetCount": 0,
+    "tmpMismatch": [],
+    "error": null
+  }
+}

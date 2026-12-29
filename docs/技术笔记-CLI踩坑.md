@@ -122,6 +122,12 @@
     - **子脚本失败不能静默**：`run-order.ps1` 原来把 `plan-revision.ps1` / `apply-revision.ps1` 的输出 `| Out-Null` 且不看退出码，子脚本抛错后主流程仍读 `out/` 里上一次的 plan/apply 回包，打印出像模像样的 `Written : True`。现改为：运行前先删本单旧的 plan/apply/report，逐个检查 `$LASTEXITCODE` 和产物存在性，失败即抛错并带出子脚本原始报错。
     - **独立 worktree 的 CRLF 陷阱**：全局 `core.autocrlf=true` 时新建的 worktree 会把文本文件检出成 CRLF，夹具 `.eprj3` 的 SHA256 随之从 `DF3C406F…` 变成另一个值；要在干净基线上复跑哈希一致的验证，先在该仓库 `git config core.autocrlf false` 再检出一份 LF 工作区。
 
+37. **SCH↔PCB 网表比对与 PCB 几何审计门禁（2026-12-29，V4.1.140 半离线）**：
+    - **逐脚网表比对固化入口**：`scripts/check-netlist.ps1` → `scripts/js/compare-netlist.js` → `_lib-design.js/compareSchematicPcbNetlist(board)`。输出 `available/pass/schCompCount/pcbCompCount/schPadCount/pcbPadCount/missingInPcb/extraInPcb/diffs/tmpNetCount/tmpMismatch/error`；临时网络 `$1Nxxx` 跳过编号字面比对，按「位号.引脚号」集合双向比对连通性，PCB 多出的临时网络也会进入 `tmpMismatch`。555 成品板基线：19/19 器件、59/59 焊盘、0 缺件/多件/网络不一致、5 条临时网络连通全对（`out/board555-netlist-check.json`）。
+    - **PCB 几何审计固化入口**：`scripts/check-pcb-geometry.ps1` → `skills/lceda-polish/scripts/pcb-geometry-audit.js`。稳定回读器件/焊盘坐标与位号 `rotation/reverse/mirror`、走线层向/线宽/同层 90° 拐角/非 45° 斜线、过孔坐标/网络/孔/盘、铺铜边框与目标焊盘数量。555 成品板基线：19 器件、59 焊盘、82 走线、9 过孔、2 铺铜、2 同层直角警告、0 非 45° 斜线、错误级 0（`out/board555-pcb-geometry.json`）。
+    - **不可稳定推断项必须进人工复核**：封装 `bodyBBox/fullBBox`、文字字形压盖、铺铜孤岛连通性在当前 CLI 无稳定 getter，脚本放入 `manualReview`；不得用焊盘外接框、DRC 单一结果或近似中心距替代封装几何、丝印目视与投产评审。
+    - **三项目回归（2026-12-29）**：夹具 LDO（PCB 未导入，6 器件/14 焊盘缺件属预期）、B3 已导入布线 LDO（6/6、14/14、40 线、1 孔）、Board555（19/19、59/59、82 线、9 孔、2 铺铜）；汇总 `out/verify-three-projects-summary.json`。
+
 ## 6 一句话总结
 
 CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。

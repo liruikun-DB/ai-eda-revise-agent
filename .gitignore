@@ -22,6 +22,20 @@ Thumbs.db
 # 555 返工过程的本地整目录备份（仅留作本机回滚，不入库）
 out/backup-*/
 
+# 本轮原理图/PCB 复核临时探针、一次性整改脚本与本地副本（可复用链路见 check-*.ps1）
+scripts/js/probe-source-*.js
+scripts/js/probe-555-pins.js
+scripts/js/probe-sch-netlist.js
+scripts/js/probe-flag-bbox.js
+scripts/js/probe-env.js
+scripts/js/sch-repair-*.js
+scripts/js/sch-layout-audit-temp.js
+tests/practice/Board555-frame-test/
+tests/practice/backup-pre-symbol-direct/
+out/probe-*.json
+out/sch-repair-*.json
+out/audit-after-*.json
+
 # 视频大体积中间产物（源码、数据、v4 成片与封面保留）
 video/public/audio/*.wav
 video/work/edge-profile/

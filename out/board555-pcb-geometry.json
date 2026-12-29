@@ -1,0 +1,682 @@
+{
+  "available": true,
+  "checkedAt": "2026-12-29T13:22:48.304Z",
+  "project": {
+    "uuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+    "friendlyName": "Board555"
+  },
+  "thresholds": {
+    "centerDistanceMil": 20,
+    "viaPadMil": 15,
+    "viaViaMil": 15,
+    "outlineMarginMil": 80,
+    "cornerTolerance": 1.5
+  },
+  "counts": {
+    "components": 19,
+    "pads": 59,
+    "lines": 82,
+    "vias": 9,
+    "pours": 2,
+    "rightAngles": 2,
+    "slopes": 0
+  },
+  "layers": {
+    "linesByLayer": {
+      "1": 76,
+      "2": 6
+    },
+    "widthsByNet": {
+      "$1N52": {
+        "10": 1
+      },
+      "$1N51": {
+        "10": 1
+      },
+      "$1N50": {
+        "10": 1
+      },
+      "VIN": {
+        "10": 14,
+        "15": 2,
+        "20": 5
+      },
+      "TIMER": {
+        "10": 7
+      },
+      "CHRG_K": {
+        "10": 9
+      },
+      "BAT": {
+        "10": 10,
+        "15": 4,
+        "20": 1
+      },
+      "CTRL": {
+        "10": 4
+      },
+      "DISCH": {
+        "10": 4
+      },
+      "$1N53": {
+        "10": 2
+      },
+      "$1N54": {
+        "10": 2
+      },
+      "OUT": {
+        "10": 7
+      },
+      "STDBY_K": {
+        "10": 6
+      },
+      "PROG": {
+        "10": 2
+      }
+    }
+  },
+  "parts": [
+    {
+      "des": "C1",
+      "x": 190,
+      "y": 147,
+      "rotation": 90,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "3fb8a55ae688f799",
+        "name": "C0805"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 190,
+        "minY": 107.6,
+        "maxX": 190,
+        "maxY": 186.4
+      },
+      "silk": {
+        "rotation": -90,
+        "reverse": false,
+        "mirror": false,
+        "x": 146.4,
+        "y": 57.8
+      }
+    },
+    {
+      "des": "C2",
+      "x": 635,
+      "y": 120,
+      "rotation": -90.00000000000001,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "3fb8a55ae688f799",
+        "name": "C0805"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 635,
+        "minY": 80.6,
+        "maxX": 635,
+        "maxY": 159.4
+      },
+      "silk": {
+        "rotation": -90.00000000000001,
+        "reverse": false,
+        "mirror": false,
+        "x": 678.6,
+        "y": 93
+      }
+    },
+    {
+      "des": "C3",
+      "x": 930,
+      "y": 700,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "3fb8a55ae688f799",
+        "name": "C0805"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 890.6,
+        "minY": 700,
+        "maxX": 969.4,
+        "maxY": 700
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 1018,
+        "y": 677.5
+      }
+    },
+    {
+      "des": "C4",
+      "x": 930,
+      "y": 589,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "6957698037264712",
+        "name": "C0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 902.4,
+        "minY": 589,
+        "maxX": 957.6,
+        "maxY": 589
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 902.8,
+        "y": 506.1
+      }
+    },
+    {
+      "des": "J1",
+      "x": -246,
+      "y": 360,
+      "rotation": -90.00000000000001,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "70b64286e61e601b",
+        "name": "USB-C-SMD_HC-TYPE-C-6P-012A"
+      },
+      "padCount": 10,
+      "bbox": {
+        "minX": -321.4,
+        "minY": 154.9,
+        "maxX": -170.6,
+        "maxY": 565.1
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": -330,
+        "y": 55
+      }
+    },
+    {
+      "des": "J2",
+      "x": 1060,
+      "y": 200,
+      "rotation": 90,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "bc43f0e62ac033ce",
+        "name": "CONN-TH_2P-P2.00_BX-PH2.0-2PWZ"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 1060,
+        "minY": 160.6,
+        "maxX": 1060,
+        "maxY": 239.4
+      },
+      "silk": {
+        "rotation": 90,
+        "reverse": false,
+        "mirror": false,
+        "x": 1025,
+        "y": 76.9
+      }
+    },
+    {
+      "des": "LED1",
+      "x": -177,
+      "y": 700,
+      "rotation": 180,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "667995cdcb08bc77",
+        "name": "LED-SMD_L1.6-W0.8-R-RD"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": -206.5,
+        "minY": 700,
+        "maxX": -147.5,
+        "maxY": 700
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": -259.6,
+        "y": 600
+      }
+    },
+    {
+      "des": "LED2",
+      "x": 94,
+      "y": 700,
+      "rotation": 180,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "667995cdcb08bc77",
+        "name": "LED-SMD_L1.6-W0.8-R-RD"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 64.5,
+        "minY": 700,
+        "maxX": 123.5,
+        "maxY": 700
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 36.5,
+        "y": 590
+      }
+    },
+    {
+      "des": "LED3",
+      "x": 365,
+      "y": 700,
+      "rotation": 180,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "667995cdcb08bc77",
+        "name": "LED-SMD_L1.6-W0.8-R-RD"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 335.5,
+        "minY": 700,
+        "maxX": 394.5,
+        "maxY": 700
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 307.5,
+        "y": 590
+      }
+    },
+    {
+      "des": "R1",
+      "x": 200,
+      "y": 315,
+      "rotation": 90,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 200,
+        "minY": 285.3,
+        "maxX": 200,
+        "maxY": 344.7
+      },
+      "silk": {
+        "rotation": 90,
+        "reverse": false,
+        "mirror": false,
+        "x": 166,
+        "y": 257.5
+      }
+    },
+    {
+      "des": "R2",
+      "x": -310,
+      "y": 700,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": -339.7,
+        "minY": 700,
+        "maxX": -280.3,
+        "maxY": 700
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": -367.5,
+        "y": 610
+      }
+    },
+    {
+      "des": "R3",
+      "x": -39,
+      "y": 700,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": -68.7,
+        "minY": 700,
+        "maxX": -9.3,
+        "maxY": 700
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": -40,
+        "y": 590
+      }
+    },
+    {
+      "des": "R4",
+      "x": 232,
+      "y": 700,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 202.3,
+        "minY": 700,
+        "maxX": 261.7,
+        "maxY": 700
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 174.5,
+        "y": 590
+      }
+    },
+    {
+      "des": "R5",
+      "x": 655,
+      "y": 666,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 625.3,
+        "minY": 666,
+        "maxX": 684.7,
+        "maxY": 666
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 597.5,
+        "y": 700
+      }
+    },
+    {
+      "des": "R6",
+      "x": 775,
+      "y": 665,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": 745.3,
+        "minY": 665,
+        "maxX": 804.7,
+        "maxY": 665
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 717,
+        "y": 699
+      }
+    },
+    {
+      "des": "R7",
+      "x": 0,
+      "y": 398,
+      "rotation": 180,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": -29.7,
+        "minY": 398,
+        "maxX": 29.7,
+        "maxY": 398
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 57.5,
+        "y": 364
+      }
+    },
+    {
+      "des": "R8",
+      "x": 0,
+      "y": 322,
+      "rotation": 180,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "cb65c6a87b1b19b8",
+        "name": "R0603"
+      },
+      "padCount": 2,
+      "bbox": {
+        "minX": -29.7,
+        "minY": 322,
+        "maxX": 29.7,
+        "maxY": 322
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 57.5,
+        "y": 288
+      }
+    },
+    {
+      "des": "U1",
+      "x": 380,
+      "y": 230,
+      "rotation": -90.00000000000001,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "a42d81e3fa4f06c7",
+        "name": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP"
+      },
+      "padCount": 9,
+      "bbox": {
+        "minX": 265.5,
+        "minY": 155,
+        "maxX": 494.5,
+        "maxY": 305
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 340,
+        "y": 80
+      }
+    },
+    {
+      "des": "U2",
+      "x": 760,
+      "y": 480,
+      "rotation": 0,
+      "footprint": {
+        "libraryUuid": "056f4c7a4a0a1e4af417a49601c0ce02e3dbe02243d152688857696ccd022875",
+        "uuid": "c89b154a39f5a49c",
+        "name": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL"
+      },
+      "padCount": 8,
+      "bbox": {
+        "minX": 685,
+        "minY": 371,
+        "maxX": 835,
+        "maxY": 589
+      },
+      "silk": {
+        "rotation": 0,
+        "reverse": false,
+        "mirror": false,
+        "x": 650,
+        "y": 275
+      }
+    }
+  ],
+  "vias": [
+    {
+      "net": "GND",
+      "x": 419.7,
+      "y": 725.2,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "CHRG_K",
+      "x": -104.7,
+      "y": 691.5,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "CHRG_K",
+      "x": 79,
+      "y": 492.8,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "GND",
+      "x": 681.7,
+      "y": 423.3,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "OUT",
+      "x": 635.8,
+      "y": 488.2,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "OUT",
+      "x": 764.9,
+      "y": 431,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "VIN",
+      "x": 274.3,
+      "y": 130.3,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "VIN",
+      "x": 457.7,
+      "y": 305,
+      "hole": 12,
+      "diameter": 24
+    },
+    {
+      "net": "GND",
+      "x": -149.4,
+      "y": 615.6,
+      "hole": 12,
+      "diameter": 24
+    }
+  ],
+  "pours": [
+    {
+      "net": "GND",
+      "layer": 1,
+      "fill": "solid",
+      "priority": 1,
+      "lineWidth": 0.2,
+      "silos": false
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "fill": "solid",
+      "priority": 1,
+      "lineWidth": 0.2,
+      "silos": false
+    }
+  ],
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "issues": [
+    {
+      "code": "RIGHT_ANGLE_CORNER",
+      "severity": "warn",
+      "message": "发现 2 个同层 90° 拐角，需逐条确认非换层合法拐角",
+      "detail": {
+        "rightAngles": [
+          {
+            "net": "VIN/VIN",
+            "x": 266,
+            "y": 156,
+            "layer": 1,
+            "dir": "H-V"
+          },
+          {
+            "net": "BAT/BAT",
+            "x": 670,
+            "y": 320,
+            "layer": 1,
+            "dir": "H-V"
+          }
+        ]
+      }
+    }
+  ],
+  "manualReview": [
+    {
+      "code": "OUTLINE_BOUNDS_REVIEW",
+      "message": "板框闭合、器件 fullBBox 是否越框与余量 ≥25–30mil，需结合封装几何和客户端目视复核",
+      "outlineCount": 1
+    },
+    {
+      "code": "POUR_CONNECTIVITY",
+      "net": "GND",
+      "message": "复核 GND 铺铜是否真正连通目标焊盘、是否存在孤岛；本脚本只汇总铺铜边框与目标焊盘数量",
+      "padCount": 19
+    }
+  ],
+  "pass": true
+}

@@ -69,12 +69,23 @@ $manual = $build.manual
 $routing = $build.routing
 $audit = $build.audit
 $drc = $build.drc
+$netlistCheck = $build.schematic.netlistCheck
 $drcState = if ($drc -and ($drc.PSObject.Properties.Name -contains 'state')) { $drc.state } else { '' }
 $drcViol = if ($drc -and ($drc.PSObject.Properties.Name -contains 'violationCount')) { $drc.violationCount } else { '' }
-Write-Host ("摆位={0} 布线={1} 走线={2} 过孔={3} 同层直角={4} 非45°斜线={5}；DRC={6} 违规={7}" -f `
+Write-Host ("摆位={0} 布线={1} 走线={2} 过孔={3} 同层直角={4} 非45°斜线={5}；网表={6} 不一致={7}；DRC={8} 违规={9}" -f `
     $(if ($manual.error) { 'error:' + $manual.error } else { 'moved:' + $manual.moved.Count }), `
     $routing.state, $routing.lineCount, $routing.viaCount, `
-    $audit.sameLayerRightCount, $audit.slopes.Count, $drcState, $drcViol)
+    $audit.sameLayerRightCount, $audit.slopes.Count, `
+    $(if ($netlistCheck) { $netlistCheck.pass } else { '未采集' }), `
+    $(if ($netlistCheck) { @($netlistCheck.diffs).Count + @($netlistCheck.missingInPcb).Count + @($netlistCheck.extraInPcb).Count + @($netlistCheck.tmpMismatch).Count } else { '' }), `
+    $drcState, $drcViol)
+
+$netlistOut = Join-Path $repo 'out/board555-netlist-check.json'
+[pscustomobject]@{
+    checkedAt = (Get-Date).ToString('o')
+    project   = $build.project
+    netlistCheck = $netlistCheck
+} | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $netlistOut -Encoding utf8
 
 [pscustomobject]@{
     Project       = $build.project.friendlyName
@@ -89,6 +100,9 @@ Write-Host ("摆位={0} 布线={1} 走线={2} 过孔={3} 同层直角={4} 非45�
     Slopes        = $audit.slopes.Count
     DrcState      = $drcState
     DrcViolations = $drcViol
+    NetlistPass   = if ($netlistCheck) { $netlistCheck.pass } else { '' }
+    NetlistDiffs  = if ($netlistCheck) { @($netlistCheck.diffs).Count } else { '' }
     BuildJson     = $outPath
+    NetlistJson   = $netlistOut
     RoutedShot    = Join-Path $mfgDir "$Prefix-routed-top.png"
 }
