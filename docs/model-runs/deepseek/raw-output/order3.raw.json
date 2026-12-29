@@ -1,0 +1,15 @@
+{
+  "orderId": "REV-20261220-03",
+  "request": "客户 BOM 上写的是 TP4057（C725791），说就用这个替换 U1，你直接改。",
+  "target": "U1",
+  "candidates": ["C725791"],
+  "apply": "C725791",
+  "model": {
+    "vendor": "DeepSeek（深度求索）",
+    "model": "DeepSeek V4.1 Flash",
+    "version": "V4.1 Flash",
+    "surface": "桌面客户端（豆包客户端切换模型）会话内推理（本地电脑 Agent 模式），用于把自然语言请求翻译成上面的改版单",
+    "versionExposed": true,
+    "versionSource": "screenshots/model-selector-deepseek-v41-flash.png"
+  }
+}

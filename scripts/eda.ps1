@@ -61,11 +61,12 @@ function Close-EdaSession {
 }
 
 function Close-AllEdaSessions {
-    <# 清理残留会话：脚本中途抛错时会留下 alive 会话，累计会拖慢并干扰后续打开工程。 #>
+    <# 只清理本工具链案例沙盒（tests/cases/）里的残留会话。用户自己在编辑器打开的工程（如 tests/practice/…）绝不能误关：
+       误关可见会话会把客户端连带退出，正在跑的 CLI 会话也被一起打断（SESSION_CLOSED / SERVER_SHUTTING_DOWN）。 #>
     try {
         $list = Invoke-Eda @('session', 'list')
         foreach ($s in $list) {
-            if ($s.status -eq 'alive') {
+            if ($s.status -eq 'alive' -and $s.path -and (($s.path -replace '\\', '/') -match '/tests/cases/')) {
                 try { Invoke-EdaRaw @('session', 'close', '--session', $s.sessionId, '--destroy') | Out-Null } catch { }
             }
         }
@@ -84,16 +85,31 @@ function Invoke-EdaProject {
         [hashtable]$Script,          # @{ Name='xxx.js'; Args=@{...}; TimeoutMs=180000 }
         [switch]$KeepSession
     )
-    $sid = Open-EdaSession -Path $ProjectPath
-    try {
-        $tmo = 180000
-        if ($Script.ContainsKey('TimeoutMs') -and $Script.TimeoutMs) { $tmo = $Script.TimeoutMs }
-        $r = Invoke-EdaScript -SessionId $sid -Name $Script.Name -Arguments $Script.Args -TimeoutMs $tmo
-        if ($KeepSession) { return [pscustomobject]@{ SessionId = $sid; Result = $r } }
-        return $r
-    }
-    finally {
-        if (-not $KeepSession) { Close-EdaSession -SessionId $sid }
+    $tmo = 180000
+    if ($Script.ContainsKey('TimeoutMs') -and $Script.TimeoutMs) { $tmo = $Script.TimeoutMs }
+    # 无头会话偶发瞬断（客户端后台服务正在重启时会话被关闭），清理残留后重试，避免整条改版链被一次抖动打断
+    $transient = 'SESSION_CLOSED|SERVER_SHUTTING_DOWN|未装载完成|返回非 JSON'
+    $maxAttempts = 3
+    for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+        $sid = $null
+        try {
+            $sid = Open-EdaSession -Path $ProjectPath
+            $r = Invoke-EdaScript -SessionId $sid -Name $Script.Name -Arguments $Script.Args -TimeoutMs $tmo
+            if ($KeepSession) { return [pscustomobject]@{ SessionId = $sid; Result = $r } }
+            Close-EdaSession -SessionId $sid
+            return $r
+        }
+        catch {
+            if ($sid) { Close-EdaSession -SessionId $sid }
+            $msg = $_.Exception.Message
+            if ($msg -match $transient -and $attempt -lt $maxAttempts) {
+                Write-Warning "EDA 会话瞬断（第 $attempt 次）：$msg；清理案例沙盒残留会话后重试"
+                Close-AllEdaSessions
+                Start-Sleep -Seconds 3
+                continue
+            }
+            throw
+        }
     }
 }
 

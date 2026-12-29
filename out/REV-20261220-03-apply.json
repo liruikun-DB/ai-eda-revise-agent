@@ -17,7 +17,7 @@
       "footprint": "SOT-23-6"
     },
     "locate": {
-      "projectId": "d5bafea4c85866891512ec1a0b853555cebf81ab540e210d40d391353d5ae774",
+      "projectId": "1b50ce306bfda461eabbdeb7d726643ae3f696d55b9d3b777821127e48720ac9",
       "schematicName": "Schematic1",
       "pageName": "P1",
       "primitiveId": "572333760bf5ce05"
@@ -174,7 +174,7 @@
         }
       }
     ],
-    "checkedAt": 1798439673475,
+    "checkedAt": 1798549003620,
     "error": null
   },
   "error": {

@@ -35,21 +35,37 @@ $tag = $o.orderId
 Write-Host "[order] $tag · 目标 $($o.target) · 候选 $(($o.candidates) -join '/')"
 Write-Host "[order] 请求：$($o.request)"
 
+function Resolve-RepoPath([string]$p) { if ([System.IO.Path]::IsPathRooted($p)) { $p } else { Join-Path $repo $p } }
+
 $planRel = "$OutDir/$tag-plan.json".Replace('\', '/')
-pwsh -NoProfile -File (Join-Path $PSScriptRoot 'plan-revision.ps1') -Project $projPath -Target $o.target -Candidates (($o.candidates) -join ';') -Out $planRel | Out-Null
+$applyRel = "$OutDir/$tag-apply.json".Replace('\', '/')
+$reportRel = "docs/reports/$tag.md"
+# 清掉上一次运行的旧回包/报告：子脚本失败时绝不能拿陈旧文件冒充本轮结果
+foreach ($stale in @((Resolve-RepoPath $planRel), (Resolve-RepoPath $applyRel), (Resolve-RepoPath $reportRel))) {
+    if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Force }
+}
+
+$planOut = & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'plan-revision.ps1') -Project $projPath -Target $o.target -Candidates (($o.candidates) -join ';') -Out $planRel 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Resolve-RepoPath $planRel))) {
+    throw "生成改版方案失败（plan-revision.ps1 exit=$LASTEXITCODE）：`n$planOut"
+}
 
 $result = [pscustomobject]@{ Order = $tag; Plan = $planRel; Apply = $null; Report = $null }
 
 $applyLcsc = Field $o 'apply'
 if ($applyLcsc) {
-    $applyRel = "$OutDir/$tag-apply.json".Replace('\', '/')
-    pwsh -NoProfile -File (Join-Path $PSScriptRoot 'apply-revision.ps1') -Project $projPath -Target $o.target -Lcsc $applyLcsc -Out $applyRel | Out-Null
+    $applyOut = & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'apply-revision.ps1') -Project $projPath -Target $o.target -Lcsc $applyLcsc -Out $applyRel 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Resolve-RepoPath $applyRel))) {
+        throw "执行改版单失败（apply-revision.ps1 exit=$LASTEXITCODE）：`n$applyOut"
+    }
     $result.Apply = $applyRel
 
-    $reportRel = "docs/reports/$tag.md"
-    pwsh -NoProfile -File (Join-Path $PSScriptRoot 'make-report.ps1') -PlanJson $planRel -ApplyJson $applyRel -Request $o.request -Out $reportRel | Out-Null
+    $reportOut = & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'make-report.ps1') -PlanJson $planRel -ApplyJson $applyRel -Request $o.request -Out $reportRel 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Resolve-RepoPath $reportRel))) {
+        throw "生成改版报告失败（make-report.ps1 exit=$LASTEXITCODE）：`n$reportOut"
+    }
     $result.Report = $reportRel
-    $aFile = if ([System.IO.Path]::IsPathRooted($applyRel)) { $applyRel } else { Join-Path $repo $applyRel }
+    $aFile = Resolve-RepoPath $applyRel
     $a = Get-Content -LiteralPath $aFile -Raw -Encoding utf8 | ConvertFrom-Json
     $result | Add-Member -NotePropertyName 'Written' -NotePropertyValue ([bool]$a.ok)
     $result | Add-Member -NotePropertyName 'Code' -NotePropertyValue $(if (Field $a 'error') { $a.error.code } else { '' })

@@ -70,8 +70,10 @@ pwsh -File scripts/run-cases.ps1
 pwsh -File scripts/run-order.ps1 -Order tests/orders/order1-shortage.json -Project <工程.eprj3>
 ```
 
-- 已实测：豆包桌面客户端会话内推理（本地电脑 Agent 模式，模型「豆包 2.1 Lite / 2.1 Lite」）产出 3 张改版单，链路全部跑通，见 `tests/orders/`、`docs/模型接入记录.md` 与可复现运行记录 `docs/model-runs/doubao/`（提示词 → 模型原始输出 → 改版单 → 终端日志 → plan/apply 回包 → 报告 + 模型选择界面截图 + SHA256 清单）；
-- 模型版本边界：客户端选择界面可见「豆包 2.1 Lite」，截图留档在证据目录；客户端程序内核版本不是模型版本，未混用；
+- 已实测两家：
+  - 豆包桌面客户端会话内推理（本地电脑 Agent 模式，模型「豆包 2.1 Lite / 2.1 Lite」）产出 3 张改版单，链路 3/3 符合预期，见 `tests/orders/`、`docs/模型接入记录.md` 与可复现运行记录 `docs/model-runs/doubao/`（提示词 → 模型原始输出 → 改版单 → 终端日志 → plan/apply 回包 → 报告 + 模型选择界面截图 + SHA256 清单）；
+  - DeepSeek V4.1 Flash（同一桌面客户端把模型切换为 DeepSeek V4.1 Flash；模型选择器显示「DeepSeek V4.1 Flash 高」，「高」是推理强度档位不是版本号）使用同一组 3 条提示词与客户请求，3/3 符合预期，改版单副本与全套证据在 `docs/model-runs/deepseek/`；
+- 模型版本边界：两家均以客户端选择界面可见项为准，截图留档在各自证据目录；客户端程序内核版本（Electron/Chromium）不是模型版本，未混用；
 - 换厂商：只要能输出符合 `tests/orders/*.json` 结构的 JSON，任何模型都能接，无需改工具代码；新增厂商须使用同一作品版本与同一组 3 个案例实测，同一家只计一次；
 - 端到端生成阶段会把「改版单」扩展为「设计单」（功能指标 → 器件清单 → 连接关系），确定性校验仍由代码完成。
 
@@ -82,8 +84,9 @@ README.md                    本文件
 目标验收表.md                  A1–A9 逐条验收项 + 立项目标对照
 docs/复现说明.md              环境准备、命令、预期输出、常见坑
 docs/模型接入记录.md           模型侧实测记录与接入方式
-docs/model-runs/doubao/       豆包可复现运行记录（提示词/原始输出/日志/回包/报告/SHA256）
-docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（35 条）
+docs/model-runs/doubao/       豆包可复现运行记录（提示词/原始输出/日志/回包/报告/截图/SHA256）
+docs/model-runs/deepseek/     DeepSeek V4.1 Flash 可复现运行记录（同上结构）
+docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（36 条）
 docs/视频交付说明-v4.md        v4 宣发片改了什么、真实数据证据、口径、复现命令
 docs/reports/                3 个案例 + 3 张改版单的改版报告
 skills/lceda-polish/         可迁移参赛 Skill（工程返工优化 + 每块板出宣发视频流程）
@@ -113,7 +116,7 @@ tests/
 
 ## 环境与技术栈
 
-- 嘉立创EDA专业版 4.1.128（`D:\Program Files\lceda-pro`），半离线模式
+- 嘉立创EDA专业版 4.1.140（`D:\Program Files\lceda-pro`），半离线模式
 - 通过 `lceda-pro` 自带 CLI 以隐藏窗口会话驱动，不占用桌面、不需要点鼠标
 - 工程格式 `.eprj3`（文件夹工程：`.eprj3` + `sch/` + `pcb/`），改动由编辑器写盘
 - PowerShell 7 + Node（编辑器内 JS 运行时）

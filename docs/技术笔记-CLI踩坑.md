@@ -116,6 +116,12 @@
     - **单脚本超时拆分落盘**：一个脚本内「open 加载 + 改线 + 重建铺铜 + save」容易撞 180s `REQUEST_TIMEOUT`；超时中断发生在 save 之前时磁盘不被改动（先核 `.epcb2` mtime/Length 确认）。稳妥拆两步：第一步改线/改宽 + `save()`，第二步单独 `rebuildAllCopperRegions()` + `save()`，每步独立落盘、可单独回退。
     - **本板实测口径**：19 器件 / 15 网络，双层 GND 铺铜连片；DRC `passed`、8 类违规全 0；82 段走线、2 个贴盘直角（与样板持平）、0 非 45° 斜线；制造资料 5/5。遗留：VIN/BAT 拓扑仍是自动布线绕路、主干未压到样板 1mm 宽；缝合地孔 9 个（样板 33）；自动布线 beta，未人工审载流/可投产。
 
+36. **改版链路的会话稳定性与「假成功」防护（2026-12-29，DeepSeek 模型验证时实测暴露并修复）**：
+    - **旧 `Close-AllEdaSessions` 会误关编辑器里的会话**：它把所有 alive 会话都 `--destroy`，包括用户正在编辑器里看的工程（或客户端启动时自动恢复的会话）；关掉可见会话会把客户端一起带走，紧接着开的 CLI 会话就在运行中途被关掉，报 `SESSION_CLOSED` / `SERVER_SHUTTING_DOWN`。已改为只清理 `tests/cases/` 沙盒里的残留会话，用户工程（如 `tests/practice/…`）一律不碰。
+    - **同一台机器不能并发跑两个操作 EDA 的任务**：另一个会话的脚本会反复 `open` 同一客户端或重启客户端进程，本会话的 CLI 会话随之瞬断（`SESSION_CLOSED` / `SESSION_NOT_FOUND` / 只剩 crashpad 噪声行导致「CLI 返回非 JSON」）。这类瞬断 `eda.ps1` 的 `Invoke-EdaProject` 现自动重试 3 次（清理沙盒残留后重开）；跑长链路前先确认没有别的任务在占用 EDA。
+    - **子脚本失败不能静默**：`run-order.ps1` 原来把 `plan-revision.ps1` / `apply-revision.ps1` 的输出 `| Out-Null` 且不看退出码，子脚本抛错后主流程仍读 `out/` 里上一次的 plan/apply 回包，打印出像模像样的 `Written : True`。现改为：运行前先删本单旧的 plan/apply/report，逐个检查 `$LASTEXITCODE` 和产物存在性，失败即抛错并带出子脚本原始报错。
+    - **独立 worktree 的 CRLF 陷阱**：全局 `core.autocrlf=true` 时新建的 worktree 会把文本文件检出成 CRLF，夹具 `.eprj3` 的 SHA256 随之从 `DF3C406F…` 变成另一个值；要在干净基线上复跑哈希一致的验证，先在该仓库 `git config core.autocrlf false` 再检出一份 LF 工作区。
+
 ## 6 一句话总结
 
 CLI 够用，但它不是「你想怎么改就怎么改」的通用写接口：**能改什么由它的容差判定说了算**。所以本项目的设计原则是——把「能自动做的」做干净（读、比、报告），把「不确定的」显式交回人（review 项、封装变化、被拒原因）。

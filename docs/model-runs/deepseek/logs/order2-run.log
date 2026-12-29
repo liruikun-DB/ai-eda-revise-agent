@@ -1,0 +1,11 @@
+[order] REV-20261220-02 · 目标 U1 · 候选 C6186
+[order] 请求：成本压一下，U1 能不能换成嘉立创基础库（Basic Part）的 AMS1117？封装还是 SOT-223。
+
+Order   : REV-20261220-02
+Plan    : D:/LCEDA/model-run-deepseek/ai-eda-revise-agent/out/REV-20261220-02-plan.json
+Apply   : D:/LCEDA/model-run-deepseek/ai-eda-revise-agent/out/REV-20261220-02-apply.json
+Report  : docs/reports/REV-20261220-02.md
+Written : False
+Code    : REPLACE_REJECTED
+
+

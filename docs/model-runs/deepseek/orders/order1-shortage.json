@@ -1,0 +1,15 @@
+{
+  "orderId": "REV-20261220-01",
+  "request": "客户说 U1 那颗 AMS1117-3.3（C2891839）原厂缺货，让我们换一颗 SOT-223 的替代料，不许改板也不许改连线。",
+  "target": "U1",
+  "candidates": ["C5205141", "C6186"],
+  "apply": "C5205141",
+  "model": {
+    "vendor": "DeepSeek（深度求索）",
+    "model": "DeepSeek V4.1 Flash",
+    "version": "V4.1 Flash",
+    "surface": "桌面客户端（豆包客户端切换模型）会话内推理（本地电脑 Agent 模式），用于把自然语言请求翻译成上面的改版单",
+    "versionExposed": true,
+    "versionSource": "screenshots/model-selector-deepseek-v41-flash.png"
+  }
+}

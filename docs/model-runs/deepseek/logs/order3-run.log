@@ -1,0 +1,11 @@
+[order] REV-20261220-03 · 目标 U1 · 候选 C725791
+[order] 请求：客户 BOM 上写的是 TP4057（C725791），说就用这个替换 U1，你直接改。
+
+Order   : REV-20261220-03
+Plan    : D:/LCEDA/model-run-deepseek/ai-eda-revise-agent/out/REV-20261220-03-plan.json
+Apply   : D:/LCEDA/model-run-deepseek/ai-eda-revise-agent/out/REV-20261220-03-apply.json
+Report  : docs/reports/REV-20261220-03.md
+Written : False
+Code    : PRECHECK_INCOMPATIBLE
+
+
