@@ -1,0 +1,65 @@
+{
+  "exportedAt": "2026-12-29T14:42:55.95Z",
+  "project": {
+    "uuid": "1f39dd7b0e90da38d50f7f6e870539e6cc227f48d3d32694f526ae0e243d5bf6",
+    "friendlyName": "DeepSeek555"
+  },
+  "dfm": {
+    "available": false,
+    "buildType": "unknown",
+    "reason": "NOT_PRIVATE",
+    "issues": [],
+    "failedItems": null,
+    "warnings": [],
+    "error": null
+  },
+  "manufacturing": {
+    "outDir": "D:/LCEDA/deepseek-board555/ai-eda-revise-agent/tests/deepseek/DeepSeek555/manufacturing",
+    "files": [
+      {
+        "kind": "gerber",
+        "saved": true,
+        "fileName": "ds555_gerber.zip",
+        "size": 39160,
+        "type": "application/zip",
+        "error": null
+      },
+      {
+        "kind": "bom",
+        "saved": true,
+        "fileName": "ds555_bom.xlsx",
+        "size": 7672,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "pnp",
+        "saved": true,
+        "fileName": "ds555_pnp.xlsx",
+        "size": 8788,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8",
+        "error": null
+      },
+      {
+        "kind": "d356a",
+        "saved": true,
+        "fileName": "ds555_d356a.356a",
+        "size": 7837,
+        "type": null,
+        "error": null
+      },
+      {
+        "kind": "pdf",
+        "saved": true,
+        "fileName": "ds555_pdf.pdf",
+        "size": 452241,
+        "type": "pdf",
+        "error": null
+      }
+    ],
+    "bundled": {
+      "available": false,
+      "reason": "getManufactureData 一键打包仅私有化部署版本有效，本机普通构建不支持"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "err": null,
+  "total": 10,
+  "types": {
+    "warn": 10
+  },
+  "byRule": {
+    "NETOBJECTONGRID": 10
+  },
+  "details": [
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "3b58c7f5242a594c",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "LED2"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "be29dabe9f9ef3fe",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "LED3"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "101bd67422177a5b",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "R3"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "725098ec1c63f6be",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "R4"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "90abeeca850bf149",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "GND"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "5f52acaf1fe4b8dd",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "OUT"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "74bf2ed35b0e8ac6",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "STDBY_K"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "d5ffd428deeef50f",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "VIN"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "628c1096449402a0",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "$1N51"
+        }
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "NETOBJECTONGRID",
+      "primitives": [
+        {
+          "primitiveId": "4e97181ef15d9f7c",
+          "sheet": "989b1e3b0e77d5e4",
+          "name": "$1N52"
+        }
+      ]
+    }
+  ]
+}

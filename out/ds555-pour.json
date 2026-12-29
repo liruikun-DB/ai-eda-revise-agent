@@ -1,0 +1,76 @@
+{
+  "region": {
+    "x": -380,
+    "y": 740,
+    "w": 1622,
+    "h": 724
+  },
+  "gndBefore": 0,
+  "delResult": null,
+  "existingPour": 0,
+  "created": [
+    {
+      "id": "ddad3d93ab23b1aa",
+      "layer": 1,
+      "net": "GND",
+      "fill": "solid"
+    },
+    {
+      "id": "3a8d982bd507b36f",
+      "layer": 2,
+      "net": "GND",
+      "fill": "solid"
+    }
+  ],
+  "rebuildErr": null,
+  "rebuiltCount": 2,
+  "poursAfter": [
+    {
+      "id": "ddad3d93ab23b1aa",
+      "layer": 1,
+      "net": "GND",
+      "fillMethod": "solid",
+      "poly": [
+        "R",
+        -380,
+        740,
+        1622,
+        724,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3a8d982bd507b36f",
+      "layer": 2,
+      "net": "GND",
+      "fillMethod": "solid",
+      "poly": [
+        "R",
+        -380,
+        740,
+        1622,
+        724,
+        0,
+        0
+      ]
+    }
+  ],
+  "pouredCount": 2,
+  "fills": [
+    {
+      "layer": 1,
+      "total": 58,
+      "solid": 4
+    },
+    {
+      "layer": 2,
+      "total": 4,
+      "solid": 1
+    }
+  ],
+  "saved": true,
+  "gndLinesLeft": 54,
+  "lineCount": 133,
+  "viaCount": 6
+}

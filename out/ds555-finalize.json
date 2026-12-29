@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-29T14:42:03.978Z",
+  "project": "DeepSeek555",
+  "counts": {
+    "components": 19,
+    "lines": 133,
+    "linesByLayer": {
+      "1": 125,
+      "2": 8
+    },
+    "vias": 6,
+    "pours": 2,
+    "poured": 2,
+    "outlines": 1
+  },
+  "pours": [
+    {
+      "id": "ddad3d93ab23b1aa",
+      "layer": 1,
+      "net": "GND",
+      "fillMethod": "solid",
+      "fills": 0
+    },
+    {
+      "id": "3a8d982bd507b36f",
+      "layer": 2,
+      "net": "GND",
+      "fillMethod": "solid",
+      "fills": 0
+    }
+  ],
+  "outlinePolys": [
+    null
+  ],
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798555312460,
+    "error": null
+  },
+  "shots": {
+    "top": {
+      "saved": true,
+      "fileName": "ds555-poured-top.png",
+      "size": 278779,
+      "error": null
+    },
+    "schematic": {
+      "saved": true,
+      "size": 219277,
+      "error": null
+    }
+  }
+}

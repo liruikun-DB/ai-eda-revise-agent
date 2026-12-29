@@ -86,6 +86,7 @@ docs/复现说明.md              环境准备、命令、预期输出、常见�
 docs/模型接入记录.md           模型侧实测记录与接入方式
 docs/model-runs/doubao/       豆包可复现运行记录（提示词/原始输出/日志/回包/报告/截图/SHA256）
 docs/model-runs/deepseek/     DeepSeek V4.1 Flash 可复现运行记录（同上结构）
+docs/DeepSeek555-画板实录.md   DeepSeek V4.1 Flash 会话从 spec 复刻 555 板的实录、截图与缺口
 docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（36 条）
 docs/视频交付说明-v4.md        v4 宣发片改了什么、真实数据证据、口径、复现命令
 docs/reports/                3 个案例 + 3 张改版单的改版报告
@@ -105,6 +106,7 @@ scripts/
   js/                        实际注入编辑器的脚本（_prelude / _lib-design / 业务）
     build-pcb.js             PCB 侧链路：importChanges / 板框确保 / startAutoRouting 轮询 / DRC / 截图
 tests/
+  deepseek/DeepSeek555/         DeepSeek 会话从 spec 复刻的 555 呼吸灯板（工程 + 制造资料 + 截图，实录见 docs/DeepSeek555-画板实录.md）
   fixtures/ldo-board.spec.json   夹具规格（5V→3.3V LDO，6 器件 4 网络）
   fixtures/ReviseFixture_LDO/    干净的测试工程
   b3-demo/                       PCB 最小闭环演示工程副本（布线 + 制造资料 + 截图）
