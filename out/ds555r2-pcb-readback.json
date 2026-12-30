@@ -1,0 +1,197 @@
+{
+  "board": "Board1",
+  "pours": [
+    {
+      "net": "GND",
+      "layer": 1,
+      "fill": "solid",
+      "priority": 1,
+      "lineWidth": 0.2,
+      "silos": false,
+      "poly": [
+        "R",
+        -380,
+        740,
+        1622,
+        724,
+        0,
+        0
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "fill": "solid",
+      "priority": 1,
+      "lineWidth": 0.2,
+      "silos": false,
+      "poly": [
+        "R",
+        -380,
+        740,
+        1622,
+        724,
+        0,
+        0
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "net": "GND",
+      "x": 419.7,
+      "y": 725.2,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "CHRG_K",
+      "x": -119.7,
+      "y": 691.5,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "CHRG_K",
+      "x": 18.1,
+      "y": 589.6,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "GND",
+      "x": 681.7,
+      "y": 423.3,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "VIN",
+      "x": -91.2,
+      "y": 630.5,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "VIN",
+      "x": -124.2,
+      "y": 415.8,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "OUT",
+      "x": 660.8,
+      "y": 525.1,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "OUT",
+      "x": 762.5,
+      "y": 420.9,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    }
+  ],
+  "lineByNet": {
+    "$1N52": {
+      "count": 1,
+      "widths": {
+        "10": 1
+      }
+    },
+    "GND": {
+      "count": 58,
+      "widths": {
+        "10": 58
+      }
+    },
+    "$1N51": {
+      "count": 1,
+      "widths": {
+        "10": 1
+      }
+    },
+    "STDBY_K": {
+      "count": 6,
+      "widths": {
+        "10": 6
+      }
+    },
+    "$1N50": {
+      "count": 1,
+      "widths": {
+        "10": 1
+      }
+    },
+    "CHRG_K": {
+      "count": 9,
+      "widths": {
+        "10": 9
+      }
+    },
+    "VIN": {
+      "count": 29,
+      "widths": {
+        "10": 29
+      }
+    },
+    "$1N53": {
+      "count": 6,
+      "widths": {
+        "10": 6
+      }
+    },
+    "$1N54": {
+      "count": 6,
+      "widths": {
+        "10": 6
+      }
+    },
+    "CTRL": {
+      "count": 4,
+      "widths": {
+        "10": 4
+      }
+    },
+    "TIMER": {
+      "count": 7,
+      "widths": {
+        "10": 7
+      }
+    },
+    "PROG": {
+      "count": 2,
+      "widths": {
+        "10": 2
+      }
+    },
+    "BAT": {
+      "count": 15,
+      "widths": {
+        "10": 15
+      }
+    },
+    "DISCH": {
+      "count": 4,
+      "widths": {
+        "10": 4
+      }
+    },
+    "OUT": {
+      "count": 6,
+      "widths": {
+        "10": 6
+      }
+    }
+  }
+}

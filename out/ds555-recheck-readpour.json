@@ -1,0 +1,181 @@
+{
+  "board": "Board1",
+  "pours": [
+    {
+      "net": "GND",
+      "layer": 1,
+      "fill": "solid",
+      "priority": 1,
+      "lineWidth": 0.2,
+      "silos": false,
+      "poly": [
+        "R",
+        -380,
+        740,
+        1622,
+        724,
+        0,
+        0
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "fill": "solid",
+      "priority": 1,
+      "lineWidth": 0.2,
+      "silos": false,
+      "poly": [
+        "R",
+        -380,
+        740,
+        1622,
+        724,
+        0,
+        0
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "net": "GND",
+      "x": 419.7,
+      "y": 725.2,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "CHRG_K",
+      "x": -104.7,
+      "y": 691.5,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "CHRG_K",
+      "x": 452.5,
+      "y": 255,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "GND",
+      "x": 681.7,
+      "y": 423.3,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "OUT",
+      "x": 660.8,
+      "y": 525.1,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    },
+    {
+      "net": "OUT",
+      "x": 762.5,
+      "y": 420.9,
+      "hole": 12,
+      "dia": 24,
+      "type": 0
+    }
+  ],
+  "lineByNet": {
+    "$1N52": {
+      "count": 1,
+      "widths": {
+        "10": 1
+      }
+    },
+    "GND": {
+      "count": 54,
+      "widths": {
+        "10": 54
+      }
+    },
+    "$1N51": {
+      "count": 1,
+      "widths": {
+        "10": 1
+      }
+    },
+    "STDBY_K": {
+      "count": 6,
+      "widths": {
+        "10": 6
+      }
+    },
+    "$1N50": {
+      "count": 1,
+      "widths": {
+        "10": 1
+      }
+    },
+    "TIMER": {
+      "count": 7,
+      "widths": {
+        "10": 7
+      }
+    },
+    "$1N53": {
+      "count": 2,
+      "widths": {
+        "10": 2
+      }
+    },
+    "DISCH": {
+      "count": 4,
+      "widths": {
+        "10": 4
+      }
+    },
+    "BAT": {
+      "count": 15,
+      "widths": {
+        "10": 15
+      }
+    },
+    "PROG": {
+      "count": 2,
+      "widths": {
+        "10": 2
+      }
+    },
+    "VIN": {
+      "count": 23,
+      "widths": {
+        "10": 23
+      }
+    },
+    "$1N54": {
+      "count": 2,
+      "widths": {
+        "10": 2
+      }
+    },
+    "CTRL": {
+      "count": 4,
+      "widths": {
+        "10": 4
+      }
+    },
+    "CHRG_K": {
+      "count": 5,
+      "widths": {
+        "10": 5
+      }
+    },
+    "OUT": {
+      "count": 6,
+      "widths": {
+        "10": 6
+      }
+    }
+  }
+}

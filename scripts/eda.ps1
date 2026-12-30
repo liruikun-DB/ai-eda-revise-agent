@@ -88,7 +88,7 @@ function Invoke-EdaProject {
     $tmo = 180000
     if ($Script.ContainsKey('TimeoutMs') -and $Script.TimeoutMs) { $tmo = $Script.TimeoutMs }
     # 无头会话偶发瞬断（客户端后台服务正在重启时会话被关闭），清理残留后重试，避免整条改版链被一次抖动打断
-    $transient = 'SESSION_CLOSED|SERVER_SHUTTING_DOWN|未装载完成|返回非 JSON'
+    $transient = 'SESSION_CLOSED|closed-externally|SERVER_SHUTTING_DOWN|未装载完成|返回非 JSON'
     $maxAttempts = 3
     for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
         $sid = $null

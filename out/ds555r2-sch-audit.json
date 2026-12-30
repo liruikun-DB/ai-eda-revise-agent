@@ -1,0 +1,2968 @@
+{
+  "counts": {
+    "comps": 19,
+    "boxes": 0,
+    "titles": 0,
+    "labels": 49,
+    "flagLabels": 0,
+    "deviceLabels": 38,
+    "pinLabels": 58,
+    "wires": 54
+  },
+  "issues": {
+    "titleOverlapComp": [],
+    "labelOverlapComp": [
+      "DISCH × R6",
+      "PROG × R1",
+      "PROG × U1",
+      "TIMER × C3",
+      "TIMER × U2"
+    ],
+    "labelNearComp": [
+      "CTRL 贴 C4 h gap=1.2"
+    ],
+    "labelOverlapWire": [
+      "B12 压线 e49281f4 net=GND",
+      "A12 压线 a87d2f64 net=GND"
+    ],
+    "labelOverlapFlag": [],
+    "labelOverlapLabel": [],
+    "labelBorderTight": [],
+    "labelOutsideBox": [
+      "BAT anchor=(180,320)",
+      "BAT anchor=(90,325)",
+      "BAT anchor=(470,250)",
+      "BAT anchor=(490,550)",
+      "BAT anchor=(530,320)",
+      "BAT anchor=(660,350)",
+      "CHRG_K anchor=(760,630)",
+      "CHRG_K anchor=(490,570)",
+      "CTRL anchor=(740,320)",
+      "CTRL anchor=(660,320)",
+      "DISCH anchor=(530,250)",
+      "DISCH anchor=(570,250)",
+      "DISCH anchor=(660,340)",
+      "GND anchor=(315,550)",
+      "GND anchor=(240,320)",
+      "GND anchor=(730,250)",
+      "GND anchor=(800,320)",
+      "GND anchor=(195,550)",
+      "GND anchor=(195,560)",
+      "GND anchor=(195,570)",
+      "GND anchor=(195,580)",
+      "GND anchor=(95,570)",
+      "GND anchor=(95,560)",
+      "GND anchor=(90,315)",
+      "GND anchor=(1050,338)",
+      "GND anchor=(355,570)",
+      "GND anchor=(20,590)",
+      "GND anchor=(20,540)",
+      "GND anchor=(370,580)",
+      "GND anchor=(370,560)",
+      "GND anchor=(490,590)",
+      "GND anchor=(530,350)",
+      "OUT anchor=(870,338)",
+      "OUT anchor=(530,330)",
+      "PROG anchor=(295,570)",
+      "PROG anchor=(370,570)",
+      "STDBY_K anchor=(760,538)",
+      "STDBY_K anchor=(490,560)",
+      "TIMER anchor=(670,250)",
+      "TIMER anchor=(630,250)",
+      "TIMER anchor=(530,340)",
+      "TIMER anchor=(660,330)",
+      "VIN anchor=(255,550)",
+      "VIN anchor=(95,580)",
+      "VIN anchor=(95,550)",
+      "VIN anchor=(590,630)",
+      "VIN anchor=(590,538)",
+      "VIN anchor=(370,550)",
+      "VIN anchor=(490,580)"
+    ],
+    "compOutsideBox": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "J1",
+      "J2",
+      "LED1",
+      "LED2",
+      "LED3",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "U1",
+      "U2"
+    ],
+    "titleInOtherBox": [],
+    "boxOverlapBox": [],
+    "titleOverlapTitle": [],
+    "ownLabelOverlapComp": [
+      "Designator \"J1\" × J1 本体",
+      "Designator \"J2\" × J2 本体",
+      "Name \"={Value}\" × R4 本体",
+      "Designator \"U1\" × U1 本体",
+      "Designator \"U2\" × U2 本体"
+    ],
+    "ownLabelBorderTight": [],
+    "ownLabelOutsideBox": [
+      "Designator \"C1\" C1 anchor=(275,560)",
+      "Name \"={Value}\" C1 anchor=(275,530)",
+      "Designator \"C2\" C2 anchor=(200,330)",
+      "Name \"={Value}\" C2 anchor=(200,300)",
+      "Designator \"C3\" C3 anchor=(690,260)",
+      "Name \"={Value}\" C3 anchor=(690,230)",
+      "Designator \"C4\" C4 anchor=(760,330)",
+      "Name \"={Value}\" C4 anchor=(760,300)",
+      "Designator \"J1\" J1 anchor=(115,600)",
+      "Name \"={Manufacturer Part}\" J1 anchor=(115,520)",
+      "Designator \"J2\" J2 anchor=(110,335)",
+      "Name \"={Manufacturer Part}\" J2 anchor=(110,295)",
+      "Name \"={Manufacturer Part}\" LED1 anchor=(725,605)",
+      "Designator \"LED1\" LED1 anchor=(725,640)",
+      "Name \"={Manufacturer Part}\" LED2 anchor=(725,510)",
+      "Designator \"LED2\" LED2 anchor=(725,550)",
+      "Name \"={Manufacturer Part}\" LED3 anchor=(1015,310)",
+      "Designator \"LED3\" LED3 anchor=(1015,350)",
+      "Designator \"R1\" R1 anchor=(315,575)",
+      "Name \"={Value}\" R1 anchor=(315,555)",
+      "Designator \"R2\" R2 anchor=(610,635)",
+      "Name \"={Value}\" R2 anchor=(610,615)",
+      "Designator \"R3\" R3 anchor=(610,545)",
+      "Name \"={Value}\" R3 anchor=(610,525)",
+      "Designator \"R4\" R4 anchor=(890,345)",
+      "Name \"={Value}\" R4 anchor=(890,325)",
+      "Name \"={Value}\" R5 anchor=(490,235)",
+      "Designator \"R5\" R5 anchor=(490,255)",
+      "Name \"={Value}\" R6 anchor=(590,235)",
+      "Designator \"R6\" R6 anchor=(590,255)",
+      "Designator \"R7\" R7 anchor=(40,595)",
+      "Name \"={Value}\" R7 anchor=(40,575)",
+      "Designator \"R8\" R8 anchor=(40,545)",
+      "Name \"={Value}\" R8 anchor=(40,525)",
+      "Designator \"U1\" U1 anchor=(390,600)",
+      "Name \"={Manufacturer Part}\" U1 anchor=(390,530)",
+      "Designator \"U2\" U2 anchor=(550,360)",
+      "Name \"={Manufacturer Part}\" U2 anchor=(550,300)"
+    ]
+  },
+  "geometry": {
+    "comps": [
+      {
+        "id": "3f4ff56cb5decb54",
+        "ref": "C1",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 274.5,
+          "maxX": 295.5,
+          "minY": 541.5,
+          "maxY": 558.5
+        }
+      },
+      {
+        "id": "6b88e53ee6fb412c",
+        "ref": "C2",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 199.5,
+          "maxX": 220.5,
+          "minY": 311.5,
+          "maxY": 328.5
+        }
+      },
+      {
+        "id": "540d2edee18394d0",
+        "ref": "C3",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 689.5,
+          "maxX": 710.5,
+          "minY": 241.5,
+          "maxY": 258.5
+        }
+      },
+      {
+        "id": "8d6fd5d893a55bfb",
+        "ref": "C4",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 759.5,
+          "maxX": 780.5,
+          "minY": 311.5,
+          "maxY": 328.5
+        }
+      },
+      {
+        "id": "426d0d4cde1b027d",
+        "ref": "J1",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 114.5,
+          "maxX": 175.5,
+          "minY": 529.5,
+          "maxY": 600.5
+        }
+      },
+      {
+        "id": "69e57c8f0b3d7871",
+        "ref": "J2",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 109.5,
+          "maxX": 130.5,
+          "minY": 304.5,
+          "maxY": 335.5
+        }
+      },
+      {
+        "id": "cebdd2321e84b785",
+        "ref": "LED1",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 724.5,
+          "maxX": 745.5,
+          "minY": 612.5,
+          "maxY": 638.5
+        }
+      },
+      {
+        "id": "296f046780f37f7c",
+        "ref": "LED2",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 724.5,
+          "maxX": 745.5,
+          "minY": 520.5,
+          "maxY": 546.5
+        }
+      },
+      {
+        "id": "4e0f99452aabb7de",
+        "ref": "LED3",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 1014.5,
+          "maxX": 1035.5,
+          "minY": 320.5,
+          "maxY": 346.5
+        }
+      },
+      {
+        "id": "165a8732d3e206ed",
+        "ref": "R1",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 314.5,
+          "maxX": 335.5,
+          "minY": 565.5,
+          "maxY": 574.5
+        }
+      },
+      {
+        "id": "ce68e8b555349725",
+        "ref": "R2",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 609.5,
+          "maxX": 630.5,
+          "minY": 625.5,
+          "maxY": 634.5
+        }
+      },
+      {
+        "id": "7337fb96c76493ac",
+        "ref": "R3",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 609.5,
+          "maxX": 630.5,
+          "minY": 533.5,
+          "maxY": 542.5
+        }
+      },
+      {
+        "id": "898334a2729bde2c",
+        "ref": "R4",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 889.5,
+          "maxX": 910.5,
+          "minY": 332.5,
+          "maxY": 343.5
+        }
+      },
+      {
+        "id": "27c98af4f3b1ad7f",
+        "ref": "R5",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 489.5,
+          "maxX": 510.5,
+          "minY": 245.5,
+          "maxY": 254.5
+        }
+      },
+      {
+        "id": "dbb56019e0113f49",
+        "ref": "R6",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 589.5,
+          "maxX": 610.5,
+          "minY": 245.5,
+          "maxY": 254.5
+        }
+      },
+      {
+        "id": "93e14c007062a191",
+        "ref": "R7",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 39.5,
+          "maxX": 60.5,
+          "minY": 585.5,
+          "maxY": 594.5
+        }
+      },
+      {
+        "id": "6cee08139e4f764d",
+        "ref": "R8",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 39.5,
+          "maxX": 60.5,
+          "minY": 535.5,
+          "maxY": 544.5
+        }
+      },
+      {
+        "id": "f0e40cf42fa3da85",
+        "ref": "U1",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 389.5,
+          "maxX": 470.5,
+          "minY": 539.5,
+          "maxY": 600.5
+        }
+      },
+      {
+        "id": "03c7817a8678236f",
+        "ref": "U2",
+        "net": "",
+        "type": "part",
+        "bbox": {
+          "minX": 549.5,
+          "maxX": 640.5,
+          "minY": 309.5,
+          "maxY": 360.5
+        }
+      }
+    ],
+    "boxes": [],
+    "titles": [],
+    "labels": [
+      {
+        "id": "c2a3255e16847194",
+        "parent": "20cf8fdbd0cb5f47",
+        "key": "Name",
+        "value": "BAT",
+        "x": 180,
+        "y": 320,
+        "bb": {
+          "minX": 180,
+          "maxX": 193.09423828125,
+          "minY": 320,
+          "maxY": 328
+        }
+      },
+      {
+        "id": "7a3578e40c6f6d59",
+        "parent": "e10e63095342f370",
+        "key": "Name",
+        "value": "BAT",
+        "x": 90,
+        "y": 325,
+        "bb": {
+          "minX": 90,
+          "maxX": 103.09423828125,
+          "minY": 325,
+          "maxY": 333
+        }
+      },
+      {
+        "id": "0164fe70cc14c2f3",
+        "parent": "fb8f8736b34db44a",
+        "key": "Name",
+        "value": "BAT",
+        "x": 470,
+        "y": 250,
+        "bb": {
+          "minX": 470,
+          "maxX": 483.09423828125,
+          "minY": 250,
+          "maxY": 258
+        }
+      },
+      {
+        "id": "255839fe1744478b",
+        "parent": "40675d538dea444c",
+        "key": "Name",
+        "value": "BAT",
+        "x": 490,
+        "y": 550,
+        "bb": {
+          "minX": 490,
+          "maxX": 503.09423828125,
+          "minY": 550,
+          "maxY": 558
+        }
+      },
+      {
+        "id": "2661125f8bd8d852",
+        "parent": "7690ec801e816ae1",
+        "key": "Name",
+        "value": "BAT",
+        "x": 530,
+        "y": 320,
+        "bb": {
+          "minX": 530,
+          "maxX": 543.09423828125,
+          "minY": 320,
+          "maxY": 328
+        }
+      },
+      {
+        "id": "43282c01d06f5cf2",
+        "parent": "42fb8a1a603a7c96",
+        "key": "Name",
+        "value": "BAT",
+        "x": 660,
+        "y": 350,
+        "bb": {
+          "minX": 660,
+          "maxX": 673.09423828125,
+          "minY": 350,
+          "maxY": 358
+        }
+      },
+      {
+        "id": "e323f5c3ab394108",
+        "parent": "83bb8776a4baad10",
+        "key": "Name",
+        "value": "CHRG_K",
+        "x": 760,
+        "y": 630,
+        "bb": {
+          "minX": 760,
+          "maxX": 789.17236328125,
+          "minY": 630,
+          "maxY": 638
+        }
+      },
+      {
+        "id": "2ef823c8dd7dcdbe",
+        "parent": "0e6820ee06caa14d",
+        "key": "Name",
+        "value": "CHRG_K",
+        "x": 490,
+        "y": 570,
+        "bb": {
+          "minX": 490,
+          "maxX": 519.17236328125,
+          "minY": 570,
+          "maxY": 578
+        }
+      },
+      {
+        "id": "67357ac37b7bd3cf",
+        "parent": "8e1f29187194841f",
+        "key": "Name",
+        "value": "CTRL",
+        "x": 740,
+        "y": 320,
+        "bb": {
+          "minX": 740,
+          "maxX": 758.279296875,
+          "minY": 320,
+          "maxY": 328
+        }
+      },
+      {
+        "id": "5af680a8455a6b60",
+        "parent": "3799a7d6c1e40ff6",
+        "key": "Name",
+        "value": "CTRL",
+        "x": 660,
+        "y": 320,
+        "bb": {
+          "minX": 660,
+          "maxX": 678.279296875,
+          "minY": 320,
+          "maxY": 328
+        }
+      },
+      {
+        "id": "d37750cc10d65a8f",
+        "parent": "8b0119ea924bc78d",
+        "key": "Name",
+        "value": "DISCH",
+        "x": 530,
+        "y": 250,
+        "bb": {
+          "minX": 530,
+          "maxX": 551.779296875,
+          "minY": 250,
+          "maxY": 258
+        }
+      },
+      {
+        "id": "1011b94cf05b49f5",
+        "parent": "c49ece9b5d249650",
+        "key": "Name",
+        "value": "DISCH",
+        "x": 570,
+        "y": 250,
+        "bb": {
+          "minX": 570,
+          "maxX": 591.779296875,
+          "minY": 250,
+          "maxY": 258
+        }
+      },
+      {
+        "id": "7efcb11fe9806ab3",
+        "parent": "7d466db9b603a78d",
+        "key": "Name",
+        "value": "DISCH",
+        "x": 660,
+        "y": 340,
+        "bb": {
+          "minX": 660,
+          "maxX": 681.779296875,
+          "minY": 340,
+          "maxY": 348
+        }
+      },
+      {
+        "id": "fae481e9913b27dc",
+        "parent": "8ef7f66cfad44efd",
+        "key": "Name",
+        "value": "GND",
+        "x": 315,
+        "y": 550,
+        "bb": {
+          "minX": 315,
+          "maxX": 330.55517578125,
+          "minY": 550,
+          "maxY": 558
+        }
+      },
+      {
+        "id": "bf364c1d594f0b10",
+        "parent": "01d540f4a5865708",
+        "key": "Name",
+        "value": "GND",
+        "x": 240,
+        "y": 320,
+        "bb": {
+          "minX": 240,
+          "maxX": 255.55517578125,
+          "minY": 320,
+          "maxY": 328
+        }
+      },
+      {
+        "id": "8d1aeb39db250792",
+        "parent": "b7e8a67a868d7837",
+        "key": "Name",
+        "value": "GND",
+        "x": 730,
+        "y": 250,
+        "bb": {
+          "minX": 730,
+          "maxX": 745.55517578125,
+          "minY": 250,
+          "maxY": 258
+        }
+      },
+      {
+        "id": "e528c612b988fa5b",
+        "parent": "f58a050da12252b1",
+        "key": "Name",
+        "value": "GND",
+        "x": 800,
+        "y": 320,
+        "bb": {
+          "minX": 800,
+          "maxX": 815.55517578125,
+          "minY": 320,
+          "maxY": 328
+        }
+      },
+      {
+        "id": "cb5408afd27b9eef",
+        "parent": "d4bbf62dd8a4ba44",
+        "key": "Name",
+        "value": "GND",
+        "x": 195,
+        "y": 550,
+        "bb": {
+          "minX": 195,
+          "maxX": 210.55517578125,
+          "minY": 550,
+          "maxY": 558
+        }
+      },
+      {
+        "id": "85a19f7f428259ae",
+        "parent": "d6dd3a2697060191",
+        "key": "Name",
+        "value": "GND",
+        "x": 195,
+        "y": 560,
+        "bb": {
+          "minX": 195,
+          "maxX": 210.55517578125,
+          "minY": 560,
+          "maxY": 568
+        }
+      },
+      {
+        "id": "e31fe866cfe6da53",
+        "parent": "1243c84e4f82ff97",
+        "key": "Name",
+        "value": "GND",
+        "x": 195,
+        "y": 570,
+        "bb": {
+          "minX": 195,
+          "maxX": 210.55517578125,
+          "minY": 570,
+          "maxY": 578
+        }
+      },
+      {
+        "id": "36f5a5c3c89d4cce",
+        "parent": "15fe19e45f77981d",
+        "key": "Name",
+        "value": "GND",
+        "x": 195,
+        "y": 580,
+        "bb": {
+          "minX": 195,
+          "maxX": 210.55517578125,
+          "minY": 580,
+          "maxY": 588
+        }
+      },
+      {
+        "id": "20b595171a5103a1",
+        "parent": "a87d2f64269499c0",
+        "key": "Name",
+        "value": "GND",
+        "x": 95,
+        "y": 570,
+        "bb": {
+          "minX": 95,
+          "maxX": 110.55517578125,
+          "minY": 570,
+          "maxY": 578
+        }
+      },
+      {
+        "id": "ed7603bcf54a837b",
+        "parent": "e49281f4cc14110d",
+        "key": "Name",
+        "value": "GND",
+        "x": 95,
+        "y": 560,
+        "bb": {
+          "minX": 95,
+          "maxX": 110.55517578125,
+          "minY": 560,
+          "maxY": 568
+        }
+      },
+      {
+        "id": "e51593df76561d02",
+        "parent": "6782e77f9128217e",
+        "key": "Name",
+        "value": "GND",
+        "x": 90,
+        "y": 315,
+        "bb": {
+          "minX": 90,
+          "maxX": 105.55517578125,
+          "minY": 315,
+          "maxY": 323
+        }
+      },
+      {
+        "id": "2e000316d0355018",
+        "parent": "0e7d1bbfd96c681a",
+        "key": "Name",
+        "value": "GND",
+        "x": 1050,
+        "y": 338,
+        "bb": {
+          "minX": 1050,
+          "maxX": 1065.55517578125,
+          "minY": 338,
+          "maxY": 346
+        }
+      },
+      {
+        "id": "5b05cda02c6c6a2b",
+        "parent": "d78f5eff90c7390c",
+        "key": "Name",
+        "value": "GND",
+        "x": 355,
+        "y": 570,
+        "bb": {
+          "minX": 355,
+          "maxX": 370.55517578125,
+          "minY": 570,
+          "maxY": 578
+        }
+      },
+      {
+        "id": "648fb58be398e899",
+        "parent": "066b1d4e68992e31",
+        "key": "Name",
+        "value": "GND",
+        "x": 20,
+        "y": 590,
+        "bb": {
+          "minX": 20,
+          "maxX": 35.55517578125,
+          "minY": 590,
+          "maxY": 598
+        }
+      },
+      {
+        "id": "9b1e386f2573647c",
+        "parent": "8443bf80c095b7e2",
+        "key": "Name",
+        "value": "GND",
+        "x": 20,
+        "y": 540,
+        "bb": {
+          "minX": 20,
+          "maxX": 35.55517578125,
+          "minY": 540,
+          "maxY": 548
+        }
+      },
+      {
+        "id": "e39fbe0304fe52a3",
+        "parent": "f7a37e057c24e456",
+        "key": "Name",
+        "value": "GND",
+        "x": 370,
+        "y": 580,
+        "bb": {
+          "minX": 370,
+          "maxX": 385.55517578125,
+          "minY": 580,
+          "maxY": 588
+        }
+      },
+      {
+        "id": "bf20a4dd16f62208",
+        "parent": "19af521247064501",
+        "key": "Name",
+        "value": "GND",
+        "x": 370,
+        "y": 560,
+        "bb": {
+          "minX": 370,
+          "maxX": 385.55517578125,
+          "minY": 560,
+          "maxY": 568
+        }
+      },
+      {
+        "id": "38894fe8c2edfc54",
+        "parent": "afbe9803abe167b3",
+        "key": "Name",
+        "value": "GND",
+        "x": 490,
+        "y": 590,
+        "bb": {
+          "minX": 490,
+          "maxX": 505.55517578125,
+          "minY": 590,
+          "maxY": 598
+        }
+      },
+      {
+        "id": "9a4beda7e5deadd6",
+        "parent": "d3b57599b7a228db",
+        "key": "Name",
+        "value": "GND",
+        "x": 530,
+        "y": 350,
+        "bb": {
+          "minX": 530,
+          "maxX": 545.55517578125,
+          "minY": 350,
+          "maxY": 358
+        }
+      },
+      {
+        "id": "db9184e987c4d922",
+        "parent": "964ee0d1a5a7cdf6",
+        "key": "Name",
+        "value": "OUT",
+        "x": 870,
+        "y": 338,
+        "bb": {
+          "minX": 870,
+          "maxX": 884.77587890625,
+          "minY": 338,
+          "maxY": 346
+        }
+      },
+      {
+        "id": "c3a0d6097327cf46",
+        "parent": "fe5ae04f4d05670f",
+        "key": "Name",
+        "value": "OUT",
+        "x": 530,
+        "y": 330,
+        "bb": {
+          "minX": 530,
+          "maxX": 544.77587890625,
+          "minY": 330,
+          "maxY": 338
+        }
+      },
+      {
+        "id": "44420b71f174b4f7",
+        "parent": "37f57a7722259051",
+        "key": "Name",
+        "value": "PROG",
+        "x": 295,
+        "y": 570,
+        "bb": {
+          "minX": 295,
+          "maxX": 315.61376953125,
+          "minY": 570,
+          "maxY": 578
+        }
+      },
+      {
+        "id": "328a503c5956386a",
+        "parent": "43e8288009e9c125",
+        "key": "Name",
+        "value": "PROG",
+        "x": 370,
+        "y": 570,
+        "bb": {
+          "minX": 370,
+          "maxX": 390.61376953125,
+          "minY": 570,
+          "maxY": 578
+        }
+      },
+      {
+        "id": "eb391333a4581522",
+        "parent": "7fae727574efffa5",
+        "key": "Name",
+        "value": "STDBY_K",
+        "x": 760,
+        "y": 538,
+        "bb": {
+          "minX": 760,
+          "maxX": 791.89990234375,
+          "minY": 538,
+          "maxY": 546
+        }
+      },
+      {
+        "id": "e3a16600311f4912",
+        "parent": "9dd947bde3f818e9",
+        "key": "Name",
+        "value": "STDBY_K",
+        "x": 490,
+        "y": 560,
+        "bb": {
+          "minX": 490,
+          "maxX": 521.89990234375,
+          "minY": 560,
+          "maxY": 568
+        }
+      },
+      {
+        "id": "42303a99028c5dd2",
+        "parent": "4c6701dde412f2a5",
+        "key": "Name",
+        "value": "TIMER",
+        "x": 670,
+        "y": 250,
+        "bb": {
+          "minX": 670,
+          "maxX": 691.77587890625,
+          "minY": 250,
+          "maxY": 258
+        }
+      },
+      {
+        "id": "3cc2f27050e1627b",
+        "parent": "4225260b88367fa6",
+        "key": "Name",
+        "value": "TIMER",
+        "x": 630,
+        "y": 250,
+        "bb": {
+          "minX": 630,
+          "maxX": 651.77587890625,
+          "minY": 250,
+          "maxY": 258
+        }
+      },
+      {
+        "id": "97393c54e58be293",
+        "parent": "08bef0e106d1ed0c",
+        "key": "Name",
+        "value": "TIMER",
+        "x": 530,
+        "y": 340,
+        "bb": {
+          "minX": 530,
+          "maxX": 551.77587890625,
+          "minY": 340,
+          "maxY": 348
+        }
+      },
+      {
+        "id": "7bee3164c22d57d7",
+        "parent": "9cfa8096069af924",
+        "key": "Name",
+        "value": "TIMER",
+        "x": 660,
+        "y": 330,
+        "bb": {
+          "minX": 660,
+          "maxX": 681.77587890625,
+          "minY": 330,
+          "maxY": 338
+        }
+      },
+      {
+        "id": "167f368f2d74fb09",
+        "parent": "c7583e176c98a4c4",
+        "key": "Name",
+        "value": "VIN",
+        "x": 255,
+        "y": 550,
+        "bb": {
+          "minX": 255,
+          "maxX": 266.6689453125,
+          "minY": 550,
+          "maxY": 558
+        }
+      },
+      {
+        "id": "dde319923b1718a9",
+        "parent": "732c26ab3539f902",
+        "key": "Name",
+        "value": "VIN",
+        "x": 95,
+        "y": 580,
+        "bb": {
+          "minX": 95,
+          "maxX": 106.6689453125,
+          "minY": 580,
+          "maxY": 588
+        }
+      },
+      {
+        "id": "9d842bb77387912f",
+        "parent": "1862e9b22fb293cc",
+        "key": "Name",
+        "value": "VIN",
+        "x": 95,
+        "y": 550,
+        "bb": {
+          "minX": 95,
+          "maxX": 106.6689453125,
+          "minY": 550,
+          "maxY": 558
+        }
+      },
+      {
+        "id": "69ae4146194ef13f",
+        "parent": "201e15dd7fb28eab",
+        "key": "Name",
+        "value": "VIN",
+        "x": 590,
+        "y": 630,
+        "bb": {
+          "minX": 590,
+          "maxX": 601.6689453125,
+          "minY": 630,
+          "maxY": 638
+        }
+      },
+      {
+        "id": "3f852d9a0c95b5c9",
+        "parent": "d715944072d91020",
+        "key": "Name",
+        "value": "VIN",
+        "x": 590,
+        "y": 538,
+        "bb": {
+          "minX": 590,
+          "maxX": 601.6689453125,
+          "minY": 538,
+          "maxY": 546
+        }
+      },
+      {
+        "id": "1c002cafacf9707a",
+        "parent": "fce32f80dffbb83c",
+        "key": "Name",
+        "value": "VIN",
+        "x": 370,
+        "y": 550,
+        "bb": {
+          "minX": 370,
+          "maxX": 381.6689453125,
+          "minY": 550,
+          "maxY": 558
+        }
+      },
+      {
+        "id": "40522e7647e7da1f",
+        "parent": "f3b7e9993b0a3bdf",
+        "key": "Name",
+        "value": "VIN",
+        "x": 490,
+        "y": 580,
+        "bb": {
+          "minX": 490,
+          "maxX": 501.6689453125,
+          "minY": 580,
+          "maxY": 588
+        }
+      }
+    ],
+    "flagLabels": [],
+    "deviceLabels": [
+      {
+        "id": "a497331c55dcaa2a",
+        "parent": "3f4ff56cb5decb54",
+        "key": "Designator",
+        "value": "C1",
+        "x": 275,
+        "y": 560,
+        "bb": {
+          "minX": 275,
+          "maxX": 283.9482421875,
+          "minY": 560,
+          "maxY": 568
+        }
+      },
+      {
+        "id": "acca41ccc92020e5",
+        "parent": "3f4ff56cb5decb54",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 275,
+        "y": 530,
+        "bb": {
+          "minX": 275,
+          "maxX": 290.955078125,
+          "minY": 530,
+          "maxY": 538
+        }
+      },
+      {
+        "id": "f8a2c8725f6d9fef",
+        "parent": "6b88e53ee6fb412c",
+        "key": "Designator",
+        "value": "C2",
+        "x": 200,
+        "y": 330,
+        "bb": {
+          "minX": 200,
+          "maxX": 208.9482421875,
+          "minY": 330,
+          "maxY": 338
+        }
+      },
+      {
+        "id": "994068457308f102",
+        "parent": "6b88e53ee6fb412c",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 200,
+        "y": 300,
+        "bb": {
+          "minX": 200,
+          "maxX": 215.955078125,
+          "minY": 300,
+          "maxY": 308
+        }
+      },
+      {
+        "id": "8dd40f30a554dc5a",
+        "parent": "540d2edee18394d0",
+        "key": "Designator",
+        "value": "C3",
+        "x": 690,
+        "y": 260,
+        "bb": {
+          "minX": 690,
+          "maxX": 698.9482421875,
+          "minY": 260,
+          "maxY": 268
+        }
+      },
+      {
+        "id": "d06ed862973bb9af",
+        "parent": "540d2edee18394d0",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 690,
+        "y": 230,
+        "bb": {
+          "minX": 690,
+          "maxX": 705.955078125,
+          "minY": 230,
+          "maxY": 238
+        }
+      },
+      {
+        "id": "c88a619a733c2d15",
+        "parent": "8d6fd5d893a55bfb",
+        "key": "Designator",
+        "value": "C4",
+        "x": 760,
+        "y": 330,
+        "bb": {
+          "minX": 760,
+          "maxX": 768.9482421875,
+          "minY": 330,
+          "maxY": 338
+        }
+      },
+      {
+        "id": "633699b0fc01546d",
+        "parent": "8d6fd5d893a55bfb",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 760,
+        "y": 300,
+        "bb": {
+          "minX": 760,
+          "maxX": 779.84814453125,
+          "minY": 300,
+          "maxY": 308
+        }
+      },
+      {
+        "id": "59d91ad89fcfb138",
+        "parent": "426d0d4cde1b027d",
+        "key": "Designator",
+        "value": "J1",
+        "x": 115,
+        "y": 600,
+        "bb": {
+          "minX": 115,
+          "maxX": 122.39306640625,
+          "minY": 600,
+          "maxY": 608
+        }
+      },
+      {
+        "id": "5982d08aff7ac9f7",
+        "parent": "426d0d4cde1b027d",
+        "key": "Name",
+        "value": "={Manufacturer Part}",
+        "x": 115,
+        "y": 520,
+        "bb": {
+          "minX": 115,
+          "maxX": 182.6826171875,
+          "minY": 520,
+          "maxY": 528
+        }
+      },
+      {
+        "id": "82df98f4b97b17b4",
+        "parent": "69e57c8f0b3d7871",
+        "key": "Designator",
+        "value": "J2",
+        "x": 110,
+        "y": 335,
+        "bb": {
+          "minX": 110,
+          "maxX": 117.39306640625,
+          "minY": 335,
+          "maxY": 343
+        }
+      },
+      {
+        "id": "4c28d0e3702cd370",
+        "parent": "69e57c8f0b3d7871",
+        "key": "Name",
+        "value": "={Manufacturer Part}",
+        "x": 110,
+        "y": 295,
+        "bb": {
+          "minX": 110,
+          "maxX": 162.89990234375,
+          "minY": 295,
+          "maxY": 303
+        }
+      },
+      {
+        "id": "72c93a5a0855e7bd",
+        "parent": "cebdd2321e84b785",
+        "key": "Name",
+        "value": "={Manufacturer Part}",
+        "x": 725,
+        "y": 605,
+        "bb": {
+          "minX": 725,
+          "maxX": 752,
+          "minY": 605,
+          "maxY": 611.75
+        }
+      },
+      {
+        "id": "e36331fdb5c74265",
+        "parent": "cebdd2321e84b785",
+        "key": "Designator",
+        "value": "LED1",
+        "x": 725,
+        "y": 640,
+        "bb": {
+          "minX": 725,
+          "maxX": 738.5,
+          "minY": 640,
+          "maxY": 646.75
+        }
+      },
+      {
+        "id": "f9d90ec844dbc4c3",
+        "parent": "296f046780f37f7c",
+        "key": "Name",
+        "value": "={Manufacturer Part}",
+        "x": 725,
+        "y": 510,
+        "bb": {
+          "minX": 725,
+          "maxX": 752,
+          "minY": 510,
+          "maxY": 516.75
+        }
+      },
+      {
+        "id": "89db6d48d3c7a919",
+        "parent": "296f046780f37f7c",
+        "key": "Designator",
+        "value": "LED2",
+        "x": 725,
+        "y": 550,
+        "bb": {
+          "minX": 725,
+          "maxX": 738.5,
+          "minY": 550,
+          "maxY": 556.75
+        }
+      },
+      {
+        "id": "4e73b2458d45dd71",
+        "parent": "4e0f99452aabb7de",
+        "key": "Name",
+        "value": "={Manufacturer Part}",
+        "x": 1015,
+        "y": 310,
+        "bb": {
+          "minX": 1015,
+          "maxX": 1042,
+          "minY": 310,
+          "maxY": 316.75
+        }
+      },
+      {
+        "id": "536b3f5966961927",
+        "parent": "4e0f99452aabb7de",
+        "key": "Designator",
+        "value": "LED3",
+        "x": 1015,
+        "y": 350,
+        "bb": {
+          "minX": 1015,
+          "maxX": 1028.5,
+          "minY": 350,
+          "maxY": 356.75
+        }
+      },
+      {
+        "id": "6c9a15d3190144c1",
+        "parent": "165a8732d3e206ed",
+        "key": "Designator",
+        "value": "R1",
+        "x": 315,
+        "y": 575,
+        "bb": {
+          "minX": 315,
+          "maxX": 323.9482421875,
+          "minY": 575,
+          "maxY": 583
+        }
+      },
+      {
+        "id": "756539219eba89c9",
+        "parent": "165a8732d3e206ed",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 315,
+        "y": 555,
+        "bb": {
+          "minX": 315,
+          "maxX": 333.4638671875,
+          "minY": 555,
+          "maxY": 563
+        }
+      },
+      {
+        "id": "56943069729d3816",
+        "parent": "ce68e8b555349725",
+        "key": "Designator",
+        "value": "R2",
+        "x": 610,
+        "y": 635,
+        "bb": {
+          "minX": 610,
+          "maxX": 618.9482421875,
+          "minY": 635,
+          "maxY": 643
+        }
+      },
+      {
+        "id": "2e7219bc922e86f5",
+        "parent": "ce68e8b555349725",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 610,
+        "y": 615,
+        "bb": {
+          "minX": 610,
+          "maxX": 622.6259765625,
+          "minY": 615,
+          "maxY": 623
+        }
+      },
+      {
+        "id": "e93b5cc08125d5da",
+        "parent": "7337fb96c76493ac",
+        "key": "Designator",
+        "value": "R3",
+        "x": 610,
+        "y": 545,
+        "bb": {
+          "minX": 610,
+          "maxX": 618.9482421875,
+          "minY": 545,
+          "maxY": 553
+        }
+      },
+      {
+        "id": "67fb54f362dd5dfc",
+        "parent": "7337fb96c76493ac",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 610,
+        "y": 525,
+        "bb": {
+          "minX": 610,
+          "maxX": 622.6259765625,
+          "minY": 525,
+          "maxY": 533
+        }
+      },
+      {
+        "id": "16f16c2dc567fbe2",
+        "parent": "898334a2729bde2c",
+        "key": "Designator",
+        "value": "R4",
+        "x": 890,
+        "y": 345,
+        "bb": {
+          "minX": 890,
+          "maxX": 898.9482421875,
+          "minY": 345,
+          "maxY": 353
+        }
+      },
+      {
+        "id": "440684b5773e40c7",
+        "parent": "898334a2729bde2c",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 890,
+        "y": 325,
+        "bb": {
+          "minX": 890,
+          "maxX": 906.912109375,
+          "minY": 325,
+          "maxY": 333
+        }
+      },
+      {
+        "id": "8aaad097117a4f83",
+        "parent": "27c98af4f3b1ad7f",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 490,
+        "y": 235,
+        "bb": {
+          "minX": 490,
+          "maxX": 507.2335968017578,
+          "minY": 235,
+          "maxY": 241.75
+        }
+      },
+      {
+        "id": "e12d0b147491f183",
+        "parent": "27c98af4f3b1ad7f",
+        "key": "Designator",
+        "value": "R5",
+        "x": 490,
+        "y": 255,
+        "bb": {
+          "minX": 490,
+          "maxX": 497.5548553466797,
+          "minY": 255,
+          "maxY": 261.75
+        }
+      },
+      {
+        "id": "bd99243a6cb319c2",
+        "parent": "dbb56019e0113f49",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 590,
+        "y": 235,
+        "bb": {
+          "minX": 590,
+          "maxX": 607.2335968017578,
+          "minY": 235,
+          "maxY": 241.75
+        }
+      },
+      {
+        "id": "d6aefc4a8a20ba10",
+        "parent": "dbb56019e0113f49",
+        "key": "Designator",
+        "value": "R6",
+        "x": 590,
+        "y": 255,
+        "bb": {
+          "minX": 590,
+          "maxX": 597.5548553466797,
+          "minY": 255,
+          "maxY": 261.75
+        }
+      },
+      {
+        "id": "a2a6b9a668409c57",
+        "parent": "93e14c007062a191",
+        "key": "Designator",
+        "value": "R7",
+        "x": 40,
+        "y": 595,
+        "bb": {
+          "minX": 40,
+          "maxX": 48.9482421875,
+          "minY": 595,
+          "maxY": 603
+        }
+      },
+      {
+        "id": "7a40ae895db47a6b",
+        "parent": "93e14c007062a191",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 40,
+        "y": 575,
+        "bb": {
+          "minX": 40,
+          "maxX": 58.4638671875,
+          "minY": 575,
+          "maxY": 583
+        }
+      },
+      {
+        "id": "4d2a98ef99dbc947",
+        "parent": "6cee08139e4f764d",
+        "key": "Designator",
+        "value": "R8",
+        "x": 40,
+        "y": 545,
+        "bb": {
+          "minX": 40,
+          "maxX": 48.9482421875,
+          "minY": 545,
+          "maxY": 553
+        }
+      },
+      {
+        "id": "929470b45f3b1f20",
+        "parent": "6cee08139e4f764d",
+        "key": "Name",
+        "value": "={Value}",
+        "x": 40,
+        "y": 525,
+        "bb": {
+          "minX": 40,
+          "maxX": 58.4638671875,
+          "minY": 525,
+          "maxY": 533
+        }
+      },
+      {
+        "id": "a4f22671461e967f",
+        "parent": "f0e40cf42fa3da85",
+        "key": "Designator",
+        "value": "U1",
+        "x": 390,
+        "y": 600,
+        "bb": {
+          "minX": 390,
+          "maxX": 398.9482421875,
+          "minY": 600,
+          "maxY": 608
+        }
+      },
+      {
+        "id": "a76c282989a2246e",
+        "parent": "f0e40cf42fa3da85",
+        "key": "Name",
+        "value": "={Manufacturer Part}",
+        "x": 390,
+        "y": 530,
+        "bb": {
+          "minX": 390,
+          "maxX": 414.51708984375,
+          "minY": 530,
+          "maxY": 538
+        }
+      },
+      {
+        "id": "36fb1356766b283e",
+        "parent": "03c7817a8678236f",
+        "key": "Designator",
+        "value": "U2",
+        "x": 550,
+        "y": 360,
+        "bb": {
+          "minX": 550,
+          "maxX": 558.9482421875,
+          "minY": 360,
+          "maxY": 368
+        }
+      },
+      {
+        "id": "38bc2f376ffc6285",
+        "parent": "03c7817a8678236f",
+        "key": "Name",
+        "value": "={Manufacturer Part}",
+        "x": 550,
+        "y": 300,
+        "bb": {
+          "minX": 550,
+          "maxX": 571.4033203125,
+          "minY": 300,
+          "maxY": 308
+        }
+      }
+    ],
+    "pinLabels": [
+      {
+        "id": "393e9cfc4d806e0d",
+        "parent": "426d0d4cde1b027d-e3",
+        "key": "Pin Name",
+        "value": "EP",
+        "x": 171.3,
+        "y": 574.08502,
+        "bb": {
+          "minX": 161.962109375,
+          "maxX": 171.3,
+          "minY": 574.08502,
+          "maxY": 582.08502
+        }
+      },
+      {
+        "id": "ac5b715fe8b4138f",
+        "parent": "426d0d4cde1b027d-e3",
+        "key": "Pin Number",
+        "value": "4",
+        "x": 175.5,
+        "y": 579.08502,
+        "bb": {
+          "minX": 175.5,
+          "maxX": 179.39306640625,
+          "minY": 579.08502,
+          "maxY": 587.08502
+        }
+      },
+      {
+        "id": "86901e31aac99827",
+        "parent": "426d0d4cde1b027d-e7",
+        "key": "Pin Name",
+        "value": "EP",
+        "x": 171.3,
+        "y": 564.08502,
+        "bb": {
+          "minX": 161.962109375,
+          "maxX": 171.3,
+          "minY": 564.08502,
+          "maxY": 572.08502
+        }
+      },
+      {
+        "id": "30d9685234162d82",
+        "parent": "426d0d4cde1b027d-e7",
+        "key": "Pin Number",
+        "value": "3",
+        "x": 175.5,
+        "y": 569.08502,
+        "bb": {
+          "minX": 175.5,
+          "maxX": 179.39306640625,
+          "minY": 569.08502,
+          "maxY": 577.08502
+        }
+      },
+      {
+        "id": "63adf290624f3774",
+        "parent": "426d0d4cde1b027d-e11",
+        "key": "Pin Name",
+        "value": "EP",
+        "x": 171.3,
+        "y": 554.08502,
+        "bb": {
+          "minX": 161.962109375,
+          "maxX": 171.3,
+          "minY": 554.08502,
+          "maxY": 562.08502
+        }
+      },
+      {
+        "id": "b7585fde41632007",
+        "parent": "426d0d4cde1b027d-e11",
+        "key": "Pin Number",
+        "value": "2",
+        "x": 175.5,
+        "y": 559.08502,
+        "bb": {
+          "minX": 175.5,
+          "maxX": 179.39306640625,
+          "minY": 559.08502,
+          "maxY": 567.08502
+        }
+      },
+      {
+        "id": "80a8a8fd1f1a02cd",
+        "parent": "426d0d4cde1b027d-e15",
+        "key": "Pin Name",
+        "value": "EP",
+        "x": 171.3,
+        "y": 544.08502,
+        "bb": {
+          "minX": 161.962109375,
+          "maxX": 171.3,
+          "minY": 544.08502,
+          "maxY": 552.08502
+        }
+      },
+      {
+        "id": "efa308416802284c",
+        "parent": "426d0d4cde1b027d-e15",
+        "key": "Pin Number",
+        "value": "1",
+        "x": 175.5,
+        "y": 549.08502,
+        "bb": {
+          "minX": 175.5,
+          "maxX": 179.39306640625,
+          "minY": 549.08502,
+          "maxY": 557.08502
+        }
+      },
+      {
+        "id": "489fd823a6ecf13d",
+        "parent": "426d0d4cde1b027d-e19",
+        "key": "Pin Name",
+        "value": "CC2",
+        "x": 118.7,
+        "y": 534.08502,
+        "bb": {
+          "minX": 118.7,
+          "maxX": 132.70341796875,
+          "minY": 534.08502,
+          "maxY": 542.08502
+        }
+      },
+      {
+        "id": "24123b280d0eb299",
+        "parent": "426d0d4cde1b027d-e19",
+        "key": "Pin Number",
+        "value": "B5",
+        "x": 114.5,
+        "y": 539.08502,
+        "bb": {
+          "minX": 105.93798828125,
+          "maxX": 114.5,
+          "minY": 539.08502,
+          "maxY": 547.08502
+        }
+      },
+      {
+        "id": "8ac261c1d24e5592",
+        "parent": "426d0d4cde1b027d-e23",
+        "key": "Pin Name",
+        "value": "VBUS",
+        "x": 118.7,
+        "y": 544.08502,
+        "bb": {
+          "minX": 118.7,
+          "maxX": 137.76201171875,
+          "minY": 544.08502,
+          "maxY": 552.08502
+        }
+      },
+      {
+        "id": "97e9b342b63520e5",
+        "parent": "426d0d4cde1b027d-e23",
+        "key": "Pin Number",
+        "value": "B9",
+        "x": 114.5,
+        "y": 549.08502,
+        "bb": {
+          "minX": 105.93798828125,
+          "maxX": 114.5,
+          "minY": 549.08502,
+          "maxY": 557.08502
+        }
+      },
+      {
+        "id": "99d9980e4c914ca6",
+        "parent": "426d0d4cde1b027d-e27",
+        "key": "Pin Name",
+        "value": "GND",
+        "x": 118.7,
+        "y": 554.08502,
+        "bb": {
+          "minX": 118.7,
+          "maxX": 134.25517578125,
+          "minY": 554.08502,
+          "maxY": 562.08502
+        }
+      },
+      {
+        "id": "3a0eb2daa85fcd73",
+        "parent": "426d0d4cde1b027d-e27",
+        "key": "Pin Number",
+        "value": "B12",
+        "x": 114.5,
+        "y": 559.08502,
+        "bb": {
+          "minX": 102.044921875,
+          "maxX": 114.5,
+          "minY": 559.08502,
+          "maxY": 567.08502
+        }
+      },
+      {
+        "id": "e352a44ae3a1308f",
+        "parent": "426d0d4cde1b027d-e31",
+        "key": "Pin Name",
+        "value": "GND",
+        "x": 118.7,
+        "y": 564.08502,
+        "bb": {
+          "minX": 118.7,
+          "maxX": 134.25517578125,
+          "minY": 564.08502,
+          "maxY": 572.08502
+        }
+      },
+      {
+        "id": "46c4003a17cf8149",
+        "parent": "426d0d4cde1b027d-e31",
+        "key": "Pin Number",
+        "value": "A12",
+        "x": 114.5,
+        "y": 569.08502,
+        "bb": {
+          "minX": 102.044921875,
+          "maxX": 114.5,
+          "minY": 569.08502,
+          "maxY": 577.08502
+        }
+      },
+      {
+        "id": "9ef8f38c672ce532",
+        "parent": "426d0d4cde1b027d-e35",
+        "key": "Pin Name",
+        "value": "VBUS",
+        "x": 118.7,
+        "y": 574.08502,
+        "bb": {
+          "minX": 118.7,
+          "maxX": 137.76201171875,
+          "minY": 574.08502,
+          "maxY": 582.08502
+        }
+      },
+      {
+        "id": "f1c5f3c01802c890",
+        "parent": "426d0d4cde1b027d-e35",
+        "key": "Pin Number",
+        "value": "A9",
+        "x": 114.5,
+        "y": 579.08502,
+        "bb": {
+          "minX": 105.93798828125,
+          "maxX": 114.5,
+          "minY": 579.08502,
+          "maxY": 587.08502
+        }
+      },
+      {
+        "id": "9e6ce3480b7c583d",
+        "parent": "426d0d4cde1b027d-e39",
+        "key": "Pin Name",
+        "value": "CC1",
+        "x": 118.7,
+        "y": 584.08502,
+        "bb": {
+          "minX": 118.7,
+          "maxX": 132.70341796875,
+          "minY": 584.08502,
+          "maxY": 592.08502
+        }
+      },
+      {
+        "id": "37d23267f2bc5759",
+        "parent": "426d0d4cde1b027d-e39",
+        "key": "Pin Number",
+        "value": "A5",
+        "x": 114.5,
+        "y": 589.08502,
+        "bb": {
+          "minX": 105.93798828125,
+          "maxX": 114.5,
+          "minY": 589.08502,
+          "maxY": 597.08502
+        }
+      },
+      {
+        "id": "6fa6d14177b35ffd",
+        "parent": "69e57c8f0b3d7871-e5",
+        "key": "Pin Name",
+        "value": "1",
+        "x": 113.7,
+        "y": 319.08502,
+        "bb": {
+          "minX": 113.7,
+          "maxX": 117.59306640625,
+          "minY": 319.08502,
+          "maxY": 327.08502
+        }
+      },
+      {
+        "id": "63925fcf4b1cbad4",
+        "parent": "69e57c8f0b3d7871-e5",
+        "key": "Pin Number",
+        "value": "1",
+        "x": 109.5,
+        "y": 324.08502,
+        "bb": {
+          "minX": 105.60693359375,
+          "maxX": 109.5,
+          "minY": 324.08502,
+          "maxY": 332.08502
+        }
+      },
+      {
+        "id": "b3ccedcccf06eb2d",
+        "parent": "69e57c8f0b3d7871-e9",
+        "key": "Pin Name",
+        "value": "2",
+        "x": 113.7,
+        "y": 309.08502,
+        "bb": {
+          "minX": 113.7,
+          "maxX": 117.59306640625,
+          "minY": 309.08502,
+          "maxY": 317.08502
+        }
+      },
+      {
+        "id": "f772614922f89a82",
+        "parent": "69e57c8f0b3d7871-e9",
+        "key": "Pin Number",
+        "value": "2",
+        "x": 109.5,
+        "y": 314.08502,
+        "bb": {
+          "minX": 105.60693359375,
+          "maxX": 109.5,
+          "minY": 314.08502,
+          "maxY": 322.08502
+        }
+      },
+      {
+        "id": "479fe3c998a4a2a8",
+        "parent": "f0e40cf42fa3da85-e5",
+        "key": "Pin Name",
+        "value": "TEMP",
+        "x": 393.7,
+        "y": 574.08502,
+        "bb": {
+          "minX": 393.7,
+          "maxX": 413.14482421875,
+          "minY": 574.08502,
+          "maxY": 582.08502
+        }
+      },
+      {
+        "id": "02c30cb9a612560c",
+        "parent": "f0e40cf42fa3da85-e5",
+        "key": "Pin Number",
+        "value": "1",
+        "x": 389.5,
+        "y": 579.08502,
+        "bb": {
+          "minX": 385.60693359375,
+          "maxX": 389.5,
+          "minY": 579.08502,
+          "maxY": 587.08502
+        }
+      },
+      {
+        "id": "0fc6d158e0b4aab0",
+        "parent": "f0e40cf42fa3da85-e9",
+        "key": "Pin Name",
+        "value": "PROG",
+        "x": 393.7,
+        "y": 564.08502,
+        "bb": {
+          "minX": 393.7,
+          "maxX": 414.31376953125,
+          "minY": 564.08502,
+          "maxY": 572.08502
+        }
+      },
+      {
+        "id": "e7c8cfdf7d121df9",
+        "parent": "f0e40cf42fa3da85-e9",
+        "key": "Pin Number",
+        "value": "2",
+        "x": 389.5,
+        "y": 569.08502,
+        "bb": {
+          "minX": 385.60693359375,
+          "maxX": 389.5,
+          "minY": 569.08502,
+          "maxY": 577.08502
+        }
+      },
+      {
+        "id": "0e3c253af8a3cb10",
+        "parent": "f0e40cf42fa3da85-e13",
+        "key": "Pin Name",
+        "value": "GND",
+        "x": 393.7,
+        "y": 554.08502,
+        "bb": {
+          "minX": 393.7,
+          "maxX": 409.25517578125,
+          "minY": 554.08502,
+          "maxY": 562.08502
+        }
+      },
+      {
+        "id": "5f373c852656d3a3",
+        "parent": "f0e40cf42fa3da85-e13",
+        "key": "Pin Number",
+        "value": "3",
+        "x": 389.5,
+        "y": 559.08502,
+        "bb": {
+          "minX": 385.60693359375,
+          "maxX": 389.5,
+          "minY": 559.08502,
+          "maxY": 567.08502
+        }
+      },
+      {
+        "id": "8a0b762c14bc13a0",
+        "parent": "f0e40cf42fa3da85-e17",
+        "key": "Pin Name",
+        "value": "VCC",
+        "x": 393.7,
+        "y": 544.08502,
+        "bb": {
+          "minX": 393.7,
+          "maxX": 408.479296875,
+          "minY": 544.08502,
+          "maxY": 552.08502
+        }
+      },
+      {
+        "id": "6759abb900e9b786",
+        "parent": "f0e40cf42fa3da85-e17",
+        "key": "Pin Number",
+        "value": "4",
+        "x": 389.5,
+        "y": 549.08502,
+        "bb": {
+          "minX": 385.60693359375,
+          "maxX": 389.5,
+          "minY": 549.08502,
+          "maxY": 557.08502
+        }
+      },
+      {
+        "id": "6c83b53fe3b4e098",
+        "parent": "f0e40cf42fa3da85-e21",
+        "key": "Pin Name",
+        "value": "BAT",
+        "x": 466.3,
+        "y": 544.08502,
+        "bb": {
+          "minX": 453.20576171875,
+          "maxX": 466.3,
+          "minY": 544.08502,
+          "maxY": 552.08502
+        }
+      },
+      {
+        "id": "1956b6275095258d",
+        "parent": "f0e40cf42fa3da85-e21",
+        "key": "Pin Number",
+        "value": "5",
+        "x": 470.5,
+        "y": 549.08502,
+        "bb": {
+          "minX": 470.5,
+          "maxX": 474.39306640625,
+          "minY": 549.08502,
+          "maxY": 557.08502
+        }
+      },
+      {
+        "id": "a8185dd9efffed26",
+        "parent": "f0e40cf42fa3da85-e25",
+        "key": "Pin Name",
+        "value": "STDBY#",
+        "x": 466.3,
+        "y": 554.08502,
+        "bb": {
+          "minX": 439.06904296875,
+          "maxX": 466.3,
+          "minY": 554.08502,
+          "maxY": 562.08502
+        }
+      },
+      {
+        "id": "cf37a156236f48ed",
+        "parent": "f0e40cf42fa3da85-e25",
+        "key": "Pin Number",
+        "value": "6",
+        "x": 470.5,
+        "y": 559.08502,
+        "bb": {
+          "minX": 470.5,
+          "maxX": 474.39306640625,
+          "minY": 559.08502,
+          "maxY": 567.08502
+        }
+      },
+      {
+        "id": "972d6b7a5b5f9678",
+        "parent": "f0e40cf42fa3da85-e29",
+        "key": "Pin Name",
+        "value": "CHRG#",
+        "x": 466.3,
+        "y": 564.08502,
+        "bb": {
+          "minX": 441.79658203125,
+          "maxX": 466.3,
+          "minY": 564.08502,
+          "maxY": 572.08502
+        }
+      },
+      {
+        "id": "3b168bc8b4dfb4ad",
+        "parent": "f0e40cf42fa3da85-e29",
+        "key": "Pin Number",
+        "value": "7",
+        "x": 470.5,
+        "y": 569.08502,
+        "bb": {
+          "minX": 470.5,
+          "maxX": 474.39306640625,
+          "minY": 569.08502,
+          "maxY": 577.08502
+        }
+      },
+      {
+        "id": "261df052869ac3be",
+        "parent": "f0e40cf42fa3da85-e33",
+        "key": "Pin Name",
+        "value": "CE",
+        "x": 466.3,
+        "y": 574.08502,
+        "bb": {
+          "minX": 456.57587890625,
+          "maxX": 466.3,
+          "minY": 574.08502,
+          "maxY": 582.08502
+        }
+      },
+      {
+        "id": "b9c56adaeef310b5",
+        "parent": "f0e40cf42fa3da85-e33",
+        "key": "Pin Number",
+        "value": "8",
+        "x": 470.5,
+        "y": 579.08502,
+        "bb": {
+          "minX": 470.5,
+          "maxX": 474.39306640625,
+          "minY": 579.08502,
+          "maxY": 587.08502
+        }
+      },
+      {
+        "id": "c63d35a59465d8b5",
+        "parent": "f0e40cf42fa3da85-e37",
+        "key": "Pin Name",
+        "value": "EP",
+        "x": 466.3,
+        "y": 584.08502,
+        "bb": {
+          "minX": 456.962109375,
+          "maxX": 466.3,
+          "minY": 584.08502,
+          "maxY": 592.08502
+        }
+      },
+      {
+        "id": "52a46897997c3a41",
+        "parent": "f0e40cf42fa3da85-e37",
+        "key": "Pin Number",
+        "value": "9",
+        "x": 470.5,
+        "y": 589.08502,
+        "bb": {
+          "minX": 470.5,
+          "maxX": 474.39306640625,
+          "minY": 589.08502,
+          "maxY": 597.08502
+        }
+      },
+      {
+        "id": "7208455777af041a",
+        "parent": "03c7817a8678236f-e3",
+        "key": "Pin Name",
+        "value": "VCC",
+        "x": 636.3,
+        "y": 344.08502,
+        "bb": {
+          "minX": 621.520703125,
+          "maxX": 636.3,
+          "minY": 344.08502,
+          "maxY": 352.08502
+        }
+      },
+      {
+        "id": "34246a62877ed47c",
+        "parent": "03c7817a8678236f-e3",
+        "key": "Pin Number",
+        "value": "8",
+        "x": 640.5,
+        "y": 349.08502,
+        "bb": {
+          "minX": 640.5,
+          "maxX": 644.39306640625,
+          "minY": 349.08502,
+          "maxY": 357.08502
+        }
+      },
+      {
+        "id": "ad9c2f4a641ac542",
+        "parent": "03c7817a8678236f-e7",
+        "key": "Pin Name",
+        "value": "DISCH",
+        "x": 636.3,
+        "y": 334.08502,
+        "bb": {
+          "minX": 614.520703125,
+          "maxX": 636.3,
+          "minY": 334.08502,
+          "maxY": 342.08502
+        }
+      },
+      {
+        "id": "0005210030ca8bb0",
+        "parent": "03c7817a8678236f-e7",
+        "key": "Pin Number",
+        "value": "7",
+        "x": 640.5,
+        "y": 339.08502,
+        "bb": {
+          "minX": 640.5,
+          "maxX": 644.39306640625,
+          "minY": 339.08502,
+          "maxY": 347.08502
+        }
+      },
+      {
+        "id": "0397b97eeafd8b86",
+        "parent": "03c7817a8678236f-e11",
+        "key": "Pin Name",
+        "value": "THRES",
+        "x": 636.3,
+        "y": 324.08502,
+        "bb": {
+          "minX": 612.57587890625,
+          "maxX": 636.3,
+          "minY": 324.08502,
+          "maxY": 332.08502
+        }
+      },
+      {
+        "id": "18d98f3a495d545a",
+        "parent": "03c7817a8678236f-e11",
+        "key": "Pin Number",
+        "value": "6",
+        "x": 640.5,
+        "y": 329.08502,
+        "bb": {
+          "minX": 640.5,
+          "maxX": 644.39306640625,
+          "minY": 329.08502,
+          "maxY": 337.08502
+        }
+      },
+      {
+        "id": "487b49138198138c",
+        "parent": "03c7817a8678236f-e15",
+        "key": "Pin Name",
+        "value": "CONT",
+        "x": 636.3,
+        "y": 314.08502,
+        "bb": {
+          "minX": 616.4689453125,
+          "maxX": 636.3,
+          "minY": 314.08502,
+          "maxY": 322.08502
+        }
+      },
+      {
+        "id": "8b8058a2deed686b",
+        "parent": "03c7817a8678236f-e15",
+        "key": "Pin Number",
+        "value": "5",
+        "x": 640.5,
+        "y": 319.08502,
+        "bb": {
+          "minX": 640.5,
+          "maxX": 644.39306640625,
+          "minY": 319.08502,
+          "maxY": 327.08502
+        }
+      },
+      {
+        "id": "0645e61db708eef9",
+        "parent": "03c7817a8678236f-e19",
+        "key": "Pin Name",
+        "value": "RESET",
+        "x": 553.7,
+        "y": 314.08502,
+        "bb": {
+          "minX": 553.7,
+          "maxX": 577.037890625,
+          "minY": 314.08502,
+          "maxY": 322.08502
+        }
+      },
+      {
+        "id": "d86b8f097802eeeb",
+        "parent": "03c7817a8678236f-e19",
+        "key": "Pin Number",
+        "value": "4",
+        "x": 549.5,
+        "y": 319.08502,
+        "bb": {
+          "minX": 545.60693359375,
+          "maxX": 549.5,
+          "minY": 319.08502,
+          "maxY": 327.08502
+        }
+      },
+      {
+        "id": "1a32e47beaf11864",
+        "parent": "03c7817a8678236f-e23",
+        "key": "Pin Name",
+        "value": "OUT",
+        "x": 553.7,
+        "y": 324.08502,
+        "bb": {
+          "minX": 553.7,
+          "maxX": 568.47587890625,
+          "minY": 324.08502,
+          "maxY": 332.08502
+        }
+      },
+      {
+        "id": "e4e244717f2f0928",
+        "parent": "03c7817a8678236f-e23",
+        "key": "Pin Number",
+        "value": "3",
+        "x": 549.5,
+        "y": 329.08502,
+        "bb": {
+          "minX": 545.60693359375,
+          "maxX": 549.5,
+          "minY": 329.08502,
+          "maxY": 337.08502
+        }
+      },
+      {
+        "id": "8f016d84895618a6",
+        "parent": "03c7817a8678236f-e27",
+        "key": "Pin Name",
+        "value": "TRIG",
+        "x": 553.7,
+        "y": 334.08502,
+        "bb": {
+          "minX": 553.7,
+          "maxX": 570.420703125,
+          "minY": 334.08502,
+          "maxY": 342.08502
+        }
+      },
+      {
+        "id": "9eb3507f854b0a13",
+        "parent": "03c7817a8678236f-e27",
+        "key": "Pin Number",
+        "value": "2",
+        "x": 549.5,
+        "y": 339.08502,
+        "bb": {
+          "minX": 545.60693359375,
+          "maxX": 549.5,
+          "minY": 339.08502,
+          "maxY": 347.08502
+        }
+      },
+      {
+        "id": "f9f90bd2edd5ebf6",
+        "parent": "03c7817a8678236f-e31",
+        "key": "Pin Name",
+        "value": "GND",
+        "x": 553.7,
+        "y": 344.08502,
+        "bb": {
+          "minX": 553.7,
+          "maxX": 569.25517578125,
+          "minY": 344.08502,
+          "maxY": 352.08502
+        }
+      },
+      {
+        "id": "796af88b508128ab",
+        "parent": "03c7817a8678236f-e31",
+        "key": "Pin Number",
+        "value": "1",
+        "x": 549.5,
+        "y": 349.08502,
+        "bb": {
+          "minX": 545.60693359375,
+          "maxX": 549.5,
+          "minY": 349.08502,
+          "maxY": 357.08502
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "20cf8fdbd0cb5f47",
+        "net": "BAT",
+        "line": [
+          180,
+          320,
+          190,
+          320
+        ]
+      },
+      {
+        "id": "e10e63095342f370",
+        "net": "BAT",
+        "line": [
+          90,
+          325,
+          100,
+          325
+        ]
+      },
+      {
+        "id": "fb8f8736b34db44a",
+        "net": "BAT",
+        "line": [
+          470,
+          250,
+          480,
+          250
+        ]
+      },
+      {
+        "id": "40675d538dea444c",
+        "net": "BAT",
+        "line": [
+          490,
+          550,
+          480,
+          550
+        ]
+      },
+      {
+        "id": "7690ec801e816ae1",
+        "net": "BAT",
+        "line": [
+          530,
+          320,
+          540,
+          320
+        ]
+      },
+      {
+        "id": "42fb8a1a603a7c96",
+        "net": "BAT",
+        "line": [
+          660,
+          350,
+          650,
+          350
+        ]
+      },
+      {
+        "id": "83bb8776a4baad10",
+        "net": "CHRG_K",
+        "line": [
+          760,
+          630,
+          750,
+          630
+        ]
+      },
+      {
+        "id": "0e6820ee06caa14d",
+        "net": "CHRG_K",
+        "line": [
+          490,
+          570,
+          480,
+          570
+        ]
+      },
+      {
+        "id": "8e1f29187194841f",
+        "net": "CTRL",
+        "line": [
+          740,
+          320,
+          750,
+          320
+        ]
+      },
+      {
+        "id": "3799a7d6c1e40ff6",
+        "net": "CTRL",
+        "line": [
+          660,
+          320,
+          650,
+          320
+        ]
+      },
+      {
+        "id": "8b0119ea924bc78d",
+        "net": "DISCH",
+        "line": [
+          530,
+          250,
+          520,
+          250
+        ]
+      },
+      {
+        "id": "c49ece9b5d249650",
+        "net": "DISCH",
+        "line": [
+          570,
+          250,
+          580,
+          250
+        ]
+      },
+      {
+        "id": "7d466db9b603a78d",
+        "net": "DISCH",
+        "line": [
+          660,
+          340,
+          650,
+          340
+        ]
+      },
+      {
+        "id": "8ef7f66cfad44efd",
+        "net": "GND",
+        "line": [
+          315,
+          550,
+          305,
+          550
+        ]
+      },
+      {
+        "id": "01d540f4a5865708",
+        "net": "GND",
+        "line": [
+          240,
+          320,
+          230,
+          320
+        ]
+      },
+      {
+        "id": "b7e8a67a868d7837",
+        "net": "GND",
+        "line": [
+          730,
+          250,
+          720,
+          250
+        ]
+      },
+      {
+        "id": "f58a050da12252b1",
+        "net": "GND",
+        "line": [
+          800,
+          320,
+          790,
+          320
+        ]
+      },
+      {
+        "id": "d4bbf62dd8a4ba44",
+        "net": "GND",
+        "line": [
+          195,
+          550,
+          185,
+          550
+        ]
+      },
+      {
+        "id": "d6dd3a2697060191",
+        "net": "GND",
+        "line": [
+          195,
+          560,
+          185,
+          560
+        ]
+      },
+      {
+        "id": "1243c84e4f82ff97",
+        "net": "GND",
+        "line": [
+          195,
+          570,
+          185,
+          570
+        ]
+      },
+      {
+        "id": "15fe19e45f77981d",
+        "net": "GND",
+        "line": [
+          195,
+          580,
+          185,
+          580
+        ]
+      },
+      {
+        "id": "a87d2f64269499c0",
+        "net": "GND",
+        "line": [
+          95,
+          570,
+          105,
+          570
+        ]
+      },
+      {
+        "id": "e49281f4cc14110d",
+        "net": "GND",
+        "line": [
+          95,
+          560,
+          105,
+          560
+        ]
+      },
+      {
+        "id": "6782e77f9128217e",
+        "net": "GND",
+        "line": [
+          90,
+          315,
+          100,
+          315
+        ]
+      },
+      {
+        "id": "0e7d1bbfd96c681a",
+        "net": "GND",
+        "line": [
+          1050,
+          338,
+          1040,
+          338
+        ]
+      },
+      {
+        "id": "d78f5eff90c7390c",
+        "net": "GND",
+        "line": [
+          355,
+          570,
+          345,
+          570
+        ]
+      },
+      {
+        "id": "066b1d4e68992e31",
+        "net": "GND",
+        "line": [
+          20,
+          590,
+          30,
+          590
+        ]
+      },
+      {
+        "id": "8443bf80c095b7e2",
+        "net": "GND",
+        "line": [
+          20,
+          540,
+          30,
+          540
+        ]
+      },
+      {
+        "id": "f7a37e057c24e456",
+        "net": "GND",
+        "line": [
+          370,
+          580,
+          380,
+          580
+        ]
+      },
+      {
+        "id": "19af521247064501",
+        "net": "GND",
+        "line": [
+          370,
+          560,
+          380,
+          560
+        ]
+      },
+      {
+        "id": "afbe9803abe167b3",
+        "net": "GND",
+        "line": [
+          490,
+          590,
+          480,
+          590
+        ]
+      },
+      {
+        "id": "d3b57599b7a228db",
+        "net": "GND",
+        "line": [
+          530,
+          350,
+          540,
+          350
+        ]
+      },
+      {
+        "id": "964ee0d1a5a7cdf6",
+        "net": "OUT",
+        "line": [
+          870,
+          338,
+          880,
+          338
+        ]
+      },
+      {
+        "id": "fe5ae04f4d05670f",
+        "net": "OUT",
+        "line": [
+          530,
+          330,
+          540,
+          330
+        ]
+      },
+      {
+        "id": "37f57a7722259051",
+        "net": "PROG",
+        "line": [
+          295,
+          570,
+          305,
+          570
+        ]
+      },
+      {
+        "id": "43e8288009e9c125",
+        "net": "PROG",
+        "line": [
+          370,
+          570,
+          380,
+          570
+        ]
+      },
+      {
+        "id": "7fae727574efffa5",
+        "net": "STDBY_K",
+        "line": [
+          760,
+          538,
+          750,
+          538
+        ]
+      },
+      {
+        "id": "9dd947bde3f818e9",
+        "net": "STDBY_K",
+        "line": [
+          490,
+          560,
+          480,
+          560
+        ]
+      },
+      {
+        "id": "4c6701dde412f2a5",
+        "net": "TIMER",
+        "line": [
+          670,
+          250,
+          680,
+          250
+        ]
+      },
+      {
+        "id": "4225260b88367fa6",
+        "net": "TIMER",
+        "line": [
+          630,
+          250,
+          620,
+          250
+        ]
+      },
+      {
+        "id": "08bef0e106d1ed0c",
+        "net": "TIMER",
+        "line": [
+          530,
+          340,
+          540,
+          340
+        ]
+      },
+      {
+        "id": "9cfa8096069af924",
+        "net": "TIMER",
+        "line": [
+          660,
+          330,
+          650,
+          330
+        ]
+      },
+      {
+        "id": "c7583e176c98a4c4",
+        "net": "VIN",
+        "line": [
+          255,
+          550,
+          265,
+          550
+        ]
+      },
+      {
+        "id": "732c26ab3539f902",
+        "net": "VIN",
+        "line": [
+          95,
+          580,
+          105,
+          580
+        ]
+      },
+      {
+        "id": "1862e9b22fb293cc",
+        "net": "VIN",
+        "line": [
+          95,
+          550,
+          105,
+          550
+        ]
+      },
+      {
+        "id": "201e15dd7fb28eab",
+        "net": "VIN",
+        "line": [
+          590,
+          630,
+          600,
+          630
+        ]
+      },
+      {
+        "id": "d715944072d91020",
+        "net": "VIN",
+        "line": [
+          590,
+          538,
+          600,
+          538
+        ]
+      },
+      {
+        "id": "fce32f80dffbb83c",
+        "net": "VIN",
+        "line": [
+          370,
+          550,
+          380,
+          550
+        ]
+      },
+      {
+        "id": "f3b7e9993b0a3bdf",
+        "net": "VIN",
+        "line": [
+          490,
+          580,
+          480,
+          580
+        ]
+      },
+      {
+        "id": "ba77a9c7f1976488",
+        "net": "",
+        "line": [
+          640,
+          630,
+          710,
+          630
+        ]
+      },
+      {
+        "id": "a06b7be7a9a761cf",
+        "net": "",
+        "line": [
+          640,
+          538,
+          710,
+          538
+        ]
+      },
+      {
+        "id": "25ac9f349ea23d92",
+        "net": "",
+        "line": [
+          920,
+          338,
+          1000,
+          338
+        ]
+      },
+      {
+        "id": "fb65d0aa473eb506",
+        "net": "",
+        "line": [
+          70,
+          590,
+          105,
+          590
+        ]
+      },
+      {
+        "id": "e5cfb432e8243371",
+        "net": "",
+        "line": [
+          70,
+          540,
+          105,
+          540
+        ]
+      }
+    ]
+  }
+}

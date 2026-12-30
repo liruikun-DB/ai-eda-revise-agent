@@ -1,0 +1,705 @@
+{
+  "builtAt": "2026-12-30T02:42:39.275Z",
+  "project": {
+    "uuid": "02ba7944a34b4b43cbdf096d05d64755e82e6fbeecb35e37a7b4d30736252cd2",
+    "friendlyName": "DeepSeek555R2"
+  },
+  "pcb": {
+    "board": "Board1",
+    "pcbUuid": "c8bdc23fe75ad58d"
+  },
+  "importChanges": {
+    "ok": true,
+    "designators": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "J1",
+      "J2",
+      "LED1",
+      "LED2",
+      "LED3",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "U1",
+      "U2"
+    ]
+  },
+  "schematic": {
+    "designators": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "J1",
+      "J2",
+      "LED1",
+      "LED2",
+      "LED3",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "U1",
+      "U2"
+    ],
+    "missingInPcb": [],
+    "extraInPcb": []
+  },
+  "outline": {
+    "existed": false,
+    "created": true,
+    "layer": 11,
+    "source": [
+      "R",
+      -410,
+      770,
+      1682,
+      784,
+      0,
+      0
+    ],
+    "error": null
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "status": 1
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "status": 1
+    }
+  ],
+  "manual": {
+    "before": {
+      "C1": {
+        "x": 1032.6330000000003,
+        "y": -693.9653999999996,
+        "rotation": 0
+      },
+      "C2": {
+        "x": 852.3339999999998,
+        "y": -1006.2333999999973,
+        "rotation": 0
+      },
+      "C3": {
+        "x": 2066.3894999999998,
+        "y": -1309.6503999999977,
+        "rotation": 0
+      },
+      "C4": {
+        "x": 2380.6175001640004,
+        "y": -1006.2333999999992,
+        "rotation": 0
+      },
+      "J1": {
+        "x": 507.8569999999999,
+        "y": -593.9653999999998,
+        "rotation": 0
+      },
+      "J2": {
+        "x": 257.8569999999999,
+        "y": -1006.2333999999992,
+        "rotation": 0
+      },
+      "LED1": {
+        "x": 2238.3105000000005,
+        "y": -229.44939999999912,
+        "rotation": 0
+      },
+      "LED2": {
+        "x": 2238.3105000000005,
+        "y": -801.2333999999983,
+        "rotation": 0
+      },
+      "LED3": {
+        "x": 2666.7035002050134,
+        "y": -918.9653999999982,
+        "rotation": 0
+      },
+      "R1": {
+        "x": 1190.156,
+        "y": -493.9653999999995,
+        "rotation": 0
+      },
+      "R2": {
+        "x": 1908.8664999999994,
+        "y": -229.44939999999838,
+        "rotation": 0
+      },
+      "R3": {
+        "x": 1908.8664999999994,
+        "y": -801.2333999999985,
+        "rotation": 0
+      },
+      "R4": {
+        "x": 2517.558500205013,
+        "y": -918.9653999999982,
+        "rotation": 0
+      },
+      "R5": {
+        "x": 1580.9779999999998,
+        "y": -1309.650399999998,
+        "rotation": 0
+      },
+      "R6": {
+        "x": 1774.1195000000002,
+        "y": -1309.650399999998,
+        "rotation": 0
+      },
+      "R7": {
+        "x": 57.53099999999989,
+        "y": -307.1503999999979,
+        "rotation": 0
+      },
+      "R8": {
+        "x": 57.53099999999989,
+        "y": -781.2333999999985,
+        "rotation": 0
+      },
+      "U1": {
+        "x": 1398.3620000000005,
+        "y": -493.96539999999817,
+        "rotation": 0
+      },
+      "U2": {
+        "x": 1774.1194999999998,
+        "y": -998.965399999999,
+        "rotation": 0
+      }
+    },
+    "after": {
+      "C1": {
+        "x": 190,
+        "y": 147.00000000000003,
+        "rotation": 90
+      },
+      "C2": {
+        "x": 635,
+        "y": 120,
+        "rotation": 270
+      },
+      "C3": {
+        "x": 930,
+        "y": 700,
+        "rotation": 0
+      },
+      "C4": {
+        "x": 930,
+        "y": 588.9999999999999,
+        "rotation": 0
+      },
+      "J1": {
+        "x": -245.99999999999994,
+        "y": 360,
+        "rotation": 270
+      },
+      "J2": {
+        "x": 1060,
+        "y": 200,
+        "rotation": 90
+      },
+      "LED1": {
+        "x": -176.9999999999999,
+        "y": 700,
+        "rotation": 180
+      },
+      "LED2": {
+        "x": 94.00000000000006,
+        "y": 699.9999999999999,
+        "rotation": 180
+      },
+      "LED3": {
+        "x": 365,
+        "y": 700,
+        "rotation": 180
+      },
+      "R1": {
+        "x": 200,
+        "y": 315,
+        "rotation": 90
+      },
+      "R2": {
+        "x": -310,
+        "y": 700,
+        "rotation": 0
+      },
+      "R3": {
+        "x": -39.00000000000006,
+        "y": 700,
+        "rotation": 0
+      },
+      "R4": {
+        "x": 231.9999999999999,
+        "y": 700,
+        "rotation": 0
+      },
+      "R5": {
+        "x": 655,
+        "y": 666,
+        "rotation": 0
+      },
+      "R6": {
+        "x": 775,
+        "y": 665,
+        "rotation": 0
+      },
+      "R7": {
+        "x": 0,
+        "y": 398,
+        "rotation": 180
+      },
+      "R8": {
+        "x": 0,
+        "y": 322,
+        "rotation": 180
+      },
+      "U1": {
+        "x": 380,
+        "y": 230,
+        "rotation": 270
+      },
+      "U2": {
+        "x": 760,
+        "y": 480,
+        "rotation": 0
+      }
+    },
+    "moved": [
+      {
+        "des": "U2",
+        "target": {
+          "y": 480,
+          "x": 760,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "J2",
+        "target": {
+          "y": 200,
+          "x": 1060,
+          "rotation": 90
+        }
+      },
+      {
+        "des": "LED2",
+        "target": {
+          "y": 700,
+          "x": 94,
+          "rotation": 180
+        }
+      },
+      {
+        "des": "LED3",
+        "target": {
+          "y": 700,
+          "x": 365,
+          "rotation": 180
+        }
+      },
+      {
+        "des": "C4",
+        "target": {
+          "y": 589,
+          "x": 930,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "C1",
+        "target": {
+          "y": 147,
+          "x": 190,
+          "rotation": 90
+        }
+      },
+      {
+        "des": "R1",
+        "target": {
+          "y": 315,
+          "x": 200,
+          "rotation": 90
+        }
+      },
+      {
+        "des": "R7",
+        "target": {
+          "y": 398,
+          "x": 0,
+          "rotation": 180
+        }
+      },
+      {
+        "des": "R4",
+        "target": {
+          "y": 700,
+          "x": 232,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "R8",
+        "target": {
+          "y": 322,
+          "x": 0,
+          "rotation": 180
+        }
+      },
+      {
+        "des": "R3",
+        "target": {
+          "y": 700,
+          "x": -39,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "R6",
+        "target": {
+          "y": 665,
+          "x": 775,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "J1",
+        "target": {
+          "y": 360,
+          "x": -246,
+          "rotation": 270
+        }
+      },
+      {
+        "des": "C2",
+        "target": {
+          "y": 120,
+          "x": 635,
+          "rotation": 270
+        }
+      },
+      {
+        "des": "C3",
+        "target": {
+          "y": 700,
+          "x": 930,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "LED1",
+        "target": {
+          "y": 700,
+          "x": -177,
+          "rotation": 180
+        }
+      },
+      {
+        "des": "R2",
+        "target": {
+          "y": 700,
+          "x": -310,
+          "rotation": 0
+        }
+      },
+      {
+        "des": "U1",
+        "target": {
+          "y": 230,
+          "x": 380,
+          "rotation": 270
+        }
+      },
+      {
+        "des": "R5",
+        "target": {
+          "y": 666,
+          "x": 655,
+          "rotation": 0
+        }
+      }
+    ],
+    "skipped": [],
+    "error": null,
+    "ratlinesAfterPlace": {
+      "total": 44,
+      "count": 44,
+      "nets": [
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "TIMER",
+        "TIMER",
+        "TIMER",
+        "CTRL",
+        "$1N53",
+        "$1N54",
+        "CHRG_K",
+        "$1N50",
+        "STDBY_K",
+        "$1N51",
+        "$1N52",
+        "PROG",
+        "OUT",
+        "DISCH",
+        "DISCH"
+      ]
+    }
+  },
+  "routing": {
+    "started": true,
+    "state": "completed",
+    "progress": 100,
+    "jobId": "autoroute-1",
+    "lineCount": 155,
+    "viaCount": 8,
+    "linesByLayer": {
+      "1": 147,
+      "2": 8
+    },
+    "optimization": 1,
+    "error": null,
+    "ratlinesBefore": {
+      "total": 44,
+      "count": 44,
+      "nets": [
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "GND",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "VIN",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "BAT",
+        "TIMER",
+        "TIMER",
+        "TIMER",
+        "CTRL",
+        "$1N53",
+        "$1N54",
+        "CHRG_K",
+        "$1N50",
+        "STDBY_K",
+        "$1N51",
+        "$1N52",
+        "PROG",
+        "OUT",
+        "DISCH",
+        "DISCH"
+      ]
+    },
+    "ratlinesAfter": {
+      "total": 0,
+      "count": 0,
+      "nets": []
+    }
+  },
+  "audit": {
+    "totalSegments": 155,
+    "byLayer": {
+      "1": 147,
+      "2": 8
+    },
+    "rightAngles": [
+      {
+        "net": "GND/GND",
+        "x": 300,
+        "y": 204,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "VIN/VIN",
+        "x": 230,
+        "y": 154,
+        "layer": 1,
+        "dir": "V-H"
+      },
+      {
+        "net": "VIN/VIN",
+        "x": 230,
+        "y": 154,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "VIN/VIN",
+        "x": -132,
+        "y": 420,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "VIN/VIN",
+        "x": -68,
+        "y": 636,
+        "layer": 1,
+        "dir": "V-H"
+      },
+      {
+        "net": "GND/GND",
+        "x": 200,
+        "y": 344,
+        "layer": 1,
+        "dir": "V-H"
+      },
+      {
+        "net": "BAT/BAT",
+        "x": 676,
+        "y": 320,
+        "layer": 1,
+        "dir": "H-V"
+      },
+      {
+        "net": "GND/GND",
+        "x": -180,
+        "y": 532,
+        "layer": 1,
+        "dir": "V-H"
+      },
+      {
+        "net": "GND/GND",
+        "x": 30,
+        "y": 358,
+        "layer": 1,
+        "dir": "H-V"
+      }
+    ],
+    "slopes": [],
+    "sameLayerRightCount": 9
+  },
+  "drc": {
+    "available": true,
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violationCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "violations": [],
+    "checkedAt": 1798598554537,
+    "error": null
+  },
+  "saved": true,
+  "screenshots": {
+    "routedTop": {
+      "saved": true,
+      "fileName": "ds555r2-routed-top.png",
+      "size": 190055,
+      "layerStatus": [
+        {
+          "id": 1,
+          "status": 1
+        },
+        {
+          "id": 2,
+          "status": 2
+        },
+        {
+          "id": 3,
+          "status": 1
+        },
+        {
+          "id": 4,
+          "status": 2
+        }
+      ],
+      "error": null
+    }
+  }
+}
