@@ -1,4 +1,4 @@
-// v4 时间轴与字幕（单一数据源；140.0s = 4200 帧 @30fps = 70 拍 @100BPM；v3 基础上重做原理图/布局/布线三段过程动画）
+// v4 时间轴与字幕（单一数据源；140.0s = 4200 帧 @30fps = 70 拍 @100BPM；原理图/布局/布线三段过程动画）
 export type Cap = { at: number; text: string };
 export type TitleSeg = { at: number; title: string; sub: string };
 
@@ -118,7 +118,7 @@ export const SCENES: SceneMeta[] = [
       { at: 8, text: "画完不算数，回读才算" },
       { at: 66, text: "19 器件 · 59 引脚 · 15 网络：[[g:对得上]]" },
     ],
-    footnote: "画面 · read-design 回读结果（V3Rebuild555 副本 · 真实数据）",
+    footnote: "画面 · read-design 回读结果（V4Rebuild555 副本 · 真实数据）",
   },
   {
     id: "place",
@@ -199,7 +199,7 @@ export const SCENES: SceneMeta[] = [
       { at: 10, text: "19 器件 · 15 网络 · 82 段走线 · 9 过孔" },
       { at: 120, text: "DRC 违规：[[g:0]]" },
     ],
-    footnote: "画面 · 嘉立创EDA 专业版 3D 预览录屏（真实工程 V3 同版图）",
+    footnote: "画面 · 嘉立创EDA 专业版 3D 预览录屏（真实工程终态同版图）",
   },
   {
     id: "boundary",
@@ -227,7 +227,7 @@ export const SCENES: SceneMeta[] = [
       { at: 122, text: "重建出的是自动布线初版：DRC 0（引擎 beta，段/孔数每轮略有差异）" },
       { at: 224, text: "三案例复跑：[[g:3 / 3，与预期一致]]" },
     ],
-    footnote: "画面 · video/work/v3/new-fixture.log + build-board555.log + out/cases-summary.json（真实回包）",
+    footnote: "画面 · out/cases-summary.json + out/verify-three-projects-summary.json（真实回包）",
   },
   {
     id: "deliver",
@@ -238,10 +238,10 @@ export const SCENES: SceneMeta[] = [
     sub: "仓库 · 脚本 · 笔记 · 报告 · 制造资料",
     captions: [
       { at: 8, text: "策略、脚本、夹具、案例，全在仓库里" },
-      { at: 110, text: "35 条技术笔记，踩过的坑都写下来了" },
-      { at: 216, text: "模型口径也写清楚：豆包桌面端实测，第三方未测" },
+      { at: 110, text: "37 条技术笔记，踩过的坑都写下来了" },
+      { at: 216, text: "模型口径：豆包 + DeepSeek 桌面端实测，云端 API 未测" },
     ],
-    footnote: "画面 · 仓库目录与 docs/ 真实清单（截至 2026-12-26）",
+    footnote: "画面 · 仓库目录与 docs/ 真实清单（截至 2026-12-30）",
   },
   {
     id: "outro",

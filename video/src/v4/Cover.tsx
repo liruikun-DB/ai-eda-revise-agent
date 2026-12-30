@@ -92,7 +92,7 @@ export const CoverV4: React.FC = () => (
         画到能出板。
       </div>
       <div style={{ marginTop: 26, fontSize: 31, fontWeight: 600, color: "#C3D3E8", lineHeight: 1.55 }}>
-        555 呼吸灯板 · AI 用嘉立创EDA CLI 从零画完
+        555 呼吸灯板 · AI 用嘉立创EDA CLI 走通可复核链路
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 40 }}>
@@ -118,7 +118,7 @@ export const CoverV4: React.FC = () => (
     {/* 底部信息 */}
     <div style={{ position: "absolute", left: 76, right: 76, bottom: 44, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid rgba(80,112,165,0.28)", paddingTop: 20 }}>
       <span style={{ fontSize: 23, fontWeight: 700, color: "#A9BBD4", letterSpacing: 0.6 }}>许愿式硬件开发 · AI Agent 赛道</span>
-      <span style={{ fontFamily: MONO, fontSize: 19, color: "#6F819C" }}>一键一句话 → spec → 原理图 → 布局 → 布线 → 整改 → DRC → 出板</span>
+      <span style={{ fontFamily: MONO, fontSize: 19, color: "#6F819C" }}>spec → 原理图 → 布局 → 布线 → 整改 → DRC → 出板</span>
     </div>
   </AbsoluteFill>
 );

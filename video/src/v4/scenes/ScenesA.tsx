@@ -230,7 +230,7 @@ export const CliCards: React.FC = () => {
           style={{ left: 80, top: 204, width: 1050, height: 600 }}
           lines={[
             { at: 8, text: "lceda-pro open --headless true `", kind: "cmd", cps: 3.2 },
-            { at: 18, text: "    --path video/work/v3/rebuild/V3Rebuild555/V3Rebuild555.eprj3", kind: "plain", cps: 3.2 },
+            { at: 18, text: "    --path video/work/v4/rebuild/V4Rebuild555/V4Rebuild555.eprj3", kind: "plain", cps: 3.2 },
             { at: 32, text: '{"ok":true,"value":{"sessionId":"7d67908c-ac66-440e-a0a1-599c05b7ba52",', kind: "json", cps: 4 },
             { at: 40, text: ' "renderId":202,"headless":true,"mode":"HALF_OFFLINE"},', kind: "json", cps: 4 },
             { at: 46, text: ' "logs":[],"durationMs":1478}', kind: "json", cps: 4 },

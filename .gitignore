@@ -41,6 +41,7 @@ video/public/audio/*.wav
 video/work/edge-profile/
 video/work/ref/
 video/work/qa*/
+video/work/v*/qa/
 video/work/v*/rebuild/
 video/out/wishlist-video.mp4
 video/out/wishlist-video-v2.mp4

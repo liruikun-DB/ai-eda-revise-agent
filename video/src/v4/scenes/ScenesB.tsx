@@ -17,15 +17,15 @@ export const Netlist: React.FC = () => {
       <div style={{ opacity: tIn, transform: `translateY(${(1 - tIn) * 14}px)` }}>
         <Term
           frame={f}
-          title="pwsh — read-design.ps1（V3Rebuild555 副本 · 真实回读）"
+          title="pwsh — read-design.ps1（V4Rebuild555 副本 · 真实回读）"
           status={f >= 118 ? "19 / 15 / 59 对上" : undefined}
           fontSize={21}
           lineHeight={1.7}
           style={{ left: 80, top: 206, width: 1020, height: 540 }}
           lines={[
             { at: 8, text: "pwsh scripts/read-design.ps1 `", kind: "cmd", cps: 3.2 },
-            { at: 18, text: "    -Project video/work/v3/rebuild/V3Rebuild555/V3Rebuild555.eprj3 `", kind: "plain", cps: 3.2 },
-            { at: 26, text: "    -Out video/work/v3/rebuild-design.json", kind: "plain", cps: 3.2 },
+            { at: 18, text: "    -Project video/work/v4/rebuild/V4Rebuild555/V4Rebuild555.eprj3 `", kind: "plain", cps: 3.2 },
+            { at: 26, text: "    -Out video/work/v4/rebuild-design.json", kind: "plain", cps: 3.2 },
             { at: 44, text: "Pages      : 1", kind: "ok", cps: 4 },
             { at: 54, text: "Components : 19", kind: "ok", cps: 4 },
             { at: 64, text: "Nets       : 15", kind: "ok", cps: 4 },
@@ -647,7 +647,7 @@ const LIMITS = [
   "自动布线仍标 beta：跑通 ≠ 直接投产背书",
   "DRC 0 违规 ≠ 可制造签核，仍需人工评审",
   "案例板 DRC failed · 1 如实保留，不写成通过",
-  "第三方模型未实测：口径只写豆包桌面端",
+  "云端 API 未测：仅桌面客户端会话内实测豆包 + DeepSeek",
 ];
 
 export const Boundary: React.FC = () => {

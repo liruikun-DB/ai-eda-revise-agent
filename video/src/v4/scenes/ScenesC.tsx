@@ -26,12 +26,12 @@ export const Replay: React.FC = () => {
           style={{ left: 70, top: 196, width: 1090, height: 656 }}
           lines={[
             { at: 6, text: "pwsh scripts/new-fixture.ps1 -Spec tests/fixtures/555-breath.spec.json `", kind: "cmd", cps: 4.2 },
-            { at: 14, text: "    -FriendlyName V3Rebuild555", kind: "plain", cps: 4.2 },
+            { at: 14, text: "    -FriendlyName V4Rebuild555", kind: "plain", cps: 4.2 },
             { at: 24, text: "建工程 → 建板 → 组网：19 器件 / 10 具名网", kind: "ok", cps: 4 },
             { at: 60, text: "pwsh scripts/build-board555.ps1 `", kind: "cmd", cps: 4.2 },
-            { at: 68, text: "    -ProjectDir video/work/v3/rebuild/V3Rebuild555", kind: "plain", cps: 4.2 },
-            { at: 80, text: "摆位 moved:19 · 布线 completed · 143 段 · 8 孔", kind: "ok", cps: 4 },
-            { at: 92, text: "拐角审计：同层直角 15 · 非45°斜线 0", kind: "ok", cps: 4 },
+            { at: 68, text: "    -ProjectDir video/work/v4/rebuild/V4Route555", kind: "plain", cps: 4.2 },
+            { at: 80, text: "摆位 moved:19 · 布线 completed · 137 段 · 3 孔", kind: "ok", cps: 4 },
+            { at: 92, text: "飞线 44→0 · DRC：passed · 违规 0", kind: "ok", cps: 4 },
             { at: 104, text: "DRC：passed · 违规 0", kind: "ok", cps: 4 },
             { at: 136, text: "pwsh scripts/run-cases.ps1 -Out out/cases-summary.json", kind: "cmd", cps: 4.2 },
             { at: 156, text: "case1-compatible     → Written / Landed / NetsIntact / ReopenOk", kind: "ok", cps: 4 },
@@ -81,7 +81,7 @@ export const Replay: React.FC = () => {
       <Card accent={C.amber} style={{ left: 1205, top: 730, width: 645, height: 122, padding: "14px 20px", opacity: easeOut(ramp(f, 122, 14)) }}>
         <div style={{ fontSize: 18.5, fontWeight: 700, color: C.amber }}>口径说明 · 重建 ≠ 终态成品</div>
         <div style={{ fontSize: 17, color: "#A9BBD4", lineHeight: 1.5, marginTop: 5 }}>
-          重建产出自动布线初版（143 段 / 8 孔 / 直角 15）；片中成品板是随后人工化整改的终态（82 段 / 9 孔 / 直角 2 均在焊盘内）。
+          重建产出自动布线初版（137 段 / 3 孔，飞线 44→0）；终态板为人工整改后的 82 段 / 9 孔 / 直角 2。
         </div>
       </Card>
     </>
@@ -93,9 +93,9 @@ const TREE = [
   { t: "ai-eda-revise-agent/", d: "", ind: 0, c: "#EAF2FF" },
   { t: "scripts/", d: "new-fixture · build-board555 · run-cases · read-design · js/", ind: 1, c: "#8AB4FF" },
   { t: "tests/", d: "fixtures/555-breath.spec.json · practice/Board555/ · cases.json", ind: 1, c: "#8AB4FF" },
-  { t: "docs/", d: "技术笔记-CLI踩坑.md · reports/ ×3 · 宣发片分镜-v3.md", ind: 1, c: "#8AB4FF" },
+  { t: "docs/", d: "技术笔记-CLI踩坑.md · reports/ ×3 · 视频交付说明-v4.md", ind: 1, c: "#8AB4FF" },
   { t: "out/", d: "cases-summary.json · 555 回读 / 构建 / 案例回包", ind: 1, c: "#8AB4FF" },
-  { t: "video/", d: "v3 Remotion 工程 · 真实素材 · 配乐 · 成片", ind: 1, c: "#8AB4FF" },
+  { t: "video/", d: "v4 Remotion 工程 · 真实素材 · 配乐 · 成片", ind: 1, c: "#8AB4FF" },
   { t: "README.md · 目标验收表.md", d: "", ind: 1, c: "#C9D8EB" },
 ];
 
@@ -130,7 +130,7 @@ export const Deliver: React.FC = () => {
 
       <div style={{ position: "absolute", left: 1130, top: 200, width: 720, display: "flex", flexDirection: "column", gap: 16 }}>
         {[
-          { v: "35", u: "条技术笔记", d: "CLI 踩坑、接口实测、流程口径", c: C.blueSoft, at: 110 },
+          { v: "37", u: "条技术笔记", d: "CLI 踩坑、接口实测、流程口径", c: C.blueSoft, at: 110 },
           { v: "3", u: "份复核报告", d: "docs/reports/ 真实落盘", c: C.cyan, at: 150 },
           { v: "5 / 5", u: "制造资料齐全", d: "BOM · 坐标 · Gerber · PDF · 贴片坐标", c: C.green, at: 190 },
         ].map((x) => {
@@ -148,7 +148,7 @@ export const Deliver: React.FC = () => {
         <Card accent={C.amber} style={{ position: "relative", height: 150, padding: "18px 24px", opacity: noteIn, transform: `translateY(${(1 - noteIn) * 14}px)` }}>
           <div style={{ fontSize: 22, fontWeight: 800, color: "#FFE2B0" }}>模型口径 · 只写实测过的</div>
           <div style={{ fontSize: 19.5, color: "#B4C4DA", lineHeight: 1.58, marginTop: 8 }}>
-            豆包桌面端实测 · 3 张改版单链路通过 · <span style={{ color: C.amber }}>第三方模型未实测</span>
+            豆包 + DeepSeek 桌面端实测 · 3 张改版单链路通过 · <span style={{ color: C.amber }}>云端 API 未测</span>
             <br />
             不把「没测过」写成「支持」。
           </div>
@@ -189,7 +189,7 @@ export const Outro: React.FC = () => {
           whiteSpace: "nowrap",
         }}
       >
-        从零画板，<span style={{ color: "#6FB2FF" }}>人只负责点头</span>。
+        按 spec 出板，<span style={{ color: "#6FB2FF" }}>人复核把关</span>。
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 612, display: "flex", justifyContent: "center", opacity: cap, transform: `translateY(${(1 - cap) * 12}px)` }}>
         <div
@@ -208,7 +208,7 @@ export const Outro: React.FC = () => {
             color: "#EAF2FF",
           }}
         >
-          <span style={{ color: C.cyan }}>$</span> lceda-pro --mcp stdio
+          <span style={{ color: C.cyan }}>$</span> pwsh -File scripts/run-cases.ps1
           <span style={{ width: 14, height: 36, background: C.cyan, opacity: Math.floor(f / 9) % 2 === 0 ? 1 : 0.2, display: "inline-block", borderRadius: 2 }} />
         </div>
       </div>
