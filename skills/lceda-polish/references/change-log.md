@@ -2,6 +2,19 @@
 
 > 每次原理图/PCB 返工发现的问题、根因、整改动作与复核结果都记在这里，供后续同类板复用。坐标单位 10mil，y 向上为正。
 
+## 2026-12-30 ｜ 吸收 EasyEDA Magpie 正向设计指南与 AI 协作方法论
+
+### 背景
+- 用户要求把 github.com/ShanQuea/easyeda-magpie（灵鹊）的 SKILL 内容（`prompt.ts` / `guides.ts` / `team.ts` / `tool-groups.ts`，MIT 协议）吸收进 lceda-polish。
+
+### 改动
+- 新增 `references/design-guides.md`：10 篇分主题设计指南中文版（layout、decoupling、switching-regulator、motor、crystal、usb、antenna、power、interfaces、routing）。
+- 新增 `references/agent-playbook.md`：AI 协作与工程方法论（意图分级、工程原则、写操作确认、原理图/PCB/布线流程、检查点、多模型分工、工具分组、自查清单）。
+- `SKILL.md` 更新 description 并新增「正向设计参考」一节；必读坑位、验收清单各补对应条目。未动既有返工/视频流程与脚本。
+
+### 边界
+- 只吸收内容，不安装 easyeda-magpie 程序、不接其 CLI；接口实测口径仍以 `pitfalls.md` 为准。
+
 ## 2026-12-30 ｜ 安装验证修复：board-shot.js 工程树读取
 
 ### 背景

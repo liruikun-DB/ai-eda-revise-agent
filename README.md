@@ -60,7 +60,7 @@ pwsh -File scripts/run-cases.ps1
 
 ## 参赛 Skill
 
-`skills/lceda-polish/` 是可迁移的参赛 Skill：包含工程返工优化标准流程（备份、读基线、原理图重排、紧凑布局、自动布线、双层铺铜、DRC/ERC 复核、交付）与每块板子出宣发视频的标准流程（`references/video-pipeline.md`）。
+`skills/lceda-polish/` 是可迁移的参赛 Skill：包含工程返工优化标准流程（备份、读基线、原理图重排、紧凑布局、自动布线、双层铺铜、DRC/ERC 复核、交付）、每块板子出宣发视频的标准流程（`references/video-pipeline.md`），以及吸收自开源项目 EasyEDA Magpie（MIT）的正向设计指南（`references/design-guides.md`，10 篇：layout / decoupling / switching-regulator / motor / crystal / usb / antenna / power / interfaces / routing）与 AI 协作工程方法论（`references/agent-playbook.md`）。
 
 ## 模型怎么接（Agent 赛道要求）
 
@@ -91,7 +91,7 @@ docs/DeepSeek555-重新验证记录-2026-12-30.md  DeepSeek555 独立复检 + �
 docs/技术笔记-CLI踩坑.md       CLI 行为边界的实测结论（37 条）
 docs/视频交付说明-v4.md        v4 宣发片改了什么、真实数据证据、口径、复现命令
 docs/reports/                3 个案例 + 3 张改版单的改版报告
-skills/lceda-polish/         可迁移参赛 Skill（工程返工优化 + 每块板出宣发视频流程）
+skills/lceda-polish/         可迁移参赛 Skill（工程返工优化 + 每块板出宣发视频流程 + 正向设计指南与 AI 协作方法论）
 video/                       Remotion 视频工程（v4 源码、配乐脚本、成片与封面）
 scripts/
   eda.ps1                    CLI 封装（会话管理、脚本拼接、doc 缓存）

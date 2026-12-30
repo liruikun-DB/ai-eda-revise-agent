@@ -1,6 +1,6 @@
 ---
 name: lceda-polish
-description: 嘉立创EDA专业版（.eprj3 工程）原理图与 PCB 的返工优化流程，以及每块板完成后按同一套真实流程生成中文宣发视频。从已有散乱工程读回器件/焊盘/网表基线，按信号流重排原理图、紧凑聚拢 PCB、清旧线重布、建双层铺铜边框、跑 DRC/ERC 并逐脚核对网表、出预览图；板子定稿后另建副本采集真实放置日志/摆位/自动布线与作业日志，用 Remotion 合成约 140 s 中文宣发片并出封面与首帧封面版。适用于：AI 画板结果质量差、器件散点或落在图框外、铺铜只有边框、需要在已有工程上优化；也用于 PCB 布局布线复核、原理图整理、EDA 工程交付前检查、板子完成后出宣传/演示视频。不处理库器件封装生成、3D 结构设计与打样投产。
+description: 嘉立创EDA专业版（.eprj3 工程）原理图与 PCB 的返工优化流程，以及每块板完成后按同一套真实流程生成中文宣发视频。从已有散乱工程读回器件/焊盘/网表基线，按信号流重排原理图、紧凑聚拢 PCB、清旧线重布、建双层铺铜边框、跑 DRC/ERC 并逐脚核对网表、出预览图；板子定稿后另建副本采集真实放置日志/摆位/自动布线与作业日志，用 Remotion 合成约 140 s 中文宣发片并出封面与首帧封面版。适用于：AI 画板结果质量差、器件散点或落在图框外、铺铜只有边框、需要在已有工程上优化；也用于 PCB 布局布线复核、原理图整理、EDA 工程交付前检查、板子完成后出宣传/演示视频。不处理库器件封装生成、3D 结构设计与打样投产。内含吸收自 EasyEDA Magpie 的正向设计指南（layout/decoupling/switching-regulator/motor/crystal/usb/antenna/power/interfaces/routing）与 AI 协作工程方法论。
 ---
 
 # 嘉立创 EDA 工程返工优化
@@ -89,6 +89,15 @@ description: 嘉立创EDA专业版（.eprj3 工程）原理图与 PCB 的返工�
 - **封面四件套**：新写 `Cover.tsx`（真实布线图卡 + 大标题 + 4 枚标签，右下不叠小卡），导出 `out/cover-v{n}.png`（1920×1080）与 `out/cover-v{n}-1280.png`（1280×720）；再做**首帧封面版** `out/wishlist-video-v{n}-coverhead.mp4`（封面停 1 s/30 帧 + 正片，补 1 s 静音，4230 帧/141 s；Remotion 自带 ffmpeg 无 `fps`/`setsar` 滤镜，用 `.cmd` 批处理跑 concat，原成片保留）。
 - **交付**：成片、首帧封面版、两张封面、`docs/视频交付说明-v{n}.md` 一次给全；渲染后抽帧 + ffprobe 质检再交付。
 
+## 正向设计参考（吸收自 EasyEDA Magpie · 灵鹊）
+
+来源：github.com/ShanQuea/easyeda-magpie（MIT），2026-12-30 译编。用于新板绘制、布局布线与 AI 协作时的设计判断，不替代本机实测坑位：
+
+- `references/design-guides.md`：10 篇分主题设计指南（layout、decoupling、switching-regulator、motor、crystal、usb、antenna、power、interfaces、routing）。动手对应块或阶段前先读对应篇——去耦/开关热回路/晶振/USB/天线/RF 摆放/电源链/接口/布线修 DRC 都有可执行判据；原厂 datasheet 优先于通用指南。
+- `references/agent-playbook.md`：AI 协作与工程方法论——意图分级、先手册后画图、工程数字用计算工具、写操作确认与回读、按信号流分块编号画原理图、先文字 floorplan 再摆件、布线计划→策略→迭代→原生 DRC、检查点回滚、多模型分工（主设计师/审查员/资料员/看图员）、工具分组按阶段取用、进度旁白与自查清单。
+
+用法：接口/坑位冲突时以 `references/pitfalls.md` 与本机实测为准；设计判断（摆哪、怎么布、怎么省坑）用上述两篇。涉及电机 FOC、开关电源、晶振、USB 等敏感块时先读对应篇再动手。
+
 ## 布局规则速查
 
 ### 原理图
@@ -116,6 +125,8 @@ description: 嘉立创EDA专业版（.eprj3 工程）原理图与 PCB 的返工�
 
 调用任何 CLI/API 前先读 `references/pitfalls.md`，里面是本机实测过的接口形状、返回结构、报错原因与规避方式（焊盘 getter、空网络名 JSON、会话丢失重开、铺铜填充限制、标签切换挂起、原理图几何审计口径、截图落盘链路等）。
 
+设计判断类先读 `references/design-guides.md`（分主题 10 篇）与 `references/agent-playbook.md`（AI 协作与工程方法论）；接口/坑位与设计指南冲突时，以本机实测和原厂 datasheet 为准。
+
 历次返工发现的问题、根因与整改结果记在 `references/change-log.md`，同类板先翻记录再动手。
 
 ## 验收清单
@@ -136,4 +147,6 @@ description: 嘉立创EDA专业版（.eprj3 工程）原理图与 PCB 的返工�
 - [ ] 双层铺铜边框已保存，填充状态与客户端待办写进交付说明
 - [ ] 预览图与 BOM 为最新版本
 - [ ] 已知限制与未验证项逐条列明
+- [ ] 涉及去耦、开关电源、FOC 电机、晶振、USB、天线、接口、布线时，已对照 `references/design-guides.md` 对应篇核对
+- [ ] 关键取舍（板尺寸、连接器边、单双面、改 DRC 规则、层数）已向用户确认；写操作有确认和回读；结论分清 实测 / 计算 / 估算 / 未知
 - [ ] 已按 `references/video-pipeline.md` 生成 v{n} 宣发片：独立副本真实采集（原理图日志/摆位/自动布线）→ 三段逐事件生长 → 封面两尺寸 + 首帧封面版（封面停 1 s）→ 抽帧/ffprobe 质检 → 交付说明；旧版未覆盖
