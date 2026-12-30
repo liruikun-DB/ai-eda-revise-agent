@@ -2,6 +2,18 @@
 
 > 每次原理图/PCB 返工发现的问题、根因、整改动作与复核结果都记在这里，供后续同类板复用。坐标单位 10mil，y 向上为正。
 
+## 2026-12-30 ｜ 安装验证修复：board-shot.js 工程树读取
+
+### 背景
+- 从 GitHub main 安装 lceda-polish 后在 Board555 副本实测，scripts/board-shot.js 报 Cannot read properties of undefined (reading 'pcb')。
+
+### 根因
+- waitProjectLoaded() 返回的是当前工程信息对象，不保证带 .data 工程树；脚本直接 (proj.data || []).find(...) 得到 undefined。当前仓库的 _prelude.js / _lib-design.js 已提供 getProjectInfo() 与 ctivateDoc()。
+
+### 修复与复核
+- 改为 getProjectInfo() 取工程树（info.data，回退 proj.data），按 itemType==='Board' && pcb 查找；用 ctivateDoc(pcbUuid, 20000) 等文档就绪后再截图。
+- 在 EDA 4.1.148 + Board555 副本复测成功：返回截图 size=305401 字节，落盘 oard-shot.png 305401 字节。
+
 ## 2026-12-29 ｜ 原理图工程规范与审计门禁补强
 
 ### 背景

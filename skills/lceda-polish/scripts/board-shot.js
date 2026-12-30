@@ -2,12 +2,15 @@
 function g(o, m) { try { return o[m](); } catch (e) { return null; } }
 
 const proj = await waitProjectLoaded(30000);
-const board = (proj.data || []).find(d => d.itemType === 'Board');
+const info = await getProjectInfo(proj.uuid);
+const tree = (info && info.data) ? info.data : ((proj && proj.data) || []);
+const board = tree.find(d => d && d.itemType === 'Board' && d.pcb);
+if (!board || !board.pcb) throw new Error('工程树无 PCB 文档');
 const pcbUuid = board.pcb.uuid;
-const tab = await eda.dmt_EditorControl.openDocument(pcbUuid);
-await new Promise(r => setTimeout(r, 1200));
+const tab = await activateDoc(pcbUuid, 20000);
+await sleep(600);
 try { await eda.pcb_Document.zoomToBoardOutline(); } catch (e) { }
-await new Promise(r => setTimeout(r, 900));
+await sleep(900);
 const img = await eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab);
 if (!img) throw new Error('no image');
 const buf = new Uint8Array(await img.arrayBuffer());
